@@ -164,7 +164,7 @@ test('a multi-day detail omits the session list and keeps the range summary', as
   assert.equal(body.includes('No active sessions'), false);
   assert.match(body, /Daily trend/);
   assert.match(body, /Time of day/);
-  assert.match(body, /Subdomain breakdown/);
+  assert.match(body, /Within this site/);
   assert.match(body, /github\.com/);
   assert.match(body, /3 hr 32 min/);
   await unmount(view);

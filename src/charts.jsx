@@ -176,10 +176,11 @@ export function Timeline({spans, day, className='timeline-chart', lane=22, isDar
   };
   return <><Chart option={option} className={className} label={t(labelKey,{count:today.length,date})} onClick={onClick}/>{showEmpty&&!today.length&&<p className="timeline-empty">{t(emptyKey,{date})}</p>}<ul className={onSelectSite?'timeline-segments':'sr-only'}>{today.map(item)}</ul></>;
 }
-export function Breakdown({hosts, isDark=false}){
+export function Breakdown({hosts, siteMs=0, isDark=false}){
   const {t}=useTranslation();
   const {theme,fontFamily,tooltip}=chartTheme(isDark);
-  const total=hosts.reduce((sum,host)=>sum+host.ms,0);
+  // This site's active time. A zero site total keeps the host sum, which is also zero.
+  const total=siteMs>0?siteMs:hosts.reduce((sum,host)=>sum+host.ms,0);
   const percent=host=>total?Math.round(host.ms*100/total):0;
   const share=host=>t('detail.breakdown.share',{duration:duration(host.ms),percent:percent(host)});
   const item=host=>t('detail.breakdown.item',{domain:host.domain,duration:duration(host.ms),percent:percent(host)});

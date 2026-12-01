@@ -54,7 +54,7 @@ Records always keep the original hostname. Grouping is only a view over those ro
 
 A leading `www.`, `m.`, or `mobile.` is removed, so `www.youtube.com` and `m.youtube.com` become `youtube.com`. Other names, such as `gist.github.com`, stay separate.
 
-A site that merges two or more hostnames lists its subdomains in the site details. Opening its visits filters by every hostname in the group.
+A site that merges two or more hostnames shows the distribution within that site in the site details. Each hostname's share is of that site's active time, not of every site in the range. Opening its visits filters by every hostname in the group.
 
 ## Privacy and storage
 

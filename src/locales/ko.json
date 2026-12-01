@@ -164,9 +164,10 @@
       "empty": "활성 구간이 없습니다"
     },
     "breakdown": {
-      "title": "하위 도메인 구성",
-      "label": "하위 도메인 구성. {{hosts}}",
-      "item": "{{domain}}, {{duration}}, {{percent}}%",
+      "title": "사이트 내 분포",
+      "basis": "이 사이트 기준",
+      "label": "사이트 내 분포. {{hosts}}",
+      "item": "{{domain}}, {{duration}}, 이 사이트의 {{percent}}%",
       "separator": "; ",
       "share": "{{duration}} · {{percent}}%"
     }

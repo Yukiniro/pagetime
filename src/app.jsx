@@ -216,6 +216,8 @@ export function App() {
     isDark={isDark}
     day={timelineDay(active, today)}
     dayCount={dayCount(start, end)}
+    rangeLabel={chip}
+    rangeTotal={stats?.ms ?? 0}
     now={now}
     busy={busy}
     listField={listField}

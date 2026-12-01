@@ -171,9 +171,10 @@
       "empty": "Keine aktiven Sitzungen"
     },
     "breakdown": {
-      "title": "Zusammensetzung der Subdomains",
-      "label": "Zusammensetzung der Subdomains. {{hosts}}",
-      "item": "{{domain}}, {{duration}}, {{percent}} %",
+      "title": "Verteilung innerhalb der Website",
+      "basis": "Anteil an dieser Website",
+      "label": "Verteilung innerhalb der Website. {{hosts}}",
+      "item": "{{domain}}, {{duration}}, {{percent}} % dieser Website",
       "separator": "; ",
       "share": "{{duration}} · {{percent}} %"
     }

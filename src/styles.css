@@ -64,6 +64,13 @@ h1,h2,h3{font-weight:500}.nav-item svg{width:18px;height:18px}@media(max-width:7
 .site-detail-scroll>h3 { margin-top:24px; }
 .site-detail-scroll>.muted,.site-detail-scroll>div>.muted { font-size:13px; line-height:1.6; margin-top:12px; }
 .site-detail-actions .action-button { min-height:34px; height:auto; padding:7px 12px; font-size:13px; line-height:1.5; white-space:normal; }
+.detail-range { margin:0 0 12px; color:var(--muted-foreground); font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+.detail-stats > div { min-width:0; }
+.detail-stats span { overflow-wrap:anywhere; }
+.detail-share { grid-column:1 / -1; min-width:0; }
+.detail-breakdown { margin-top:24px; min-width:0; }
+.detail-breakdown h3 { margin:0 0 4px; font-size:14px; font-weight:600; line-height:1.5; }
+.detail-basis { margin:0 0 8px; color:var(--muted-foreground); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
 @media(max-width:480px) { .setting-row:not(.setting-group) { flex-wrap:wrap; } .setting-fields>div { align-items:flex-start; } .site-detail-head { padding:16px 20px; } .site-detail-scroll { padding:20px; } .site-detail-actions { padding:12px 20px; } }
 
 /* The overview is one continuous analytics surface. */

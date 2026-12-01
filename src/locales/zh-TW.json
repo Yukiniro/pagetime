@@ -164,9 +164,10 @@
       "empty": "暫無活躍時段"
     },
     "breakdown": {
-      "title": "子網域組成",
-      "label": "子網域組成。{{hosts}}",
-      "item": "{{domain}}，{{duration}}，{{percent}}%",
+      "title": "站內分布",
+      "basis": "占本站時長",
+      "label": "站內分布。{{hosts}}",
+      "item": "{{domain}}，{{duration}}，占本站 {{percent}}%",
       "separator": "；",
       "share": "{{duration}} · {{percent}}%"
     }
