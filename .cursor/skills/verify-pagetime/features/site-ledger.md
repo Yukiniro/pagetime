@@ -1,6 +1,6 @@
 # 站点占比账本
 
-One ledger replaces the two ranking columns. It sits under the primary chart, which is still the timeline or the daily trend. The list defaults to active time, longest first. `Sort sites by` switches to `By visits`. Equal values keep a stable order. Each row shows the site, its active time, its share of the whole selected range, and the visit count. The light bar is that time share: 40 minutes of a 100-minute range is 40%, not a share of the longest row. Sorting by visits changes the order only. A non-zero share below 0.1% reads `<0.1%`. A site with visits and no active time reads `0%`. When the range has no active time the share reads `—`, and the text is not `NaN`.
+One ledger replaces the two ranking columns. It sits under the primary chart, which is Site share by default, with the daily trend as the other tab. The list defaults to active time, longest first. `Sort sites by` switches to `By visits`. Equal values keep a stable order. Each row shows the site, its active time, its share of the whole selected range, and the visit count. The light bar is that time share: 40 minutes of a 100-minute range is 40%, not a share of the longest row. Sorting by visits changes the order only. A non-zero share below 0.1% reads `<0.1%`. A site with visits and no active time reads `0%`. When the range has no active time the share reads `—`, and the text is not `NaN`.
 
 The list starts with eight sites. `View all <count> sites` shows the rest, and `Show less` returns to eight. `Search sites` matches every site in the range, including a site past the first eight. Search, sort, expand, and collapse leave the date trigger, the totals, the share denominator, and `Filtered to <domain>` alone.
 
@@ -27,6 +27,6 @@ Preview origin is the URL `launch` printed, or the extension `dashboard.html`. L
 
 - An empty preview has no ledger row. Report steps 2–8 as not run. Do not seed `pagetime-preview` or IndexedDB to make this journey pass. The same behavior is asserted in `tests/site-ledger.test.mjs` with an in-memory fixture.
 - A screenshot of a non-empty ledger is a test fixture, not a real browsing record. Say so on the image.
-- The primary chart is unchanged. This journey does not look for a site-share chart.
+- The primary chart is Site share, with the daily trend as the other tab. This journey does not re-test that chart; those checks stay in [site-share.md](site-share.md) and [overview-range.md](overview-range.md).
 - `Filter to <domain>` stays the row's accessible name. The share is visible text and the metrics description, not a second filter button.
 - Popup `#site` still opens today's detail without setting this filter. That path is [popup-site-detail.md](popup-site-detail.md).

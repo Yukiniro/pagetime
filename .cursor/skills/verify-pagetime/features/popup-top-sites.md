@@ -5,7 +5,7 @@ Below today's total, the toolbar popup lists today's top active sites: up to fiv
 ## Sub-features
 
 - List: a `section` labelled `Top sites today` holding an ordered list. Rows are buttons named `Open <site> (<duration>) in the dashboard`, not `View <site> …`, which stays the current-site button. At most five rows. A site with zero active time is left out.
-- Order: the same sites in the same order as the first time-ranking card on the dashboard overview while the range is today. `www.`, `m.`, and `mobile.` hosts are merged into one row.
+- Order: the same sites in the same order as the Top sites ledger sorted by active time on the dashboard overview while the range is today. `www.`, `m.`, and `mobile.` hosts are merged into one row.
 - Empty: a fresh profile, or only past days recorded, shows the status, `Today's total`, and no list element, heading, or empty text.
 - Click: the dashboard tab count stays one; a dashboard on Settings returns to `Browsing overview`; the `Site details` dialog contains that site; the hash is empty afterwards. With no dashboard open, a new tab opens on the same drawer.
 - Height: five rows add about 150px. The popup stays at 320px wide with no horizontal scroll.
