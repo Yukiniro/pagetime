@@ -178,9 +178,10 @@
       "empty": "Nenhuma sessão ativa"
     },
     "breakdown": {
-      "title": "Composição por subdomínio",
-      "label": "Composição por subdomínio. {{hosts}}",
-      "item": "{{domain}}, {{duration}}, {{percent}}%",
+      "title": "Distribuição neste site",
+      "basis": "Parte deste site",
+      "label": "Distribuição neste site. {{hosts}}",
+      "item": "{{domain}}, {{duration}}, {{percent}}% deste site",
       "separator": "; ",
       "share": "{{duration}} · {{percent}}%"
     }

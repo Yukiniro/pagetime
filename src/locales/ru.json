@@ -202,9 +202,10 @@
       "empty": "Активных сеансов нет"
     },
     "breakdown": {
-      "title": "Состав поддоменов",
-      "label": "Состав поддоменов. {{hosts}}",
-      "item": "{{domain}}, {{duration}}, {{percent}}%",
+      "title": "Распределение внутри сайта",
+      "basis": "Доля этого сайта",
+      "label": "Распределение внутри сайта. {{hosts}}",
+      "item": "{{domain}}, {{duration}}, {{percent}}% этого сайта",
       "separator": "; ",
       "share": "{{duration}} · {{percent}}%"
     }

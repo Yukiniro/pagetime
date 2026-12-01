@@ -178,9 +178,10 @@
       "empty": "Aucune session active"
     },
     "breakdown": {
-      "title": "Répartition par sous-domaine",
-      "label": "Répartition par sous-domaine. {{hosts}}",
-      "item": "{{domain}}, {{duration}}, {{percent}} %",
+      "title": "Répartition dans le site",
+      "basis": "Part de ce site",
+      "label": "Répartition dans le site. {{hosts}}",
+      "item": "{{domain}}, {{duration}}, {{percent}} % de ce site",
       "separator": " ; ",
       "share": "{{duration}} · {{percent}} %"
     }

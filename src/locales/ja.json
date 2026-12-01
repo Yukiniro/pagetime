@@ -164,9 +164,10 @@
       "empty": "アクティブな時間帯はありません"
     },
     "breakdown": {
-      "title": "サブドメインの内訳",
-      "label": "サブドメインの内訳。{{hosts}}",
-      "item": "{{domain}}、{{duration}}、{{percent}}%",
+      "title": "サイト内の分布",
+      "basis": "このサイトに占める割合",
+      "label": "サイト内の分布。{{hosts}}",
+      "item": "{{domain}}、{{duration}}、このサイトの{{percent}}%",
       "separator": "、",
       "share": "{{duration}} · {{percent}}%"
     }

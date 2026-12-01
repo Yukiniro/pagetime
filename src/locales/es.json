@@ -178,9 +178,10 @@
       "empty": "No hay sesiones activas"
     },
     "breakdown": {
-      "title": "Desglose por subdominio",
-      "label": "Desglose por subdominio. {{hosts}}",
-      "item": "{{domain}}, {{duration}}, {{percent}}%",
+      "title": "Distribución dentro del sitio",
+      "basis": "Parte de este sitio",
+      "label": "Distribución dentro del sitio. {{hosts}}",
+      "item": "{{domain}}, {{duration}}, {{percent}}% de este sitio",
       "separator": "; ",
       "share": "{{duration}} · {{percent}}%"
     }

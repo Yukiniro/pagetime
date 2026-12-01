@@ -171,9 +171,10 @@
       "empty": "No active sessions"
     },
     "breakdown": {
-      "title": "Subdomain breakdown",
-      "label": "Subdomain breakdown. {{hosts}}",
-      "item": "{{domain}}, {{duration}}, {{percent}}%",
+      "title": "Within this site",
+      "basis": "Share of this site",
+      "label": "Within this site. {{hosts}}",
+      "item": "{{domain}}, {{duration}}, {{percent}}% of this site",
       "separator": "; ",
       "share": "{{duration}} · {{percent}}%"
     }
