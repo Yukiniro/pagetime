@@ -163,6 +163,16 @@
       "average": "1日平均 {{duration}}",
       "empty": "アクティブな時間帯はありません"
     },
+    "compare": {
+      "title": "前の期間と比べる",
+      "previous": "前の期間",
+      "current": "この期間",
+      "asOf": "{{time}} まで",
+      "shift": "{{previous}} → {{current}}",
+      "points": "{{points}} パーセントポイント",
+      "since": "前の期間は記録開始日より前です。",
+      "empty": "いずれかの期間にアクティブな時間がありません。"
+    },
     "breakdown": {
       "title": "サイト内の分布",
       "basis": "このサイトに占める割合",

@@ -163,6 +163,16 @@
       "average": "日均 {{duration}}",
       "empty": "暂无活跃时段"
     },
+    "compare": {
+      "title": "与上一周期",
+      "previous": "上一周期",
+      "current": "本周期",
+      "asOf": "截至 {{time}}",
+      "shift": "{{previous}} → {{current}}",
+      "points": "{{points}} 个百分点",
+      "since": "上一周期早于记录开始日。",
+      "empty": "其中一个周期没有活跃时长。"
+    },
     "breakdown": {
       "title": "站内分布",
       "basis": "占本站时长",

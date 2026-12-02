@@ -233,10 +233,10 @@ export function siteSeriesFromSnapshot(data, { site, start, end, dayStart = star
 
 const totalsOf = summary => ({ ms: summary.ms, visits: summary.visits, sites: summary.rows.filter(row => row.ms > 0 || row.visits > 0).length });
 
-// KPI figures for [start, end) read from stored rows. Whole days come from `days` (time and visits).
-// An `end` inside a day takes that day's part from `hours` (time only) and `visits` rows, because hour buckets hold no visit count.
-// `segment` is the unsaved cursor time. A site filter narrows the figures the same way the KPI bar does.
-export function windowTotals({ domains, days, hours = [], visits = [], segment = null }, { start, end }, { site = '' } = {}) {
+// Active time in [start, end) from stored rows. Whole days come from `days`.
+// An `end` inside a day takes that day's part from `hours`, because a day row is the whole day.
+// `segment` is the unsaved cursor time, clipped to the window, so time after a whole-hour cut stays out.
+function windowEntries({ domains, days, hours = [], visits = [], segment = null }, { start, end }) {
   const host = new Map(domains.map(row => [row.id, row.host]));
   const entries = [];
   const cutDay = midnight(end);
@@ -253,11 +253,30 @@ export function windowTotals({ domains, days, hours = [], visits = [], segment =
   }
   const open = overlapMs(segment, start, end);
   if (open) entries.push({ domain: segment.domain, ms: open, visits: 0 });
-  return totalsOf(focusSummary(groupSites(entries, siteOf), site));
+  return groupSites(entries, siteOf);
+}
+
+// KPI figures for one window. A site filter narrows the figures the same way the KPI bar does.
+export function windowTotals(source, bounds, { site = '' } = {}) {
+  return totalsOf(focusSummary(windowEntries(source, bounds), site));
+}
+
+// One site's active time and the all-sites total for the same window. The total ignores any site filter:
+// a filtered page must not turn this site's share into 100%.
+export function windowSiteShare(source, bounds, site) {
+  const summary = windowEntries(source, bounds);
+  const row = summary.rows.find(item => item.domain === site);
+  return { siteMs: row?.ms || 0, totalMs: summary.ms };
 }
 
 export function windowTotalsFromSnapshot(data, { start, end }, { site = '' } = {}) {
   return totalsOf(focusSummary(summarize(data, start, end, siteOf), site));
+}
+
+export function windowSiteShareFromSnapshot(data, { start, end }, site) {
+  const summary = summarize(data, start, end, siteOf);
+  const row = summary.rows.find(item => item.domain === site);
+  return { siteMs: row?.ms || 0, totalMs: summary.ms };
 }
 
 // The preview twin of the extension's comparison: same windows, same blocks, totals from the snapshot.

@@ -47,6 +47,9 @@ Each of the three overview figures (active time, visits, sites) is compared with
   - It starts before the first recorded day (`since`).
   - The cut day's visit rows have passed the detail retention below, so visits and sites cannot be counted for the part of that day before the cut-off hour.
   - The range is today and no whole hour has passed yet.
+- Site detail can open the same previous period for one site. It shows that site's active time in each period, each period's share of all sites' active time, and the difference in percentage points. A move from 20% of all sites to 40% is +20.0 percentage points, not +20% and not +100%.
+- That share change is a dash, with at most one sentence, when the previous period starts before the first recorded day, or when either period's all-sites active time is 0. Visit retention does not block the share: day and hour totals are kept. A site with no active time in a comparable period is 0% of that period when the all-sites total is above zero.
+- The detail's first-screen share keeps counting through the current hour and is labeled with the selected range. The comparison stops at the whole hour on both periods and, when it does, is labeled as of that hour. A site filter does not change the all-sites denominator.
 
 ## How sites are grouped
 

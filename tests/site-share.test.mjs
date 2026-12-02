@@ -140,7 +140,7 @@ test('a past day and a 7-day window use stored day totals, not session rows', as
 
 test('reduced motion drops the share segment transition', () => {
   const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
-  assert.match(css, /\.heatmap-caret,\.rank-bar,\.share-segment\{transition:none\}/);
+  assert.match(css, /\.heatmap-caret,\.period-share-caret,\.rank-bar,\.share-segment\{transition:none\}/);
 });
 
 const { after, before, describe } = await import('node:test');

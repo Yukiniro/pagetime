@@ -177,6 +177,16 @@
       "average": "Média diária {{duration}}",
       "empty": "Nenhuma sessão ativa"
     },
+    "compare": {
+      "title": "Em relação ao período anterior",
+      "previous": "Período anterior",
+      "current": "Este período",
+      "asOf": "Até {{time}}",
+      "shift": "{{previous}} → {{current}}",
+      "points": "{{points}} pontos percentuais",
+      "since": "O período anterior começa antes do primeiro dia registrado.",
+      "empty": "Um dos períodos não tem tempo ativo."
+    },
     "breakdown": {
       "title": "Distribuição neste site",
       "basis": "Parte deste site",

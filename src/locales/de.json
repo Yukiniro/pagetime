@@ -170,6 +170,16 @@
       "average": "Tagesdurchschnitt {{duration}}",
       "empty": "Keine aktiven Sitzungen"
     },
+    "compare": {
+      "title": "Mit dem vorherigen Zeitraum",
+      "previous": "Vorheriger Zeitraum",
+      "current": "Dieser Zeitraum",
+      "asOf": "Bis {{time}}",
+      "shift": "{{previous}} → {{current}}",
+      "points": "{{points}} Prozentpunkte",
+      "since": "Der vorherige Zeitraum beginnt vor dem ersten aufgezeichneten Tag.",
+      "empty": "Einer der Zeiträume hat keine aktive Zeit."
+    },
     "breakdown": {
       "title": "Verteilung innerhalb der Website",
       "basis": "Anteil an dieser Website",
