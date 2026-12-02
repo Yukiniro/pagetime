@@ -4,6 +4,7 @@ import { isExtension, watchLedgerError } from './data.js';
 import { daysBetween, hoursBetween, openLedger, readDomains, readEarliestRecordedRows, readHead, recentVisits, siteDays, siteHours, spansBetween } from './ledger.mjs';
 import { readComparison } from './compare.mjs';
 import { compareFromSnapshot, detailSeriesArgs, siteSeries, siteSeriesFromSnapshot, VISIT_LIST_LIMIT, viewFromLedger, viewFromSnapshot } from './ledger-view.mjs';
+import { readSitePeriodShare, sitePeriodShareFromSnapshot } from './site-period-share.mjs';
 import { addDays, dateKey, openCredit } from './model.mjs';
 import { customRangeSince, timelineDay, trendWindow } from './range.mjs';
 import { siteOf } from './site.mjs';
@@ -70,10 +71,12 @@ function useExtensionLedger(range) {
         site: range.focus || '',
         now,
       }).days;
-      const compare = await readComparison(db, {
-        range, now, since: head.state?.since ?? now, domains, days: allDays,
-        segment: (head.state?.enabled ?? true) ? openCredit(cursor, head.lastEnd, now) : null,
-      });
+      const segment = (head.state?.enabled ?? true) ? openCredit(cursor, head.lastEnd, now) : null;
+      const since = head.state?.since ?? now;
+      const compare = await readComparison(db, { range, now, since, domains, days: allDays, segment });
+      const periodShare = range.detail
+        ? await readSitePeriodShare(db, { range, site: range.detail, now, since, domains, days: allDays, segment })
+        : null;
       // When the recording start is missing, the custom-range bound is the earliest stored local day.
       const recordingSince = head.state?.since;
       const rangeSince = customRangeSince(
@@ -84,6 +87,7 @@ function useExtensionLedger(range) {
       return {
         rangeKey,
         compare,
+        periodShare,
         rangeSince,
         view: viewFromLedger(rows, { ...range, now }),
         trendDays,
@@ -101,6 +105,7 @@ function useExtensionLedger(range) {
   return {
     view: result?.view,
     compare: result?.compare,
+    periodShare: result?.periodShare ?? null,
     rangeSince: result?.rangeSince,
     trendDays: result?.trendDays,
     detail: result?.detail ?? null,
@@ -120,6 +125,7 @@ function usePreviewLedger(range) {
     rangeSince: data ? customRangeSince(data.since, data, now) : undefined,
     view: data ? viewFromSnapshot(data, range) : undefined,
     compare: data ? compareFromSnapshot(data, range, now) : undefined,
+    periodShare: data && range.detail ? sitePeriodShareFromSnapshot(data, range, range.detail, now) : null,
     trendDays: data ? viewFromSnapshot(data, { start: trend.start, end: trend.end, today: range.today, site: range.focus || '' }).days : undefined,
     detail: data && range.detail ? siteSeriesFromSnapshot(data, detailSeriesArgs(range, now)) : null,
     detailSite: range.detail || '',

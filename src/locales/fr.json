@@ -177,6 +177,16 @@
       "average": "Moyenne quotidienne {{duration}}",
       "empty": "Aucune session active"
     },
+    "compare": {
+      "title": "Par rapport à la période précédente",
+      "previous": "Période précédente",
+      "current": "Cette période",
+      "asOf": "Jusqu’à {{time}}",
+      "shift": "{{previous}} → {{current}}",
+      "points": "{{points}} points de pourcentage",
+      "since": "La période précédente commence avant le premier jour enregistré.",
+      "empty": "L’une des périodes n’a pas de temps actif."
+    },
     "breakdown": {
       "title": "Répartition dans le site",
       "basis": "Part de ce site",

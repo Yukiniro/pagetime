@@ -170,6 +170,16 @@
       "average": "Daily average {{duration}}",
       "empty": "No active sessions"
     },
+    "compare": {
+      "title": "vs previous period",
+      "previous": "Previous period",
+      "current": "This period",
+      "asOf": "As of {{time}}",
+      "shift": "{{previous}} → {{current}}",
+      "points": "{{points}} percentage points",
+      "since": "The previous period starts before the first recorded day.",
+      "empty": "One of these periods has no active time."
+    },
     "breakdown": {
       "title": "Within this site",
       "basis": "Share of this site",

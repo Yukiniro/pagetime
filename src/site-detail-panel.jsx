@@ -11,6 +11,7 @@ import { duration, timeLabel } from './i18n.js';
 import { IGNORED_LIMIT } from './settings.mjs';
 import { singleDayLabel } from './range-label.mjs';
 import { formatSiteShare } from './site-ledger.mjs';
+import { SitePeriodShare } from './site-period-share.jsx';
 import { SiteIcon } from './site-icon.jsx';
 
 const NARROW_DRAWER = '(max-width: 760px)';
@@ -87,7 +88,7 @@ function DetailActions({ busy, listField, alreadyListed, scopeHost, listLimit, o
   </SheetFooter>;
 }
 
-export function SiteDetailPanel({ siteKey, row, detail, sessions, day, now, dayCount, rangeLabel = '', rangeTotal = 0, isDark = false, onSelectDay, ...actions }) {
+export function SiteDetailPanel({ siteKey, row, detail, sessions, day, now, dayCount, rangeLabel = '', rangeTotal = 0, periodShare = null, isDark = false, onSelectDay, ...actions }) {
   const { t } = useTranslation();
   const icon = iconForSite(siteKey, row?.hosts) || siteKey;
   const hosts = row?.hosts ?? [];
@@ -95,7 +96,8 @@ export function SiteDetailPanel({ siteKey, row, detail, sessions, day, now, dayC
   const copy = dayCount > 1 ? null : daySessionCopy(day, now);
   const { activeHour, selectHour, clearHour } = useSessionHour(siteKey, day, Boolean(copy));
   const pieces = copy ? clipDaySessions(sessions, day) : [];
-  // Full selected range, including while one site is filtered. A zero total stays "—".
+  // Live share of the selected range, including the current hour. A site filter does not change the denominator.
+  // The comparison below, when the range includes today, stops at the current whole hour and labels that cut.
   const allSitesShare = formatSiteShare(row?.ms || 0, rangeTotal);
   return <>
     <div className="site-detail-scroll">
@@ -106,6 +108,7 @@ export function SiteDetailPanel({ siteKey, row, detail, sessions, day, now, dayC
         <div><strong>{t('detail.visits', { count: row?.visits || 0 })}</strong><span>{t('ranking.visits')}</span></div>
         <div className="detail-share" data-share="all"><strong>{allSitesShare}</strong><span>{t('share.ofAll')}</span></div>
       </div>
+      <SitePeriodShare siteKey={siteKey} periodShare={periodShare} />
       {detail && <section className="detail-chart min-w-0">
         <h3>{t('detail.trend.title')}</h3>
         <SiteTrend days={detail.days} domain={siteKey} isDark={isDark} onSelectDay={onSelectDay} />

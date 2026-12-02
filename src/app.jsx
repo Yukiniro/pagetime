@@ -212,6 +212,7 @@ export function App() {
     ready={Boolean(stats)}
     row={selectedRow}
     detail={ledger.detailSite === selected ? ledger.detail : null}
+    periodShare={ledger.detailSite === selected ? ledger.periodShare : null}
     sessions={sessions}
     isDark={isDark}
     day={timelineDay(active, today)}

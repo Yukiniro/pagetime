@@ -163,6 +163,16 @@
       "average": "日均 {{duration}}",
       "empty": "暫無活躍時段"
     },
+    "compare": {
+      "title": "與上一週期",
+      "previous": "上一週期",
+      "current": "本週期",
+      "asOf": "截至 {{time}}",
+      "shift": "{{previous}} → {{current}}",
+      "points": "{{points}} 個百分點",
+      "since": "上一週期早於記錄開始日。",
+      "empty": "其中一個週期沒有活躍時長。"
+    },
     "breakdown": {
       "title": "站內分布",
       "basis": "占本站時長",
