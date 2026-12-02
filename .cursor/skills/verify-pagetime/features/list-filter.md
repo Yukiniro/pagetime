@@ -12,7 +12,7 @@ Above the current mode's list in Settings there is a local filter box. It does a
 
 ## How to get to it (user POV)
 
-Sidebar `Settings`, heading `Recording scope`, under `Ignored sites` or `Allowed sites`, between the add row and the list.
+Top bar `Main navigation` `Settings`, heading `Recording scope`, under `Ignored sites` or `Allowed sites`, between the add row and the list.
 
 ## Driving it with Playwright
 

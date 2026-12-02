@@ -16,7 +16,7 @@ After a JSON file is picked under `Restore from backup`, the page parses it in t
 
 ## How to get to it (user POV)
 
-Sidebar `Settings`, row `Export data`, `Restore from backup`, pick a `.json` file.
+Top bar `Main navigation` `Settings`, row `Export data`, `Restore from backup`, pick a `.json` file.
 
 ## Driving it with Playwright
 

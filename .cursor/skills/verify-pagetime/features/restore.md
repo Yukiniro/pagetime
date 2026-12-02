@@ -15,7 +15,7 @@ Settings can replace the ledger and settings from a PageTime JSON backup. The fi
 
 ## How to get to it (user POV)
 
-Sidebar `Settings`, then the row `Export data`. The extension can pick a file. The preview shows the disabled control.
+Top bar `Main navigation` `Settings`, then the row `Export data`. The extension can pick a file. The preview shows the disabled control.
 
 ## Driving it with Playwright
 
