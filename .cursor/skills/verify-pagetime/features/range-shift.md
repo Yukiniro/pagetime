@@ -36,7 +36,7 @@ Preview origin is the URL `launch` printed (default `http://127.0.0.1:4173/`), o
 ## Gotchas
 
 - A fresh preview sets `since` to the moment the empty ledger is created, which is today, so `Previous period` is disabled too. Do not write `pagetime-preview` to enable it. Report the ready-ledger step as not run when `[data-status]` is `empty`.
-- An empty preview has no timeline legend, so the color step is not run. The rank colors themselves are `tests/timeline-colors.test.mjs`.
+- This journey has no color step. The site colors themselves are covered by `tests/timeline-colors.test.mjs`.
 - The search box name is the `records.search` string: `Search sites`.
 - A single custom day formats one date through `formatDate` (`month: 'long'`, `day: 'numeric'`, `weekday: 'short'`). Match the trigger with a prefix, not a hard-coded date.
 - ArrowLeft inside `<input type="date">` changes the date field. Assert the applied range, not the field's value.

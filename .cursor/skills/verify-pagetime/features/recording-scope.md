@@ -13,7 +13,7 @@ Settings chooses a blacklist or a whitelist. The two lists are stored separately
 
 ## How to get to it (user POV)
 
-Sidebar `Settings`. Scroll to the heading `Recording scope`. The radios are under that heading. The host field is under `Ignored sites` or `Allowed sites`.
+Top bar `Main navigation` `Settings`. Scroll to the heading `Recording scope`. The radios are under that heading. The host field is under `Ignored sites` or `Allowed sites`.
 
 ## Driving it with Playwright
 

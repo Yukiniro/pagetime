@@ -12,7 +12,7 @@ The interface does not explain timing rules, storage, or retention. Settings end
 
 ## How to get to it (user POV)
 
-Sidebar `Settings`, then scroll to the end of the page.
+Top bar `Main navigation` `Settings`, then scroll to the end of the page.
 
 ## Driving it with Playwright
 
