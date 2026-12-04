@@ -38,7 +38,7 @@ test('all frontend component filenames use kebab-case', async () => {
   for (const dir of ['src', 'entrypoints', 'website']) {
     const files = await readdir(new URL(`../${dir}/`, import.meta.url), { recursive: true });
     for (const file of files.filter(name => /\.[jt]sx$/.test(name))) {
-      assert.match(file.split('/').at(-1), /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.[jt]sx$/, file);
+      assert.match(file.split('/').at(-1), /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.[jt]sx$/, `${file}: component filenames are kebab-case. tests/homepage.test.mjs`);
     }
   }
 });
@@ -68,6 +68,19 @@ test('homepage introduces features before privacy and retains all three trust st
       .filter(id => ['product', 'features', 'privacy', 'install', 'faq'].includes(id));
     assert.deepEqual(sections, ['product', 'features', 'privacy', 'install', 'faq']);
     assert.deepEqual([...document.querySelectorAll('#privacy h2')].map(heading => heading.textContent), ['Stored locally', 'No account needed', 'Open source']);
+    const dashboardSrc = () => {
+      const html = renderToStaticMarkup(React.createElement(I18nextProvider, { i18n }, React.createElement(Home)));
+      return parseHTML(`<html><body>${html}</body></html>`).document.querySelector('.home-dashboard').getAttribute('src');
+    };
+    assert.match(dashboardSrc(), /dashboard-en\.webp/, 'English uses the English product image. tests/homepage.test.mjs');
+    for (const code of ['zh-CN', 'zh-TW']) {
+      await i18n.changeLanguage(code);
+      const src = dashboardSrc();
+      assert.match(src, /\/dashboard\.webp$/, `${code} uses the Chinese product image. tests/homepage.test.mjs`);
+      assert.doesNotMatch(src, /dashboard-en/, code);
+    }
+    await i18n.changeLanguage('ja');
+    assert.match(dashboardSrc(), /dashboard-en\.webp/, 'non-Chinese locales use the English product image. tests/homepage.test.mjs');
   } finally {
     await server.close();
     if (previous === undefined) delete globalThis.document;
