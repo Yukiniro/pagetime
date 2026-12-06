@@ -81,7 +81,8 @@
   },
   "heatmap": {
     "title": "Horários ativos",
-    "legend": "Claro {{min}}, escuro {{max}}",
+    "note": "Cada célula é o tempo ativo médio daquele dia da semana e daquela hora no período selecionado, entre os dias daquele dia da semana que caem no período.",
+    "legend": "Claro, média de {{min}}; escuro, média de {{max}}",
     "label": "Horários ativos por dia da semana e hora. {{summary}}",
     "separator": "; ",
     "empty": "Não há navegação ativa neste período",

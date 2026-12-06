@@ -79,7 +79,8 @@
   },
   "heatmap": {
     "title": "Active hours",
-    "legend": "Light {{min}}, dark {{max}}",
+    "note": "Each cell is the average active time for that weekday and hour in the selected range, across the days of that weekday that fall in the range.",
+    "legend": "Light {{min}} average, dark {{max}} average",
     "label": "Active hours by weekday and hour. {{summary}}",
     "separator": "; ",
     "empty": "No active browsing in this range",

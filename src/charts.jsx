@@ -11,7 +11,7 @@ import {weekHourMatrix,weekStartOf} from './heatmap.mjs';
 import {duration,formatDate,timeLabel} from './i18n.js';
 import {getChartTheme,timelineSwatchesFor} from './theme.mjs';
 echarts.use([BarChart,CustomChart,HeatmapChart,GridComponent,TooltipComponent,VisualMapComponent,CanvasRenderer]);
-function Chart({option,label,className,height,onClick}){
+function Chart({option,label,className,height,onClick,describedBy}){
   const ref=useRef(null);
   useEffect(()=>{
     const el=ref.current;
@@ -25,7 +25,7 @@ function Chart({option,label,className,height,onClick}){
     const observer=new ResizeObserver(()=>chart.resize());observer.observe(el);
     return()=>{observer.disconnect();chart.dispose();};
   },[option,onClick]);
-  return <div ref={ref} role="img" aria-label={label} className={className} style={height?{height}:undefined} tabIndex={onClick?-1:undefined}/>;
+  return <div ref={ref} role="img" aria-label={label} aria-describedby={describedBy} className={className} style={height?{height}:undefined} tabIndex={onClick?-1:undefined}/>;
 }
 const DIMMED_BAR_ALPHA=0.4;
 function withAlpha(hex,alpha){
@@ -142,10 +142,11 @@ export function Heatmap({rows,since,start,end,today,isDark=false,site=''}){
     xAxis:{type:'category',data:Array.from({length:24},(_,hour)=>String(hour)),axisTick:{show:false},axisLine:{lineStyle:{color:theme.axis}},axisLabel:{color:theme.label,fontSize:11,interval:2},splitLine:{show:false}},
     yAxis:{type:'category',inverse:true,data:matrix.weekdays.map(weekday=>weekdayName(weekday,'short')),axisTick:{show:false},axisLine:{show:false},axisLabel:{color:theme.labelMid,fontSize:12}},
     series:[{type:'heatmap',data:matrix.cells.map(cell=>[cell.hour,cell.row,cell.average]),itemStyle:{borderColor:theme.cell,borderWidth:3,borderRadius:3},emphasis:{itemStyle:{borderColor:theme.emphasis,borderWidth:2}}}]};
-  return <><div className="heatmap-scroll"><Chart option={option} className="heatmap-chart" label={t('heatmap.label',{summary:top.length?top.map(item).join(t('heatmap.separator')):t('heatmap.empty')})}/></div>
+  return <><p id="heatmap-average" className="heatmap-note">{t('heatmap.note')}</p>
+    <div className="heatmap-scroll"><Chart option={option} className="heatmap-chart" describedBy="heatmap-average" label={t('heatmap.label',{summary:top.length?top.map(item).join(t('heatmap.separator')):t('heatmap.empty')})}/></div>
     <p className="heatmap-legend"><i className="heatmap-scale" aria-hidden="true"/>{t('heatmap.legend',{min:duration(0),max:duration(peak)})}</p>
-    <h3 className="sr-only">{t('heatmap.top')}</h3>
-    <ul className="sr-only">{top.length?top.map(cell=><li key={`${cell.weekday}-${cell.hour}`}>{item(cell)}</li>):<li>{t('heatmap.empty')}</li>}</ul></>;
+    <h3 className="heatmap-top">{t('heatmap.top')}</h3>
+    <ul className="heatmap-peaks">{top.length?top.map(cell=><li key={`${cell.weekday}-${cell.hour}`}>{item(cell)}</li>):<li>{t('heatmap.empty')}</li>}</ul></>;
 }
 export function Timeline({spans, day, className='timeline-chart', lane=22, isDark=false, showEmpty=true, colorOf, onSelectSite, labelKey='timeline.label', emptyKey='timeline.empty', date=''}){
   const {t}=useTranslation();

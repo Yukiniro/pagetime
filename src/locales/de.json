@@ -79,7 +79,8 @@
   },
   "heatmap": {
     "title": "Aktive Zeiten",
-    "legend": "Hell {{min}}, dunkel {{max}}",
+    "note": "Jede Zelle ist die durchschnittliche aktive Zeit für diesen Wochentag und diese Stunde im gewählten Zeitraum, über die Tage dieses Wochentags, die im Zeitraum liegen.",
+    "legend": "Hell durchschnittlich {{min}}, dunkel durchschnittlich {{max}}",
     "label": "Aktive Zeiten nach Wochentag und Stunde. {{summary}}",
     "separator": "; ",
     "empty": "In diesem Zeitraum gibt es keine aktive Nutzung",
