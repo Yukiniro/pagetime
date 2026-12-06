@@ -81,7 +81,8 @@
   },
   "heatmap": {
     "title": "Heures actives",
-    "legend": "Clair {{min}}, foncé {{max}}",
+    "note": "Chaque case est la durée active moyenne de ce jour de la semaine et de cette heure sur la période choisie, pour les jours de ce jour de la semaine qui tombent dans la période.",
+    "legend": "Clair {{min}} en moyenne, foncé {{max}} en moyenne",
     "label": "Heures actives par jour et par heure. {{summary}}",
     "separator": " ; ",
     "empty": "Aucune navigation active sur cette période",
