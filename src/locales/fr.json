@@ -82,6 +82,10 @@
   "heatmap": {
     "title": "Heures actives",
     "note": "Chaque case est la durée active moyenne de ce jour de la semaine et de cette heure sur la période choisie, pour les jours de ce jour de la semaine qui tombent dans la période.",
+    "dayNote": "Chaque case est la durée active de cette heure pour ce jour.",
+    "dayLegend": "Clair {{min}}, foncé {{max}}",
+    "dayLabel": "Heures actives le {{date}}. {{summary}}",
+    "dayItem": "{{date}} {{from}}–{{to}} · {{duration}}",
     "legend": "Clair {{min}} en moyenne, foncé {{max}} en moyenne",
     "label": "Heures actives par jour et par heure. {{summary}}",
     "separator": " ; ",

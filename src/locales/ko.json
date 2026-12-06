@@ -78,6 +78,10 @@
   "heatmap": {
     "title": "활성 시간대",
     "note": "각 칸은 선택한 범위에서 그 요일이 실제로 있는 날의, 해당 요일과 해당 시간의 평균 활성 시간입니다.",
+    "dayNote": "각 칸은 이 날 해당 시간의 활성 시간입니다.",
+    "dayLegend": "옅은색 {{min}}, 진한색 {{max}}",
+    "dayLabel": "{{date}}의 활성 시간대. {{summary}}",
+    "dayItem": "{{date}} {{from}}–{{to}} · {{duration}}",
     "legend": "옅은색 평균 {{min}}, 진한색 평균 {{max}}",
     "label": "요일과 시간별 활성 시간대. {{summary}}",
     "separator": ", ",

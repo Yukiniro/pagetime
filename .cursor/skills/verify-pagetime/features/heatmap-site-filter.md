@@ -28,4 +28,5 @@ This journey needs hour rows for more than one site, or a ranked site that has v
 - A fresh preview stays on `[data-status="empty"]` and has no `Filter to` button. That is a failed precondition, not a cue to seed `pagetime-preview` or IndexedDB.
 - One recorded site cannot show the difference between the filtered heatmap and the full-site heatmap. The empty state needs a ranking row whose hour rows do not fall in the heatmap window.
 - The filter chip and the empty state both expose `Clear filter`. The empty-state button is the one inside `#active-hours-panel`.
+- Today, and any other one-day range, draws one row or the empty line. This journey chooses Last 7 days first so the graphic is the weekday-by-hour chart.
 - Do not click a heatmap cell. Hour and weekday filtering from a cell stays deferred.

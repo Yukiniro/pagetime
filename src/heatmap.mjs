@@ -1,4 +1,5 @@
 import { addDays, dateKey, midnight } from './model.mjs';
+import { dayCount } from './range.mjs';
 
 // firstDay is 1 (Monday) … 7 (Sunday). Prefer getWeekInfo(); older engines expose weekInfo. Unknown tags fall back to Monday.
 export function weekStartOf(locale) {
@@ -47,4 +48,19 @@ export function weekHourMatrix(rows, from, to, since, weekStart, today, site = '
 // True when the heatmap window has active milliseconds. `site` uses the weekHourMatrix match.
 export function heatmapHasActivity(rows, from, to, since, today, site = '') {
   return weekHourMatrix(rows ?? [], from, to, since, 0, today, site).cells.some(cell => cell.ms > 0);
+}
+
+// The chart to draw for the selected range. `from` and `to` are the range's local midnights, `to` exclusive.
+// One local day is that day's 24 hours, and `value` is that hour's active milliseconds.
+// Any longer range stays the weekday × hour chart, and `value` is the weekday average.
+// A single day with no active milliseconds is `empty`: the chart shows the existing empty line and no cells.
+export function heatmapView(rows, from, to, since, weekStart, today, site = '') {
+  const matrix = weekHourMatrix(rows, from, to, since, weekStart, today, site);
+  if (dayCount(from, to) !== 1) {
+    return { kind: 'week', weekdays: matrix.weekdays, cells: matrix.cells.map(cell => ({ ...cell, value: cell.average })) };
+  }
+  const weekday = new Date(midnight(from)).getDay();
+  const cells = matrix.cells.filter(cell => cell.weekday === weekday).map(cell => ({ ...cell, row: 0, value: cell.ms }));
+  if (!cells.some(cell => cell.ms > 0)) return { kind: 'empty', weekdays: [], cells: [] };
+  return { kind: 'day', weekdays: [weekday], cells };
 }

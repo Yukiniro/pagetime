@@ -78,6 +78,10 @@
   "heatmap": {
     "title": "活躍時段",
     "note": "每格是所選範圍內該星期幾、該小時的平均活躍時長，按範圍內實際出現的那些天計算。",
+    "dayNote": "每格是這一天該小時的活躍時長。",
+    "dayLegend": "淺色 {{min}}，深色 {{max}}",
+    "dayLabel": "{{date}}的活躍時段。{{summary}}",
+    "dayItem": "{{date}} {{from}}–{{to}} · {{duration}}",
     "legend": "淺色平均 {{min}}，深色平均 {{max}}",
     "label": "依星期和小時統計的活躍時段。{{summary}}",
     "separator": "；",

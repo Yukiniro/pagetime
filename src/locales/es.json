@@ -82,6 +82,10 @@
   "heatmap": {
     "title": "Horas activas",
     "note": "Cada celda es el tiempo activo medio de ese día de la semana y esa hora en el periodo seleccionado, entre los días de ese día de la semana que caen en el periodo.",
+    "dayNote": "Cada celda es el tiempo activo de esa hora en este día.",
+    "dayLegend": "Claro {{min}}, oscuro {{max}}",
+    "dayLabel": "Horas activas el {{date}}. {{summary}}",
+    "dayItem": "{{date}} {{from}}–{{to}} · {{duration}}",
     "legend": "Claro, media de {{min}}; oscuro, media de {{max}}",
     "label": "Horas activas por día de la semana y hora. {{summary}}",
     "separator": "; ",
