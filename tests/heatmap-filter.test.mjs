@@ -138,5 +138,5 @@ test('the overview heatmap uses the site match and the clear-filter empty state'
   assert.match(panel, /<FilterEmpty domain=\{filterSite\} onClear=\{\(\) => onFilter\(''\)\} \/>/);
   assert.match(panel, /Hour cells are not a filter; filtering by hour is deferred/);
   assert.doesNotMatch(heatmap, /onClick|onSelectSite|<button/);
-  assert.match(heatmap, /weekHourMatrix\(rows,start,end,since,weekStartOf\(i18n\.resolvedLanguage\),today,site\)/);
+  assert.match(heatmap, /heatmapView\(rows,start,end,since,weekStartOf\(i18n\.resolvedLanguage\),today,site\)/);
 });

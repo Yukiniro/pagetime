@@ -78,6 +78,10 @@
   "heatmap": {
     "title": "アクティブな時間帯",
     "note": "各マスは、選択した期間でその曜日が実際にある日についての、その曜日・その時間の平均アクティブ時間です。",
+    "dayNote": "各マスは、この日のその時間のアクティブ時間です。",
+    "dayLegend": "薄い色は {{min}}、濃い色は {{max}}",
+    "dayLabel": "{{date}}のアクティブな時間帯。{{summary}}",
+    "dayItem": "{{date}} {{from}}–{{to}} · {{duration}}",
     "legend": "薄い色は平均 {{min}}、濃い色は平均 {{max}}",
     "label": "曜日と時間ごとのアクティブな時間帯。{{summary}}",
     "separator": "、",

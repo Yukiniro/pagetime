@@ -80,6 +80,10 @@
   "heatmap": {
     "title": "Aktive Zeiten",
     "note": "Jede Zelle ist die durchschnittliche aktive Zeit für diesen Wochentag und diese Stunde im gewählten Zeitraum, über die Tage dieses Wochentags, die im Zeitraum liegen.",
+    "dayNote": "Jede Zelle ist die aktive Zeit dieser Stunde an diesem Tag.",
+    "dayLegend": "Hell {{min}}, dunkel {{max}}",
+    "dayLabel": "Aktive Zeiten am {{date}}. {{summary}}",
+    "dayItem": "{{date}} {{from}}–{{to}} · {{duration}}",
     "legend": "Hell durchschnittlich {{min}}, dunkel durchschnittlich {{max}}",
     "label": "Aktive Zeiten nach Wochentag und Stunde. {{summary}}",
     "separator": "; ",

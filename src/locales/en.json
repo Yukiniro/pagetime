@@ -80,6 +80,10 @@
   "heatmap": {
     "title": "Active hours",
     "note": "Each cell is the average active time for that weekday and hour in the selected range, across the days of that weekday that fall in the range.",
+    "dayNote": "Each cell is this day's active time for that hour.",
+    "dayLegend": "Light {{min}}, dark {{max}}",
+    "dayLabel": "Active hours on {{date}}. {{summary}}",
+    "dayItem": "{{date}} {{from}}–{{to}} · {{duration}}",
     "legend": "Light {{min}} average, dark {{max}} average",
     "label": "Active hours by weekday and hour. {{summary}}",
     "separator": "; ",

@@ -139,19 +139,13 @@ describe('heatmap average copy', () => {
     await view.unmount();
   });
 
-  test('one day of 20 minutes stays a 20 minute average and names that one day', async () => {
+  test('a one-day window still stores that hour as one day in the matrix', () => {
     const day = oct(7);
     const rows = [{ ...wednesday, ms: 20 * MINUTE }];
     const cell = weekHourMatrix(rows, day, oct(8), since, 0, day).cells.find(item => item.weekday === 3 && item.hour === 9);
     assert.equal(cell.days, 1);
+    assert.equal(cell.ms, 20 * MINUTE);
     assert.equal(cell.average, 20 * MINUTE);
-    const view = await render({ rows, since, start: day, end: oct(8), today: day });
-    const shown = view.host.textContent;
-    assert.ok(shown.includes('Average 20 min'));
-    assert.ok(shown.includes('1 day'));
-    assert.equal(shown.includes('4 days'), false);
-    assert.ok(shown.includes('Light 0 min average, dark 20 min average'));
-    await view.unmount();
   });
 
   test('a range with no active time keeps the empty line and the light end of the scale', async () => {
@@ -186,7 +180,7 @@ describe('heatmap average copy', () => {
     await view.unmount();
   });
 
-  test('Chinese copy names the 20 minute average and the one day, not the 80 minute total', async () => {
+  test('Chinese copy names the 20 minute average, not the 80 minute total', async () => {
     await i18n.changeLanguage('zh-CN');
     try {
       const four = await render({ rows: [{ ...wednesday, ms: 80 * MINUTE }], since, start: from, end: to, today });
@@ -197,13 +191,6 @@ describe('heatmap average copy', () => {
       assert.equal(fourText.includes('1 小时 20 分钟'), false);
       assert.ok(fourText.includes('浅色平均 0 分钟，深色平均 20 分钟'));
       await four.unmount();
-      const day = oct(7);
-      const one = await render({ rows: [{ ...wednesday, ms: 20 * MINUTE }], since, start: day, end: oct(8), today: day });
-      const oneText = one.host.textContent;
-      assert.ok(oneText.includes('平均 20 分钟'));
-      assert.ok(oneText.includes('涉及 1 天'));
-      assert.equal(oneText.includes('1 小时 20 分钟'), false);
-      await one.unmount();
     } finally {
       await i18n.changeLanguage('en');
     }
