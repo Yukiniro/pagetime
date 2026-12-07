@@ -154,6 +154,24 @@ h1,h2,h3{font-weight:500}.nav-item svg{width:18px;height:18px}@media(max-width:7
 .heatmap-caret { transition:transform 160ms ease-out; }
 .heatmap-caret.open { transform:rotate(180deg); }
 .heatmap-panel { padding:0 0 16px; }
+.heatmap-chart-frame { position:relative; min-width:0; }
+.heatmap-chart.is-selectable,
+.heatmap-chart.is-selectable canvas { cursor:pointer; }
+.heatmap-days { margin-top:12px; min-width:0; }
+.heatmap-days:focus { outline:none; }
+.heatmap-days:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.heatmap-days-title { display:flex; flex-direction:column; gap:2px; margin:0 0 4px; color:var(--ink); font-size:13px; font-weight:500; line-height:1.4; }
+.heatmap-days-kicker { color:var(--ink-soft); font-size:12px; font-weight:500; }
+.heatmap-days-note { margin:0 0 8px; max-width:68ch; color:var(--ink-soft); font-size:12px; line-height:1.5; }
+.heatmap-days ul { display:flex; flex-direction:column; gap:4px; margin:0; padding:0; list-style:none; }
+.heatmap-day-choice,
+.heatmap-day-quiet { display:flex; width:100%; min-height:44px; align-items:center; padding:8px; border-radius:4px; font:inherit; font-size:13px; line-height:1.4; font-variant-numeric:tabular-nums; text-align:left; overflow-wrap:anywhere; }
+.heatmap-day-choice { border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+.heatmap-day-choice:hover { background:var(--surface-tint); }
+.heatmap-day-choice:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.heatmap-day-quiet { color:var(--ink-soft); }
+.heatmap-peak { display:block; width:100%; min-height:44px; margin:0; padding:8px 0; border:0; background:none; color:inherit; font:inherit; font-size:12px; line-height:1.5; font-variant-numeric:tabular-nums; text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+.heatmap-peak:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 .contents { display:contents; }
 .ledger-empty { min-height:320px; margin-top:32px; border:0; background:var(--background); }
 .skel-label { height:18px; width:5.5rem; }

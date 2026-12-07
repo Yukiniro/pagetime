@@ -88,6 +88,10 @@
     "empty": "所選範圍內還沒有活躍瀏覽",
     "top": "最活躍的時段",
     "item": "{{weekday}} {{from}}–{{to}} · 平均 {{duration}} · {{days}}",
+    "open": "查看構成這個平均的日子：{{summary}}",
+    "composition": "構成這個平均的日子",
+    "compositionNote": "範圍內這個星期幾的每一天，以及那天該小時的活躍時長。",
+    "compositionDay": "{{date}} · {{duration}}",
     "days_other": "涉及 {{count}} 天"
   },
   "ranking": {

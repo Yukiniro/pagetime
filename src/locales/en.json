@@ -90,6 +90,10 @@
     "empty": "No active browsing in this range",
     "top": "Busiest hours",
     "item": "{{weekday}} {{from}}–{{to}} · Average {{duration}} · {{days}}",
+    "open": "Show the days in this average: {{summary}}",
+    "composition": "Days in this average",
+    "compositionNote": "Each day of this weekday in the selected range, and that hour's active time.",
+    "compositionDay": "{{date}} · {{duration}}",
     "days_one": "{{count}} day",
     "days_other": "{{count}} days"
   },

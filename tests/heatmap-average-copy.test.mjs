@@ -202,11 +202,15 @@ test('the average line and the busiest list stay in the page when motion is redu
   const charts = readFileSync(new URL('../src/charts.jsx', import.meta.url), 'utf8');
   const heatmap = charts.slice(charts.indexOf('export function Heatmap'), charts.indexOf('export function Timeline'));
   assert.match(heatmap, /id="heatmap-average"/);
+  assert.match(heatmap, /className="heatmap-note"/);
   assert.match(heatmap, /className="heatmap-peaks"/);
-  assert.doesNotMatch(heatmap, /sr-only|<button|onClick|onSelectSite/);
+  assert.equal(heatmap.includes('className="sr-only heatmap-note"'), false);
+  assert.equal(heatmap.includes('className="heatmap-peaks sr-only"'), false);
+  assert.equal(heatmap.includes('heatmap-days sr-only'), false);
   assert.equal(css.includes('.heatmap-note{display:none'), false);
   assert.equal(css.includes('.heatmap-peaks{display:none'), false);
   const reduce = css.slice(css.indexOf('@media(prefers-reduced-motion:reduce)'));
   assert.equal(reduce.includes('heatmap-note'), false);
   assert.equal(reduce.includes('heatmap-peaks'), false);
+  assert.equal(reduce.includes('heatmap-days'), false);
 });

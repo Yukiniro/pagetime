@@ -88,6 +88,10 @@
     "empty": "所选范围内还没有活跃浏览",
     "top": "最活跃的时段",
     "item": "{{weekday}} {{from}}–{{to}} · 平均 {{duration}} · {{days}}",
+    "open": "查看构成这个平均的日子：{{summary}}",
+    "composition": "构成这个平均的日子",
+    "compositionNote": "范围内这个星期几的每一天，以及那天该小时的活跃时长。",
+    "compositionDay": "{{date}} · {{duration}}",
     "days_other": "涉及 {{count}} 天"
   },
   "ranking": {
