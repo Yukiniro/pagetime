@@ -68,6 +68,12 @@ test('homepage introduces features before privacy and retains all three trust st
       .filter(id => ['product', 'features', 'privacy', 'install', 'faq'].includes(id));
     assert.deepEqual(sections, ['product', 'features', 'privacy', 'install', 'faq']);
     assert.deepEqual([...document.querySelectorAll('#privacy h2')].map(heading => heading.textContent), ['Stored locally', 'No account needed', 'Open source']);
+    const installCopy = () => {
+      const html = renderToStaticMarkup(React.createElement(I18nextProvider, { i18n }, React.createElement(Home)));
+      return parseHTML(`<html><body>${html}</body></html>`).document.querySelector('#install .home-section-heading p').textContent;
+    };
+    assert.match(installCopy(), /Install the current version from the GitHub ZIP/);
+    assert.match(installCopy(), /has not caught up with this version/);
     const dashboardSrc = () => {
       const html = renderToStaticMarkup(React.createElement(I18nextProvider, { i18n }, React.createElement(Home)));
       return parseHTML(`<html><body>${html}</body></html>`).document.querySelector('.home-dashboard').getAttribute('src');
@@ -78,6 +84,7 @@ test('homepage introduces features before privacy and retains all three trust st
       const src = dashboardSrc();
       assert.match(src, /\/dashboard\.webp$/, `${code} uses the Chinese product image. tests/homepage.test.mjs`);
       assert.doesNotMatch(src, /dashboard-en/, code);
+      if (code === 'zh-CN') assert.match(installCopy(), /尚未跟上这个版本/);
     }
     await i18n.changeLanguage('ja');
     assert.match(dashboardSrc(), /dashboard-en\.webp/, 'non-Chinese locales use the English product image. tests/homepage.test.mjs');
