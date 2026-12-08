@@ -6,6 +6,7 @@ Drive one file per journey. Selectors assume English (`pagetime-language` = `en`
 | --- | --- | --- |
 | 官网首页与安装说明 | [website-homepage.md](website-homepage.md) | Preview at `/home.html`. Marketing illustrations are separate from the empty dashboard at `/`. |
 | 官网内容、FAQ 与中英产品图 | [website-content.md](website-content.md) | Preview at `/home.html`. Ten page locales and Chinese/English text-bearing artwork. |
+| 官网常见问题：离开后是否计时，以及 31 天访问明细 | [website-faq.md](website-faq.md) | Preview at `/home.html`. Seven questions. The two new answers stay in plain language and keep the timing-doc link. |
 | PageTime 品牌图标 | [brand-mark.md](brand-mark.md) | Preview and extension. Empty ledger is sufficient. |
 | 一页账本概览与日期范围 | [overview-range.md](overview-range.md) | Preview or extension. KPI, chart, and heatmap need a non-empty ledger. |
 | 当前范围的站点占比 | [site-share.md](site-share.md) | Preview or extension. The share bar needs day totals. An empty preview has no bar. |

@@ -97,6 +97,14 @@
         "question": "Does it read page contents or record private windows?",
         "answer": "It records hostnames, visit times and active time. It does not save page text, full URLs or titles, and does not record incognito windows."
       },
+      "active": {
+        "question": "Does it keep counting after I step away?",
+        "answer": "Active time counts the page you are browsing in the foreground. After you are idle past the idle threshold you set, further time is not counted; the time before that threshold still is. If the current tab is playing sound and is not muted, “Keep counting while audio plays” can keep counting through that idle time. When the sound stops, the tab is muted, or you turn the switch off, that idle time stops counting. Page text is not read."
+      },
+      "retention": {
+        "question": "Can I still look up every visit from a month ago?",
+        "answer": "Each visit is kept only for the last 31 days, including today. Earlier days still show their day totals on the overview: those days were recorded, and only the visit-by-visit list is no longer shown."
+      },
       "backup": {
         "question": "Can I export and restore my records?",
         "answer": "Export JSON for a complete backup, or CSV for date-and-site totals. Restore JSON inside the installed extension; confirming replaces your current ledger and settings."

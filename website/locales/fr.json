@@ -97,6 +97,14 @@
         "question": "L’extension lit-elle les pages ou enregistre-t-elle la navigation privée ?",
         "answer": "Elle enregistre les noms d’hôte, les heures de visite et le temps actif. Elle ne conserve ni texte, ni URL complète, ni titre, et n’enregistre pas les fenêtres privées."
       },
+      "active": {
+        "question": "Le temps continue-t-il après une absence ?",
+        "answer": "Le temps actif compte la page consultée au premier plan. Passé le seuil d’inactivité que vous réglez, il n’est plus compté ; la période avant ce seuil l’est encore. Si l’onglet en cours émet du son et n’est pas muet, « Continuer à compter pendant la lecture audio » peut continuer à compter ce temps. Le comptage s’arrête si le son cesse, si l’onglet est muet ou si vous coupez l’option. Le texte des pages n’est pas lu."
+      },
+      "retention": {
+        "question": "Puis-je encore retrouver chaque visite d’il y a un mois ?",
+        "answer": "Chaque visite n’est conservée que pendant les 31 derniers jours, aujourd’hui compris. Les jours plus anciens affichent toujours leurs totaux quotidiens dans l’aperçu : ces jours ont bien été enregistrés, seule la liste visite par visite n’apparaît plus."
+      },
       "backup": {
         "question": "Puis-je exporter et restaurer mes données ?",
         "answer": "Le JSON fournit une sauvegarde complète et le CSV des totaux par date et site. Restaurez le JSON dans l’extension installée ; la confirmation remplace le journal et les réglages actuels."

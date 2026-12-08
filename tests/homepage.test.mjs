@@ -68,10 +68,22 @@ test('homepage introduces features before privacy and retains all three trust st
       .filter(id => ['product', 'features', 'privacy', 'install', 'faq'].includes(id));
     assert.deepEqual(sections, ['product', 'features', 'privacy', 'install', 'faq']);
     assert.deepEqual([...document.querySelectorAll('#privacy h2')].map(heading => heading.textContent), ['Stored locally', 'No account needed', 'Open source']);
-    const dashboardSrc = () => {
-      const html = renderToStaticMarkup(React.createElement(I18nextProvider, { i18n }, React.createElement(Home)));
-      return parseHTML(`<html><body>${html}</body></html>`).document.querySelector('.home-dashboard').getAttribute('src');
-    };
+    const page = () => parseHTML(`<html><body>${renderToStaticMarkup(React.createElement(I18nextProvider, { i18n }, React.createElement(Home)))}</body></html>`).document;
+    const faqQuestions = doc => [...doc.querySelectorAll('#faq [data-slot="accordion-trigger"]')].map(node => node.textContent.trim());
+    assert.deepEqual(faqQuestions(document), [
+      'Which browsers are supported?',
+      'Do I need an account or have to upload my records?',
+      'Does it read page contents or record private windows?',
+      'Does it keep counting after I step away?',
+      'Can I still look up every visit from a month ago?',
+      'Can I export and restore my records?',
+      'Why are there no records just after installation?',
+    ]);
+    const timing = document.querySelector('#faq .home-faq-links a');
+    assert.equal(timing.textContent, 'Timing rules and privacy notes');
+    assert.equal(timing.getAttribute('href'), 'https://github.com/Yukiniro/pagetime/blob/main/docs/timing.md');
+    assert.equal(timing.getAttribute('target'), '_blank');
+    const dashboardSrc = () => page().querySelector('.home-dashboard').getAttribute('src');
     assert.match(dashboardSrc(), /dashboard-en\.webp/, 'English uses the English product image. tests/homepage.test.mjs');
     for (const code of ['zh-CN', 'zh-TW']) {
       await i18n.changeLanguage(code);
@@ -79,6 +91,20 @@ test('homepage introduces features before privacy and retains all three trust st
       assert.match(src, /\/dashboard\.webp$/, `${code} uses the Chinese product image. tests/homepage.test.mjs`);
       assert.doesNotMatch(src, /dashboard-en/, code);
     }
+    await i18n.changeLanguage('zh-CN');
+    const zh = page();
+    assert.deepEqual(faqQuestions(zh), [
+      '支持哪些浏览器？',
+      '需要账号或上传浏览记录吗？',
+      '会读取网页内容或记录无痕浏览吗？',
+      '离开之后，还会计时吗？',
+      '一个月前的每一次打开，还能查到吗？',
+      '记录可以导出和恢复吗？',
+      '为什么刚安装时没有历史记录？',
+    ]);
+    const zhTiming = zh.querySelector('#faq .home-faq-links a');
+    assert.equal(zhTiming.textContent, '计时规则与隐私说明');
+    assert.equal(zhTiming.getAttribute('href'), 'https://github.com/Yukiniro/pagetime/blob/main/docs/timing.zh-CN.md');
     await i18n.changeLanguage('ja');
     assert.match(dashboardSrc(), /dashboard-en\.webp/, 'non-Chinese locales use the English product image. tests/homepage.test.mjs');
   } finally {
