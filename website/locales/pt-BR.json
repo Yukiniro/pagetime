@@ -28,8 +28,6 @@
     "timelineDescription": "Reveja a linha do tempo para ver como seu tempo se divide entre os sites.",
     "timelineAlt": "Exemplo de uma linha do tempo diária alternando navegação ativa e períodos de inatividade.",
     "timelineTotal": "Total {{duration}}",
-    "timelineActive": "Navegação ativa",
-    "timelineIdle": "Inatividade",
     "install": {
       "title": "Instalar o PageTime",
       "description": "Para Chrome e Edge no computador. Instale usando o pacote ZIP da extensão.",

@@ -28,8 +28,6 @@
     "timelineDescription": "Sieh in der Zeitleiste, wie sich deine Zeit auf Websites verteilt.",
     "timelineAlt": "Beispiel einer Tageszeitleiste mit aktiver Browsernutzung und Leerlauf.",
     "timelineTotal": "Gesamt {{duration}}",
-    "timelineActive": "Aktive Browsernutzung",
-    "timelineIdle": "Leerlauf",
     "install": {
       "title": "PageTime installieren",
       "description": "Für Chrome und Edge auf dem Desktop. Installation über das ZIP-Paket.",

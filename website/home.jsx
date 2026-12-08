@@ -5,10 +5,13 @@ import { Button } from '../src/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../src/components/ui/dialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '../src/components/ui/dropdown-menu';
 import { docLinks, REPO_URL } from '../src/docs-links.mjs';
-import { duration, formatDate, languages, timeLabel } from './i18n.js';
+import { duration, formatDate, languages } from './i18n.js';
 import dashboardZh from './assets/dashboard.webp';
 import dashboardEn from './assets/dashboard-en.webp';
-import timelineImage from './assets/timeline.webp';
+import ledgerZh from './assets/ledger.webp';
+import ledgerEn from './assets/ledger-en.webp';
+import timelineZh from './assets/timeline.webp';
+import timelineEn from './assets/timeline-en.webp';
 import { HomeDetails, HomeFeatures, InstallSteps } from './home-details.jsx';
 
 function HomeLanguage() {
@@ -26,7 +29,10 @@ export function Home() {
   const { t, i18n } = useTranslation();
   const [installOpen, setInstallOpen] = useState(false);
   const docs = docLinks(i18n.resolvedLanguage);
-  const dashboardImage = i18n.resolvedLanguage.startsWith('zh') ? dashboardZh : dashboardEn;
+  const chinese = i18n.resolvedLanguage.startsWith('zh');
+  const dashboardImage = chinese ? dashboardZh : dashboardEn;
+  const ledgerImage = chinese ? ledgerZh : ledgerEn;
+  const timelineImage = chinese ? timelineZh : timelineEn;
   const exampleDay = new Date(2026, 9, 24);
   useEffect(() => {
     document.title = t('home.title');
@@ -62,10 +68,10 @@ export function Home() {
       </section>
 
       <section className="home-product home-container" aria-label={t('home.features')}>
-        <img className="home-dashboard" src={dashboardImage} width="1383" height="1137" alt={t('home.dashboardAlt')} fetchPriority="high" />
+        <img className="home-dashboard" src={dashboardImage} width="2560" height="2196" alt={t('home.dashboardAlt')} fetchPriority="high" />
       </section>
 
-      <HomeFeatures dashboardImage={dashboardImage} />
+      <HomeFeatures ledgerImage={ledgerImage} />
 
       <section id="privacy" className="home-trust home-container" aria-label={t('home.privacy')}>
         {[['local', Laptop], ['account', LockSimple], ['open', Code]].map(([key, Icon]) => <div className="home-trust-item" key={key}>
@@ -79,9 +85,7 @@ export function Home() {
         <p>{t('home.timelineDescription')}</p>
         <figure className="home-timeline">
           <figcaption><span>{formatDate(exampleDay, { month: 'long', day: 'numeric', weekday: 'short' })}</span><span>{t('home.timelineTotal', { duration: duration((4 * 60 + 32) * 60_000) })}</span></figcaption>
-          <div className="home-timeline-track"><img src={timelineImage} width="2243" height="701" alt={t('home.timelineAlt')} loading="lazy" /></div>
-          <div className="home-time-axis" aria-hidden="true">{[0, 6, 12, 18].map(hour => <span key={hour}>{timeLabel(new Date(2026, 9, 24, hour))}</span>)}<span>{timeLabel(new Date(2026, 9, 25))}</span></div>
-          <div className="home-timeline-legend"><span>{t('home.timelineActive')}</span><span>{t('home.timelineIdle')}</span></div>
+          <div className="home-timeline-track"><img src={timelineImage} width="2400" height="654" alt={t('home.timelineAlt')} loading="lazy" /></div>
         </figure>
       </section>
       <HomeDetails onInstall={() => setInstallOpen(true)} />

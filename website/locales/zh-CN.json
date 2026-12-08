@@ -28,8 +28,6 @@
     "timelineDescription": "按时间线回顾当天的浏览活动，了解时间在不同网站间的分配。",
     "timelineAlt": "一天中活跃浏览与空闲时段交替的时间线示意。",
     "timelineTotal": "总计 {{duration}}",
-    "timelineActive": "活跃浏览",
-    "timelineIdle": "空闲时段",
     "install": {
       "title": "安装 PageTime",
       "description": "适用于桌面版 Chrome 和 Edge，通过下载扩展包安装。",

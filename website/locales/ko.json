@@ -28,8 +28,6 @@
     "timelineDescription": "타임라인을 되짚어 보며 사이트별 시간 배분을 확인하세요.",
     "timelineAlt": "활성 브라우징과 유휴 시간이 번갈아 나타나는 하루 타임라인 예시.",
     "timelineTotal": "합계 {{duration}}",
-    "timelineActive": "활성 브라우징",
-    "timelineIdle": "유휴 시간",
     "install": {
       "title": "PageTime 설치",
       "description": "데스크톱 Chrome 및 Edge용입니다. 확장 프로그램 ZIP 파일로 설치합니다.",

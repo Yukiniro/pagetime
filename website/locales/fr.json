@@ -28,8 +28,6 @@
     "timelineDescription": "Parcourez la chronologie pour voir le temps passé sur chaque site.",
     "timelineAlt": "Exemple de chronologie quotidienne alternant navigation active et périodes d’inactivité.",
     "timelineTotal": "Total {{duration}}",
-    "timelineActive": "Navigation active",
-    "timelineIdle": "Inactivité",
     "install": {
       "title": "Installer PageTime",
       "description": "Pour Chrome et Edge sur ordinateur. Installation depuis le fichier ZIP de l’extension.",
