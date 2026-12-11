@@ -1,6 +1,6 @@
 # 站点过滤时活跃时段跟着过滤
 
-The Active hours block stays collapsed until it is opened, then uses the selected range. With a site filter on, the expanded heatmap averages only that merged site (`row.site` matches the ranking key). Clearing the filter draws every site again. A filtered site with no hour rows inside the heatmap window shows the chart's clear-filter empty state. Clicking a cell does not filter by hour or weekday.
+The Active hours block stays collapsed until it is opened, then uses the selected range. With a site filter on, the expanded heatmap averages only that merged site (`row.site` matches the ranking key). Clearing the filter draws every site again. A filtered site with no hour rows inside the heatmap window shows the chart's clear-filter empty state. Clicking a cell does not filter by hour or weekday. On a multi-day chart, opening a cell lists the days in that average; that journey is [heatmap-day-composition.md](heatmap-day-composition.md).
 
 ## Sub-features
 
@@ -29,4 +29,4 @@ This journey needs hour rows for more than one site, or a ranked site that has v
 - One recorded site cannot show the difference between the filtered heatmap and the full-site heatmap. The empty state needs a ranking row whose hour rows do not fall in the heatmap window.
 - The filter chip and the empty state both expose `Clear filter`. The empty-state button is the one inside `#active-hours-panel`.
 - Today, and any other one-day range, draws one row or the empty line. This journey chooses Last 7 days first so the graphic is the weekday-by-hour chart.
-- Do not click a heatmap cell. Hour and weekday filtering from a cell stays deferred.
+- Do not click a heatmap cell in this journey. Opening one lists the days in the average and does not filter by hour or weekday. See [heatmap-day-composition.md](heatmap-day-composition.md).
