@@ -32,7 +32,7 @@
     "timelineIdle": "유휴 시간",
     "install": {
       "title": "PageTime 설치",
-      "description": "데스크톱 Chrome 및 Edge용입니다. 확장 프로그램 ZIP 파일로 설치합니다.",
+      "description": "데스크톱 Chrome 및 Edge용입니다. 현재 버전은 GitHub ZIP으로 설치하세요. Chrome 웹 스토어 소개는 이 버전을 아직 따라오지 못했습니다.",
       "close": "설치 안내 닫기",
       "getTitle": "다운로드 및 압축 풀기",
       "getDescription": "GitHub Releases에서 pagetime 확장 프로그램 ZIP을 다운로드하고 고정 폴더에 압축을 푸세요.",

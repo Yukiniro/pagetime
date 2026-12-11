@@ -4,27 +4,33 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-看见浏览时间去了哪里。PageTime 在本机记录网页访问与活跃浏览时长，用时间线、趋势和站点排行呈现你的浏览足迹。
+看见浏览时间去了哪里。PageTime 在本机记录网页访问与活跃浏览时长。按今天、近 7 天、近 30 天或自定义范围，查看活跃时长和各站点占比。
 
-[从 Chrome 应用商店安装](https://chromewebstore.google.com/detail/pagetime/mgkjfbmfjjinomnajdllibjbgjbdhipj) · [官网](https://pagetime.yukiniro.workers.dev/home.html)
+[下载 GitHub ZIP](https://github.com/Yukiniro/pagetime/releases/latest) · [官网](https://pagetime.yukiniro.workers.dev/home.html)
 
-![PageTime 产品示意图](website/assets/dashboard.webp)
+![PageTime 账本：顶栏、所选范围的活跃时长和站点占比](website/assets/dashboard.webp)
 
-*产品示意图，包含示例数据，并非真实浏览记录截图。安装后的账本从空开始。*
+*示例数据，不是真实浏览记录。安装后的账本从空开始。*
 
 ## 功能
 
-- 按今天、近 7 天、近 30 天或自定义日期查看活跃时间、访问次数和站点排行。
-- 通过每日趋势、单日时间线和站点详情了解浏览活动。
+- 按今天、近 7 天、近 30 天或自定义范围查看活跃时长和站点占比，并可切换到每日趋势。
+- 用活跃时段看习惯，用访问记录核对具体时刻。
 - 工具栏小窗快速查看今日时长、常用站点，暂停或恢复记录。
 - 用黑名单或白名单控制记录范围，导出 JSON / CSV，并从有效 JSON 备份恢复。
 - 支持十种界面语言，主题跟随系统，也可选择浅色或深色。
 
 ## 安装与使用
 
-推荐从上方 Chrome 应用商店安装。点击工具栏图标查看今日活动，选择“打开仪表盘”查看完整统计。安装前的浏览历史不会被导入。
+适用于桌面版 Chrome 和 Edge。当前版本请从 [GitHub ZIP](https://github.com/Yukiniro/pagetime/releases/latest) 安装。[Chrome 应用商店列表](https://chromewebstore.google.com/detail/pagetime/mgkjfbmfjjinomnajdllibjbgjbdhipj)尚未跟上这个版本。
 
-手动安装 Chrome / Edge：从 [GitHub Releases](https://github.com/Yukiniro/pagetime/releases/latest) 下载 Chrome ZIP，解压后在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，选择“加载已解压的扩展程序”。更新侧载版本时覆盖原文件夹并重新加载，以保留扩展 ID 和本地记录。
+1. 在 GitHub 发布页下载 pagetime ZIP 扩展包，解压到一个固定文件夹。
+2. 打开 `chrome://extensions` 或 `edge://extensions`，开启开发者模式。
+3. 点击“加载已解压的扩展程序”，选择刚才解压的文件夹。把 PageTime 固定到工具栏，开始浏览即可记录。
+
+点击工具栏图标查看今日活动，选择“打开仪表盘”查看完整账本。安装前的浏览历史不会被导入。
+
+更新手动加载的版本时，用新文件覆盖原文件夹，再重新加载扩展，可保留扩展身份和本地记录。
 
 ## 隐私
 
