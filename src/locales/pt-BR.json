@@ -92,6 +92,10 @@
     "empty": "Não há navegação ativa neste período",
     "top": "Horários mais ativos",
     "item": "{{weekday}} {{from}}–{{to}} · Média {{duration}} · {{days}}",
+    "open": "Mostrar os dias desta média: {{summary}}",
+    "composition": "Dias desta média",
+    "compositionNote": "Cada dia deste dia da semana no período selecionado e o tempo ativo dessa hora nesse dia.",
+    "compositionDay": "{{date}} · {{duration}}",
     "days_one": "{{count}} dia",
     "days_many": "{{count}} dias",
     "days_other": "{{count}} dias"
