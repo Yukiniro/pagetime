@@ -28,8 +28,6 @@
     "timelineDescription": "Revisa la línea de tiempo para ver cómo repartes tu tiempo entre sitios.",
     "timelineAlt": "Ejemplo de una línea de tiempo diaria con navegación activa y períodos de inactividad.",
     "timelineTotal": "Total {{duration}}",
-    "timelineActive": "Navegación activa",
-    "timelineIdle": "Inactividad",
     "install": {
       "title": "Instalar PageTime",
       "description": "Para Chrome y Edge de escritorio. Instala la versión actual desde el ZIP de GitHub. La ficha de Chrome Web Store todavía no está al día con esta versión.",

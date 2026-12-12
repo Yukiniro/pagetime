@@ -27,7 +27,7 @@ html { scroll-padding-top: 32px; }
 .home-secondary:hover { background: var(--muted); }
 .home-compatibility { margin: 24px 0 0; font-size: 13px; color: var(--home-muted); }
 .home-product { position: relative; width: min(1184px, calc(100% - 96px)); }
-.home-dashboard { position: relative; display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / 5%); }
+.home-dashboard { position: relative; display: block; width: 100%; height: auto; aspect-ratio: auto; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / 5%); }
 .home-trust { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 64px; gap: 32px; }
 .home-trust-item { display: flex; gap: 16px; align-items: center; min-width: 0; }
 .home-trust-item + .home-trust-item { border-left: 1px solid var(--border); padding-left: 32px; }
@@ -39,12 +39,8 @@ html { scroll-padding-top: 32px; }
 .home-story > p { margin: 16px auto 0; color: var(--home-muted); font-size: 16px; max-width: 740px; text-wrap: balance; }
 .home-timeline { margin: 40px 0 0; }
 .home-timeline figcaption { display: flex; justify-content: space-between; gap: 20px; font-size: 13px; margin-bottom: 16px; color: var(--home-muted); text-align: left; }
-.home-timeline-track { position: relative; width: 100%; aspect-ratio: 28 / 1; overflow: hidden; border-radius: 4px; border: 1px solid var(--border); }
-.home-timeline-track img { position: absolute; top: 50%; width: 100%; height: auto; display: block; transform: translateY(-50%); }
-.home-time-axis { display: flex; justify-content: space-between; margin-top: 12px; font-size: 12px; color: var(--home-muted); }
-.home-timeline-legend { display: flex; justify-content: center; gap: 24px; font-size: 12px; color: var(--home-muted); margin-top: 20px; }
-.home-timeline-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2875ff; margin-right: 8px; }
-.home-timeline-legend span + span::before { background: #e3ebf6; }
+.home-timeline-track { width: 100%; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
+.home-timeline-track img { display: block; width: 100%; height: auto; }
 .home-footer { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding-block: 36px; border-top: 1px solid var(--border); color: var(--home-muted); font-size: 12px; }
 .home-footer-brand { font-size: 15px; font-weight: 500; color: var(--home-ink); }
 .home-footer-links { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
@@ -80,8 +76,8 @@ html { scroll-padding-top: 32px; }
 .home-spotlight-copy li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; }
 .home-spotlight-copy li svg { flex-shrink: 0; color: var(--home-blue); margin-top: 2px; }
 .home-ranking-figure { margin: 0; min-width: 0; }
-.home-ranking-crop { position: relative; width: 100%; aspect-ratio: 2.85; overflow: hidden; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
-.home-ranking-crop img { position: absolute; width: 128%; max-width: none; left: -25%; top: 0; height: auto; transform: translateY(-66%); }
+.home-ledger { width: 100%; overflow: hidden; background: var(--background); border: 1px solid var(--border); border-radius: 8px; }
+.home-ledger img { display: block; width: 100%; height: auto; }
 .home-ranking-figure figcaption { margin-top: 16px; font-size: 12px; color: var(--home-muted); text-align: center; }
 .home-capabilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 80px; }
 .home-capabilities article { min-width: 0; padding-block: 36px; border-top: 1px solid var(--border); }
@@ -155,8 +151,6 @@ html { scroll-padding-top: 32px; }
   .home-story > p { font-size: 14px; }
   .home-timeline { margin-top: 40px; }
   .home-timeline figcaption { font-size: 12px; flex-wrap: wrap; gap: 6px 16px; }
-  .home-timeline-track { min-height: 22px; }
-  .home-time-axis { font-size: 12px; }
   .home-footer { flex-wrap: wrap; gap: 16px; }
   .home-footer-links { gap: 16px; }
   .home-install { padding: 24px; }

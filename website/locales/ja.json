@@ -28,8 +28,6 @@
     "timelineDescription": "タイムラインを振り返り、各サイトに使った時間を確認できます。",
     "timelineAlt": "アクティブな閲覧とアイドル時間を示す一日のタイムライン例。",
     "timelineTotal": "合計 {{duration}}",
-    "timelineActive": "アクティブな閲覧",
-    "timelineIdle": "アイドル時間",
     "install": {
       "title": "PageTime をインストール",
       "description": "デスクトップ版 Chrome・Edge 用。いまの版は GitHub の ZIP からインストールします。Chrome ウェブストアの掲載内容は、この版にまだ追いついていません。",

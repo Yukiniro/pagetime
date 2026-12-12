@@ -28,8 +28,6 @@
     "timelineDescription": "Look back along the timeline to see how your time is shared across websites.",
     "timelineAlt": "An illustrative day timeline alternating between active browsing and idle periods.",
     "timelineTotal": "Total {{duration}}",
-    "timelineActive": "Active browsing",
-    "timelineIdle": "Idle time",
     "install": {
       "title": "Install PageTime",
       "description": "For desktop Chrome and Edge. Install the current version from the GitHub ZIP. The Chrome Web Store listing has not caught up with this version.",
