@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { isExtension, watchLedgerError } from './data.js';
 import { daysBetween, hoursBetween, openLedger, readDomains, readEarliestRecordedRows, readHead, recentVisits, siteDays, siteHours, spansBetween } from './ledger.mjs';
 import { readComparison } from './compare.mjs';
-import { compareFromSnapshot, detailSeriesArgs, siteSeries, siteSeriesFromSnapshot, VISIT_LIST_LIMIT, viewFromLedger, viewFromSnapshot } from './ledger-view.mjs';
+import { compareFromSnapshot, detailSeriesArgs, siteSeries, siteSeriesFromSnapshot, viewFromLedger, viewFromSnapshot } from './ledger-view.mjs';
 import { readSitePeriodShare, sitePeriodShareFromSnapshot } from './site-period-share.mjs';
 import { addDays, dateKey, openCredit } from './model.mjs';
 import { customRangeSince, timelineDay, trendWindow } from './range.mjs';
@@ -39,7 +39,7 @@ function useExtensionLedger(range) {
         daysBetween(db, fetchFrom, fetchTo),
         hoursBetween(db, displayFrom, displayTo),
         spansBetween(db, chartDay, addDays(chartDay, 1)),
-        recentVisits(db, range.start, range.end, ids, VISIT_LIST_LIMIT, range.hour),
+        recentVisits(db, range.start, range.end, ids, null, range.hour),
       ]);
       const rows = {
         state: head.state,

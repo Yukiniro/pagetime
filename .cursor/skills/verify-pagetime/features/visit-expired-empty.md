@@ -27,3 +27,5 @@ Extension only; the preview cannot hold 31-day-old totals without seeding. `test
 
 - The count line above the table counts day-row visits, so an expired range can read `4 visits` with an empty table.
 - Do not seed `pagetime-preview` to try this in the preview.
+
+Day sections list stored visit rows only. A day that still has a day total and no visit row does not gain a section. The empty line stays the expired line or the no-match line by the rules above.
