@@ -9,7 +9,7 @@
     "download": "Télécharger l’extension",
     "github": "Voir sur GitHub",
     "compatibility": "Pour Chrome et Edge · Sans compte",
-    "dashboardAlt": "Exemple du tableau de bord PageTime affichant le temps actif, les tendances et les sites les plus visités du 18 au 24 octobre.",
+    "dashboardAlt": "Exemple de l’aperçu PageTime avec le temps actif, la répartition et une liste de sites du 18 au 24 octobre.",
     "trust": {
       "local": {
         "title": "Stockage local",
@@ -25,8 +25,8 @@
       }
     },
     "timelineTitle": "Découvrez le rythme de vos journées en ligne.",
-    "timelineDescription": "Parcourez la chronologie pour voir le temps passé sur chaque site.",
-    "timelineAlt": "Exemple de chronologie quotidienne alternant navigation active et périodes d’inactivité.",
+    "timelineDescription": "Commencez par la répartition : quels sites prennent le plus de temps sur cette période. Ouvrez un jour depuis la tendance quotidienne ou les heures actives, puis vérifiez dans l’historique des visites ce qui était ouvert à ce moment-là.",
+    "timelineAlt": "Heures actives d’un jour d’exemple : une seule ligne pour les heures de ce jour.",
     "timelineTotal": "Total {{duration}}",
     "install": {
       "title": "Installer PageTime",
@@ -45,13 +45,13 @@
       "title": "De la vue d’ensemble à chaque détail.",
       "description": "Commencez par la journée entière, puis explorez une date ou un site qui vous intéresse.",
       "rankingTitle": "Quels sites prennent votre temps ?",
-      "rankingDescription": "Le temps actif et les visites racontent des choses différentes. Comparez leurs classements, puis ouvrez un site pour en explorer l’activité.",
-      "rankingAlt": "Exemple de classements par temps actif et visites, avec des barres bleues relatives.",
-      "rankingCaption": "Les mêmes sites, deux perspectives utiles.",
+      "rankingDescription": "Une liste montre la part de temps actif de chaque site sur cette période, avec son nombre de visites. Filtrez un site, ouvrez un jour et consultez l’historique des visites.",
+      "rankingAlt": "Exemple de liste de sites : part du temps actif et nombre de visites.",
+      "rankingCaption": "Part de cette période, avec le nombre de visites.",
       "points": {
         "range": "Aujourd’hui, les 7 ou 30 derniers jours, ou votre propre période.",
-        "site": "Filtrez la vue d’ensemble par site pour examiner son temps.",
-        "visits": "Consultez l’historique pour retrouver vos heures de visite."
+        "site": "Filtrez l’aperçu sur un site pour voir sa part sur la période.",
+        "visits": "Ouvrez l’historique des visites pour vérifier ce qui était ouvert ce jour-là."
       },
       "capabilities": {
         "popup": {

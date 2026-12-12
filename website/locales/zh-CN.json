@@ -9,7 +9,7 @@
     "download": "下载扩展",
     "github": "查看 GitHub",
     "compatibility": "支持 Chrome 与 Edge · 无需注册",
-    "dashboardAlt": "PageTime 仪表盘示意：活跃时长、每日趋势和站点排行，展示 10 月 18 日至 24 日的示例记录。",
+    "dashboardAlt": "PageTime 概览示意：活跃时长、站点占比和一份站点列表，展示 10 月 18 日至 24 日的示例记录。",
     "trust": {
       "local": {
         "title": "本机存储",
@@ -25,8 +25,8 @@
       }
     },
     "timelineTitle": "从一天的浏览，看见自己的节奏。",
-    "timelineDescription": "按时间线回顾当天的浏览活动，了解时间在不同网站间的分配。",
-    "timelineAlt": "一天中活跃浏览与空闲时段交替的时间线示意。",
+    "timelineDescription": "先看这段时间的站点占比，时间主要花在哪些网站。再用每日趋势或活跃时段进入某一天，到访问记录里核对那一时刻打开过什么。",
+    "timelineAlt": "某一天的活跃时段示意：只显示这一天各小时的一行。",
     "timelineTotal": "总计 {{duration}}",
     "install": {
       "title": "安装 PageTime",
@@ -45,13 +45,13 @@
       "title": "从总览，到每一个细节。",
       "description": "先看一天的全貌，再沿着日期和站点，找到你关心的浏览活动。",
       "rankingTitle": "哪些网站，占据了你的时间？",
-      "rankingDescription": "活跃时长和访问次数，回答的是不同的问题。对照两份排行，打开站点详情，再看看它在一天里出现的时刻。",
-      "rankingAlt": "示例站点排行：按活跃时长和访问次数排序，以浅蓝色相对条展示。",
-      "rankingCaption": "同一批网站，两个观察角度。",
+      "rankingDescription": "一份站点列表给出每个网站在这段时间里的活跃时长占比，并附上访问次数。过滤到一个站点，进入某一天，再用访问记录核对当时打开过什么。",
+      "rankingAlt": "示例站点列表：每个网站的活跃时长占比和访问次数。",
+      "rankingCaption": "这段时间的占比，旁边是访问次数。",
       "points": {
         "range": "今天、近 7 天、近 30 天，或自己选一段日期。",
-        "site": "按站点过滤概览，单独看它的时间分配。",
-        "visits": "在访问记录里，回看每一次打开网站的时间。"
+        "site": "按站点过滤概览，看它在整段时间里的占比。",
+        "visits": "打开访问记录，核对某一天里打开过什么。"
       },
       "capabilities": {
         "popup": {

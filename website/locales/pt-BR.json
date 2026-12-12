@@ -9,7 +9,7 @@
     "download": "Baixar extensão",
     "github": "Ver no GitHub",
     "compatibility": "Para Chrome e Edge · Sem conta",
-    "dashboardAlt": "Exemplo do painel PageTime com tempo ativo, tendências diárias e ranking de sites de 18 a 24 de outubro.",
+    "dashboardAlt": "Exemplo da visão geral do PageTime com tempo ativo, participação e uma lista de sites de 18 a 24 de outubro.",
     "trust": {
       "local": {
         "title": "Armazenamento local",
@@ -25,8 +25,8 @@
       }
     },
     "timelineTitle": "Conheça o ritmo do seu dia de navegação.",
-    "timelineDescription": "Reveja a linha do tempo para ver como seu tempo se divide entre os sites.",
-    "timelineAlt": "Exemplo de uma linha do tempo diária alternando navegação ativa e períodos de inatividade.",
+    "timelineDescription": "Comece pela participação: quais sites ocupam a maior parte deste período. Abra um dia pela tendência diária ou pelos horários ativos e confira no histórico de visitas o que estava aberto naquele momento.",
+    "timelineAlt": "Horários ativos de um dia de exemplo: uma única linha com as horas desse dia.",
     "timelineTotal": "Total {{duration}}",
     "install": {
       "title": "Instalar o PageTime",
@@ -45,13 +45,13 @@
       "title": "Da visão geral a cada detalhe.",
       "description": "Comece pelo panorama do dia e explore depois uma data ou um site do seu interesse.",
       "rankingTitle": "Quais sites recebem seu tempo?",
-      "rankingDescription": "Tempo ativo e visitas contam histórias diferentes. Compare os rankings e abra um site para explorar sua atividade.",
-      "rankingAlt": "Exemplo de rankings por tempo ativo e visitas, com barras azuis relativas.",
-      "rankingCaption": "Os mesmos sites, duas perspectivas úteis.",
+      "rankingDescription": "Uma lista mostra a participação de cada site no tempo ativo deste período, junto com as visitas. Filtre um site, abra um dia e confira o histórico de visitas.",
+      "rankingAlt": "Exemplo da lista de sites: participação no tempo ativo e número de visitas.",
+      "rankingCaption": "Participação neste período, com as visitas de cada site.",
       "points": {
         "range": "Hoje, os últimos 7 ou 30 dias ou um período escolhido.",
-        "site": "Filtre a visão geral por site para ver seu tempo em contexto.",
-        "visits": "Consulte o histórico para rever quando abriu cada site."
+        "site": "Filtre a visão geral por um site e veja a participação dele no período.",
+        "visits": "Abra o histórico de visitas para conferir o que estava aberto nesse dia."
       },
       "capabilities": {
         "popup": {

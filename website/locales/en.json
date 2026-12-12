@@ -9,7 +9,7 @@
     "download": "Download extension",
     "github": "View GitHub",
     "compatibility": "For Chrome and Edge · No account needed",
-    "dashboardAlt": "Illustrative PageTime dashboard showing active time, daily trends and site rankings with example records for October 18–24.",
+    "dashboardAlt": "Illustrative PageTime overview showing active time, site share, and one site list for October 18–24.",
     "trust": {
       "local": {
         "title": "Stored locally",
@@ -25,8 +25,8 @@
       }
     },
     "timelineTitle": "See the rhythm of your browsing day.",
-    "timelineDescription": "Look back along the timeline to see how your time is shared across websites.",
-    "timelineAlt": "An illustrative day timeline alternating between active browsing and idle periods.",
+    "timelineDescription": "Start with site share: which sites take most of the time in this range. Open one day from the daily trend or from active hours, then check visit history for what was open at that time.",
+    "timelineAlt": "Active hours for one example day: a single row of that day’s hours.",
     "timelineTotal": "Total {{duration}}",
     "install": {
       "title": "Install PageTime",
@@ -45,13 +45,13 @@
       "title": "A clearer picture of your time.",
       "description": "Start with the big picture, then follow a day or a site into the details that matter to you.",
       "rankingTitle": "Which sites get your time?",
-      "rankingDescription": "Active time and visit counts tell different stories. Compare their rankings, then open a site to explore its activity.",
-      "rankingAlt": "Example active-time and visit-count rankings, with relative blue bars.",
-      "rankingCaption": "Same sites, two useful ways to look at them.",
+      "rankingDescription": "One list shows each site’s share of active time in this range, with its visit count. Filter to a site, open a day, and check visit history.",
+      "rankingAlt": "Example site list: each site’s share of active time and its visit count.",
+      "rankingCaption": "Each site’s share of this range, with its visit count.",
       "points": {
         "range": "Today, the last 7 or 30 days, or your own date range.",
-        "site": "Filter the overview to a site and look at it in context.",
-        "visits": "Open visit history to review when you stopped by."
+        "site": "Filter the overview to one site and see its share of the range.",
+        "visits": "Open visit history to check what was open on that day."
       },
       "capabilities": {
         "popup": {
