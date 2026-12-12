@@ -95,6 +95,14 @@
         "question": "Werden Seiteninhalte oder private Fenster erfasst?",
         "answer": "Erfasst werden Hostnamen, Besuchszeiten und aktive Zeit. Seitentexte, vollständige URLs und Titel werden nicht gespeichert; Inkognitofenster werden nicht erfasst."
       },
+      "active": {
+        "question": "Zählt die Zeit weiter, wenn ich weggehe?",
+        "answer": "Die aktive Zeit zählt die Seite, die du im Vordergrund ansiehst. Nach der Leerlaufschwelle, die du einstellst, wird nicht weitergezählt; die Zeit bis zu dieser Schwelle zählt noch. Spielt der aktuelle Tab Ton und ist nicht stumm, kann „Bei Audiowiedergabe weiterzählen“ diese Leerlaufzeit weiterzählen. Endet der Ton, ist der Tab stumm oder schaltest du den Schalter aus, stoppt diese Zählung. Der Seitentext wird nicht gelesen."
+      },
+      "retention": {
+        "question": "Kann ich jeden Besuch von vor einem Monat noch nachsehen?",
+        "answer": "Jeder einzelne Besuch bleibt nur die letzten 31 Tage erhalten, heute eingeschlossen. Frühere Tage zeigen ihre Tagessummen weiter in der Übersicht: Diese Tage wurden erfasst, nur die einzelnen Besuche werden nicht mehr aufgelistet."
+      },
       "backup": {
         "question": "Kann ich meine Aufzeichnungen exportieren und wiederherstellen?",
         "answer": "JSON dient als vollständige Sicherung, CSV enthält Summen nach Datum und Website. JSON wird in der installierten Erweiterung wiederhergestellt; die Bestätigung ersetzt das aktuelle Journal und die Einstellungen."

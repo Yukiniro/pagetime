@@ -40,7 +40,7 @@ export function HomeDetails({ onInstall }) {
     </section>
     <section id="faq" className="home-faq home-container" aria-labelledby="home-faq-title">
       <div className="home-section-heading"><span className="home-eyebrow">{t('home.faq.eyebrow')}</span><h2 id="home-faq-title">{t('home.faq.title')}</h2><p>{t('home.faq.description')}</p></div>
-      <Accordion className="home-faq-list">{['browsers', 'privacy', 'history', 'backup', 'empty'].map(key => <AccordionItem key={key} value={key}>
+      <Accordion className="home-faq-list">{['browsers', 'privacy', 'history', 'active', 'retention', 'backup', 'empty'].map(key => <AccordionItem key={key} value={key}>
         <AccordionTrigger>{t(`home.faq.${key}.question`)}</AccordionTrigger>
         <AccordionContent><p>{t(`home.faq.${key}.answer`)}</p></AccordionContent>
       </AccordionItem>)}</Accordion>

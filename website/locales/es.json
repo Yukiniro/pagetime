@@ -95,6 +95,14 @@
         "question": "¿Lee el contenido de las páginas o registra ventanas privadas?",
         "answer": "Registra nombres de host, horas de visita y tiempo activo. No guarda el texto, las URL completas ni los títulos, y no registra ventanas de incógnito."
       },
+      "active": {
+        "question": "¿Sigue contando después de que me levanto?",
+        "answer": "El tiempo activo cuenta la página que estás viendo en primer plano. Pasado el umbral de inactividad que configures, ya no cuenta; el tramo anterior a ese umbral sí. Si la pestaña actual suena y no está silenciada, «Seguir contando mientras hay audio» puede seguir contando ese tiempo. Si el sonido se detiene, silencias la pestaña o apagas el interruptor, deja de contar. No lee el texto de la página."
+      },
+      "retention": {
+        "question": "¿Puedo consultar cada visita de hace un mes?",
+        "answer": "Cada visita se conserva solo durante los últimos 31 días, hoy incluido. Los días anteriores siguen mostrando sus totales diarios en el resumen: esos días sí se registraron, y lo que ya no aparece es el detalle de cada visita."
+      },
       "backup": {
         "question": "¿Puedo exportar y restaurar mis registros?",
         "answer": "Exporta JSON para una copia completa o CSV para totales por fecha y sitio. Restaura el JSON desde la extensión instalada; al confirmar se sustituyen el registro y los ajustes actuales."

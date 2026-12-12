@@ -95,6 +95,14 @@
         "question": "A extensão lê páginas ou registra janelas anônimas?",
         "answer": "Ela registra nomes de host, horários de visita e tempo ativo. Não salva o texto das páginas, URLs completas nem títulos, e não registra janelas anônimas."
       },
+      "active": {
+        "question": "Continua contando depois que eu me afasto?",
+        "answer": "O tempo ativo conta a página que você está vendo em primeiro plano. Depois do limite de ociosidade que você definiu, o tempo deixa de contar; o trecho antes desse limite ainda conta. Se a aba atual estiver tocando som e não estiver silenciada, “Continuar contando enquanto houver áudio” pode continuar contando esse tempo. O som parar, a aba ser silenciada ou o interruptor desligado encerra essa contagem. O texto da página não é lido."
+      },
+      "retention": {
+        "question": "Ainda consigo ver cada visita de um mês atrás?",
+        "answer": "Cada visita fica guardada só nos últimos 31 dias, incluindo hoje. Os dias anteriores continuam com os totais diários na visão geral: esses dias foram registrados, e só a lista visita a visita deixa de aparecer."
+      },
       "backup": {
         "question": "Posso exportar e restaurar meus registros?",
         "answer": "Exporte JSON para um backup completo ou CSV para totais por data e site. Restaure o JSON na extensão instalada; a confirmação substitui o registro e as configurações atuais."
