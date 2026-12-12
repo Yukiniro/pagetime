@@ -4,7 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '..
 import { Button } from '../src/components/ui/button';
 import { docLinks, REPO_URL } from '../src/docs-links.mjs';
 
-export function HomeFeatures({ dashboardImage }) {
+export function HomeFeatures({ ledgerImage }) {
   const { t } = useTranslation();
   return <section id="features" className="home-features home-container" aria-labelledby="home-features-title">
     <div className="home-section-heading"><span className="home-eyebrow">{t('home.details.eyebrow')}</span><h2 id="home-features-title">{t('home.details.title')}</h2><p>{t('home.details.description')}</p></div>
@@ -12,7 +12,7 @@ export function HomeFeatures({ dashboardImage }) {
       <div className="home-spotlight-copy"><h3>{t('home.details.rankingTitle')}</h3><p>{t('home.details.rankingDescription')}</p>
         <ul>{['range', 'site', 'visits'].map(key => <li key={key}><CheckCircle aria-hidden="true" size={20} /><span>{t(`home.details.points.${key}`)}</span></li>)}</ul>
       </div>
-      <figure className="home-ranking-figure"><div className="home-ranking-crop"><img src={dashboardImage} alt={t('home.details.rankingAlt')} loading="lazy" /></div><figcaption>{t('home.details.rankingCaption')}</figcaption></figure>
+      <figure className="home-ranking-figure"><div className="home-ledger"><img src={ledgerImage} width="1360" height="654" alt={t('home.details.rankingAlt')} loading="lazy" /></div><figcaption>{t('home.details.rankingCaption')}</figcaption></figure>
     </div>
     <div className="home-capabilities">{[['popup', CursorClick], ['scope', ListChecks], ['pause', PauseCircle], ['export', Export]].map(([key, Icon]) => <article key={key}>
       <Icon size={24} aria-hidden="true" /><h3>{t(`home.details.capabilities.${key}.title`)}</h3><p>{t(`home.details.capabilities.${key}.description`)}</p>

@@ -28,8 +28,6 @@
     "timelineDescription": "Посмотрите на временную шкалу, чтобы узнать, как время распределяется между сайтами.",
     "timelineAlt": "Пример дневной шкалы с периодами активного просмотра и простоя.",
     "timelineTotal": "Всего {{duration}}",
-    "timelineActive": "Активный просмотр",
-    "timelineIdle": "Простой",
     "install": {
       "title": "Установить PageTime",
       "description": "Для настольных Chrome и Edge. Текущую версию устанавливайте из ZIP на GitHub. Карточка в Chrome Web Store ещё не соответствует этой версии.",

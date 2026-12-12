@@ -28,8 +28,6 @@
     "timelineDescription": "沿著時間軸回顧當天的瀏覽活動，了解時間在不同網站間的分配。",
     "timelineAlt": "一天中活躍瀏覽與閒置時段交替的時間軸示意。",
     "timelineTotal": "合計 {{duration}}",
-    "timelineActive": "活躍瀏覽",
-    "timelineIdle": "閒置時段",
     "install": {
       "title": "安裝 PageTime",
       "description": "適用於電腦版 Chrome 和 Edge。目前版本請從 GitHub ZIP 安裝。Chrome 線上應用程式商店的列表尚未跟上這個版本。",
