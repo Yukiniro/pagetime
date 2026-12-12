@@ -1,4 +1,4 @@
-import React,{useEffect,useRef} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import * as echarts from 'echarts/core';
 import {BarChart,CustomChart,HeatmapChart} from 'echarts/charts';
@@ -7,7 +7,7 @@ import {CanvasRenderer} from 'echarts/renderers';
 import {addDays, midnight} from './model.mjs';
 import {spansOnDay, timelineDomainAt} from './timeline-select.mjs';
 import {trendDayAt, trendUnrecorded} from './trend-select.mjs';
-import {heatmapView,weekStartOf} from './heatmap.mjs';
+import {heatmapView,weekStartOf,weekdayHourDays} from './heatmap.mjs';
 import {duration,formatDate,timeLabel} from './i18n.js';
 import {getChartTheme,timelineSwatchesFor} from './theme.mjs';
 echarts.use([BarChart,CustomChart,HeatmapChart,GridComponent,TooltipComponent,VisualMapComponent,CanvasRenderer]);
@@ -128,10 +128,24 @@ export function DayHourChart({hours, isDark=false}){
 }
 const weekdayAt=weekday=>new Date(2026,9,18+weekday).getTime();
 const hourRange=hour=>[`${String(hour).padStart(2,'0')}:00`,hour===23?'24:00':`${String(hour+1).padStart(2,'0')}:00`];
-export function Heatmap({rows,since,start,end,today,isDark=false,site=''}){
+export function Heatmap({rows,since,start,end,today,isDark=false,site='',onSelectDay}){
   const {t,i18n}=useTranslation();
   const {theme,fontFamily,tooltip}=chartTheme(isDark);
   const view=heatmapView(rows,start,end,since,weekStartOf(i18n.resolvedLanguage),today,site);
+  // A single day has no multi-day composition. Choosing an hour there does not change the range.
+  const interactive=view.kind==='week'&&typeof onSelectDay==='function';
+  const rangeKey=`${start}:${end}:${since}:${today}:${site}:${view.kind}`;
+  const [opened,setOpened]=useState(null);
+  const [tracked,setTracked]=useState(rangeKey);
+  if(tracked!==rangeKey){setTracked(rangeKey);setOpened(null);}
+  const shown=tracked===rangeKey&&interactive?opened:null;
+  const daysRef=useRef(null);
+  const shownKey=shown?`${shown.weekday}-${shown.hour}`:'';
+  useEffect(()=>{
+    const node=daysRef.current;
+    if(!shownKey||typeof node?.focus!=='function')return;
+    node.focus();
+  },[shownKey]);
   if(view.kind==='empty')return <p className="heatmap-empty">{t('heatmap.empty')}</p>;
   const day=view.kind==='day';
   const dateLabel=formatDate(midnight(start),{weekday:'long',month:'long',day:'numeric'});
@@ -155,11 +169,44 @@ export function Heatmap({rows,since,start,end,today,isDark=false,site=''}){
   const note=day
     ? <p id="heatmap-day" className="heatmap-note">{t('heatmap.dayNote')}</p>
     : <p id="heatmap-average" className="heatmap-note">{t('heatmap.note')}</p>;
+  // A cell whose total is 0 does not open a list and does not change the range.
+  const openCell=cell=>{
+    if(!interactive||!cell||!(cell.ms>0))return;
+    setOpened(current=>current?.weekday===cell.weekday&&current?.hour===cell.hour?current:{weekday:cell.weekday,hour:cell.hour});
+  };
+  const onChartClick=interactive?params=>{
+    const index=params?.dataIndex;
+    if(!Number.isInteger(index))return;
+    openCell(view.cells[index]);
+  }:undefined;
+  const composition=shown?weekdayHourDays(rows,start,end,since,today,shown.weekday,shown.hour,site):[];
+  const [slotFrom,slotTo]=shown?hourRange(shown.hour):['',''];
+  const slotTitle=shown?`${weekdayName(shown.weekday,'long')} ${slotFrom}–${slotTo}`:'';
+  const dayLabel=entry=>t('heatmap.compositionDay',{date:formatDate(entry.at,{weekday:'short',month:'short',day:'numeric',year:'numeric'}),duration:duration(entry.ms)});
+  const isOpen=cell=>shown?.weekday===cell.weekday&&shown?.hour===cell.hour;
   return <>{note}
-    <div className="heatmap-scroll"><Chart option={option} className={day?'heatmap-chart heatmap-day':'heatmap-chart'} describedBy={day?'heatmap-day':'heatmap-average'} label={label}/></div>
+    <div className="heatmap-chart-frame">
+      <div className="heatmap-scroll"><Chart option={option} className={day?'heatmap-chart heatmap-day':interactive?'heatmap-chart is-selectable':'heatmap-chart'} describedBy={day?'heatmap-day':'heatmap-average'} label={label} onClick={onChartClick}/></div>
+      {interactive&&<ul className="timeline-segments">{view.cells.map(cell=>{
+        if(!(cell.ms>0))return null;
+        const key=`${cell.weekday}-${cell.hour}`;
+        return <li key={key}><button type="button" className="sr-only timeline-segment pointer-events-none" aria-expanded={isOpen(cell)} aria-controls="heatmap-days" onClick={()=>openCell(cell)}>{t('heatmap.open',{summary:item(cell)})}</button></li>;
+      })}</ul>}
+    </div>
+    {shown&&<section id="heatmap-days" className="heatmap-days" ref={daysRef} tabIndex={-1} aria-labelledby="heatmap-days-title" aria-describedby="heatmap-days-note">
+      <h3 id="heatmap-days-title" className="heatmap-days-title"><span className="heatmap-days-kicker">{t('heatmap.composition')}</span><span>{slotTitle}</span></h3>
+      <p id="heatmap-days-note" className="heatmap-days-note">{t('heatmap.compositionNote')}</p>
+      <ul aria-label={t('heatmap.composition')}>{composition.map(entry=>entry.ms>0
+        ? <li key={entry.date}><button type="button" className="heatmap-day-choice" onClick={()=>onSelectDay(entry.at)}>{dayLabel(entry)}</button></li>
+        : <li key={entry.date}><span className="heatmap-day-quiet">{dayLabel(entry)}</span></li>)}</ul>
+    </section>}
     <p className="heatmap-legend"><i className="heatmap-scale" aria-hidden="true"/>{t(day?'heatmap.dayLegend':'heatmap.legend',{min:duration(0),max:duration(peak)})}</p>
     <h3 className="heatmap-top">{t('heatmap.top')}</h3>
-    <ul className="heatmap-peaks">{top.length?top.map(cell=><li key={`${cell.weekday}-${cell.hour}`}>{item(cell)}</li>):<li>{t('heatmap.empty')}</li>}</ul></>;
+    <ul className="heatmap-peaks">{top.length?top.map(cell=>{
+      const key=`${cell.weekday}-${cell.hour}`;
+      if(!interactive)return <li key={key}>{item(cell)}</li>;
+      return <li key={key}><button type="button" className="heatmap-peak" aria-expanded={isOpen(cell)} aria-controls="heatmap-days" aria-label={t('heatmap.open',{summary:item(cell)})} onClick={()=>openCell(cell)}>{item(cell)}</button></li>;
+    }):<li>{t('heatmap.empty')}</li>}</ul></>;
 }
 export function Timeline({spans, day, className='timeline-chart', lane=22, isDark=false, showEmpty=true, colorOf, onSelectSite, labelKey='timeline.label', emptyKey='timeline.empty', date=''}){
   const {t}=useTranslation();

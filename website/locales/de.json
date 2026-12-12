@@ -30,7 +30,7 @@
     "timelineTotal": "Gesamt {{duration}}",
     "install": {
       "title": "PageTime installieren",
-      "description": "Für Chrome und Edge auf dem Desktop. Installation über das ZIP-Paket.",
+      "description": "Für Chrome und Edge auf dem Desktop. Die aktuelle Version wird über die GitHub-ZIP installiert. Der Chrome-Web-Store-Eintrag ist noch nicht auf diesem Stand.",
       "close": "Installationsanleitung schließen",
       "getTitle": "Herunterladen und entpacken",
       "getDescription": "Lade das pagetime-ZIP-Paket unter GitHub Releases herunter und entpacke es in einen festen Ordner.",

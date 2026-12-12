@@ -156,7 +156,7 @@ export function Overview({ compare, preset, stats, trendDays = [], hourRows, sin
         <span id="active-hours-title">{t('heatmap.title')}</span>
         <CaretDown className={hoursOpen ? 'heatmap-caret open' : 'heatmap-caret'} />
       </Button>
-      {hoursOpen && <div id="active-hours-panel" className="heatmap-panel">{/* Hour cells are not a filter; filtering by hour is deferred. */}{showHeatmap ? <Heatmap rows={hourRows} site={filterSite} since={since} start={start} end={end} today={today} isDark={isDark} /> : <FilterEmpty domain={filterSite} onClear={() => onFilter('')} />}</div>}
+      {hoursOpen && <div id="active-hours-panel" className="heatmap-panel">{/* Hour cells are not a filter. A multi-day cell lists the days in its average; choosing one uses onSelectDay. */}{showHeatmap ? <Heatmap rows={hourRows} site={filterSite} since={since} start={start} end={end} today={today} isDark={isDark} onSelectDay={onSelectDay} /> : <FilterEmpty domain={filterSite} onClear={() => onFilter('')} />}</div>}
     </section>
   </div>;
 }

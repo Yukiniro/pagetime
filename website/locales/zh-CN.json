@@ -30,7 +30,7 @@
     "timelineTotal": "总计 {{duration}}",
     "install": {
       "title": "安装 PageTime",
-      "description": "适用于桌面版 Chrome 和 Edge，通过下载扩展包安装。",
+      "description": "适用于桌面版 Chrome 和 Edge。当前版本请从 GitHub ZIP 安装。Chrome 应用商店的列表尚未跟上这个版本。",
       "close": "关闭安装说明",
       "getTitle": "下载并解压",
       "getDescription": "在 GitHub 发布页下载 pagetime ZIP 扩展包，解压到一个固定文件夹。",

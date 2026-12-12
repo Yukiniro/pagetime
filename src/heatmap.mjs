@@ -50,6 +50,33 @@ export function heatmapHasActivity(rows, from, to, since, today, site = '') {
   return weekHourMatrix(rows ?? [], from, to, since, 0, today, site).cells.some(cell => cell.ms > 0);
 }
 
+// The local days of `weekday` inside the same window as weekHourMatrix, oldest first.
+// Each day carries that hour's active milliseconds. A day with no such rows has ms 0:
+// it still counts in the average, and it is not a day to enter. `site` uses the weekHourMatrix match.
+export function weekdayHourDays(rows, from, to, since, today, weekday, hour, site = '') {
+  if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) return [];
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) return [];
+  const startDay = Math.max(midnight(from), midnight(since));
+  const lastDay = Math.min(midnight(today), addDays(midnight(to), -1));
+  const days = [];
+  const byDate = new Map();
+  for (let at = startDay; at <= lastDay; at = addDays(at, 1)) {
+    if (new Date(at).getDay() !== weekday) continue;
+    const date = dateKey(at);
+    const day = { at, date, ms: 0 };
+    days.push(day);
+    byDate.set(date, day);
+  }
+  for (const row of rows ?? []) {
+    if (!row || row.hour !== hour || !(row.ms > 0)) continue;
+    if (site && row.site !== site) continue;
+    const day = byDate.get(row.date);
+    if (!day) continue;
+    day.ms += row.ms;
+  }
+  return days;
+}
+
 // The chart to draw for the selected range. `from` and `to` are the range's local midnights, `to` exclusive.
 // One local day is that day's 24 hours, and `value` is that hour's active milliseconds.
 // Any longer range stays the weekday × hour chart, and `value` is the weekday average.

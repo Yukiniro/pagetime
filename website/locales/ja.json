@@ -30,7 +30,7 @@
     "timelineTotal": "合計 {{duration}}",
     "install": {
       "title": "PageTime をインストール",
-      "description": "デスクトップ版 Chrome・Edge 用。拡張機能の ZIP ファイルからインストールします。",
+      "description": "デスクトップ版 Chrome・Edge 用。いまの版は GitHub の ZIP からインストールします。Chrome ウェブストアの掲載内容は、この版にまだ追いついていません。",
       "close": "インストール手順を閉じる",
       "getTitle": "ダウンロードして展開",
       "getDescription": "GitHub Releases から pagetime の拡張機能 ZIP をダウンロードし、移動しないフォルダーに展開します。",

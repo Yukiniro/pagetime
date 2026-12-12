@@ -72,6 +72,7 @@ test('homepage introduces features before privacy and retains all three trust st
     assert.deepEqual([...document.querySelectorAll('#privacy h2')].map(heading => heading.textContent), ['Stored locally', 'No account needed', 'Open source']);
     const rendered = () => parseHTML(`<html><body>${renderToStaticMarkup(React.createElement(I18nextProvider, { i18n }, React.createElement(Home)))}</body></html>`).document;
     const src = selector => rendered().querySelector(selector).getAttribute('src');
+    const installCopy = () => rendered().querySelector('#install .home-section-heading p').textContent;
     const english = () => {
       assert.match(src('.home-dashboard'), /dashboard-en\.webp/, 'English uses the English overview. tests/homepage.test.mjs');
       assert.match(src('.home-ledger img'), /ledger-en\.webp/, 'English uses the English site ledger. tests/homepage.test.mjs');
@@ -79,6 +80,8 @@ test('homepage introduces features before privacy and retains all three trust st
       assert.equal(rendered().querySelector('.home-time-axis'), null);
       assert.equal(rendered().querySelector('.home-timeline-legend'), null);
     };
+    assert.match(installCopy(), /Install the current version from the GitHub ZIP/);
+    assert.match(installCopy(), /has not caught up with this version/);
     english();
     for (const code of ['zh-CN', 'zh-TW']) {
       await i18n.changeLanguage(code);
@@ -88,6 +91,7 @@ test('homepage introduces features before privacy and retains all three trust st
       assert.doesNotMatch(src('.home-dashboard'), /dashboard-en/, code);
       assert.doesNotMatch(src('.home-ledger img'), /ledger-en/, code);
       assert.doesNotMatch(src('.home-timeline-track img'), /timeline-en/, code);
+      if (code === 'zh-CN') assert.match(installCopy(), /尚未跟上这个版本/);
     }
     await i18n.changeLanguage('ja');
     english();
