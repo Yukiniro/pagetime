@@ -90,6 +90,10 @@
     "empty": "In diesem Zeitraum gibt es keine aktive Nutzung",
     "top": "Aktivste Zeiten",
     "item": "{{weekday}} {{from}}–{{to}} · Durchschnitt {{duration}} · {{days}}",
+    "open": "Tage in diesem Durchschnitt anzeigen: {{summary}}",
+    "composition": "Tage in diesem Durchschnitt",
+    "compositionNote": "Jeder Tag dieses Wochentags im gewählten Zeitraum und die aktive Zeit dieser Stunde an dem Tag.",
+    "compositionDay": "{{date}} · {{duration}}",
     "days_one": "{{count}} Tag",
     "days_other": "{{count}} Tage"
   },

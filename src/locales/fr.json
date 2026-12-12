@@ -92,6 +92,10 @@
     "empty": "Aucune navigation active sur cette période",
     "top": "Heures les plus actives",
     "item": "{{weekday}} {{from}}–{{to}} · Moyenne {{duration}} · {{days}}",
+    "open": "Afficher les jours de cette moyenne : {{summary}}",
+    "composition": "Jours de cette moyenne",
+    "compositionNote": "Chaque jour de ce jour de la semaine dans la période choisie, et la durée active de cette heure ce jour-là.",
+    "compositionDay": "{{date}} · {{duration}}",
     "days_one": "{{count}} jour",
     "days_many": "{{count}} jours",
     "days_other": "{{count}} jours"

@@ -32,7 +32,7 @@
     "timelineIdle": "Inatividade",
     "install": {
       "title": "Instalar o PageTime",
-      "description": "Para Chrome e Edge no computador. Instale usando o pacote ZIP da extensão.",
+      "description": "Para Chrome e Edge no computador. Instale a versão atual pelo ZIP do GitHub. A ficha da Chrome Web Store ainda não acompanhou esta versão.",
       "close": "Fechar guia de instalação",
       "getTitle": "Baixar e extrair",
       "getDescription": "Baixe o ZIP do pagetime no GitHub Releases e extraia em uma pasta permanente.",

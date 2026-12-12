@@ -32,7 +32,7 @@
     "timelineIdle": "Простой",
     "install": {
       "title": "Установить PageTime",
-      "description": "Для настольных Chrome и Edge. Установка из ZIP-архива расширения.",
+      "description": "Для настольных Chrome и Edge. Текущую версию устанавливайте из ZIP на GitHub. Карточка в Chrome Web Store ещё не соответствует этой версии.",
       "close": "Закрыть инструкцию по установке",
       "getTitle": "Скачать и распаковать",
       "getDescription": "Скачайте ZIP-архив pagetime в GitHub Releases и распакуйте его в постоянную папку.",

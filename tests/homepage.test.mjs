@@ -83,6 +83,9 @@ test('homepage introduces features before privacy and retains all three trust st
     assert.equal(timing.textContent, 'Timing rules and privacy notes');
     assert.equal(timing.getAttribute('href'), 'https://github.com/Yukiniro/pagetime/blob/main/docs/timing.md');
     assert.equal(timing.getAttribute('target'), '_blank');
+    const installCopy = () => page().querySelector('#install .home-section-heading p').textContent;
+    assert.match(installCopy(), /Install the current version from the GitHub ZIP/);
+    assert.match(installCopy(), /has not caught up with this version/);
     const dashboardSrc = () => page().querySelector('.home-dashboard').getAttribute('src');
     assert.match(dashboardSrc(), /dashboard-en\.webp/, 'English uses the English product image. tests/homepage.test.mjs');
     for (const code of ['zh-CN', 'zh-TW']) {
@@ -90,6 +93,7 @@ test('homepage introduces features before privacy and retains all three trust st
       const src = dashboardSrc();
       assert.match(src, /\/dashboard\.webp$/, `${code} uses the Chinese product image. tests/homepage.test.mjs`);
       assert.doesNotMatch(src, /dashboard-en/, code);
+      if (code === 'zh-CN') assert.match(installCopy(), /尚未跟上这个版本/);
     }
     await i18n.changeLanguage('zh-CN');
     const zh = page();

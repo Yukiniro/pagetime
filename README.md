@@ -4,27 +4,33 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-See where your browsing time goes. PageTime records visits and active browsing time locally, with timelines, trends, and site rankings.
+See where your browsing time goes. PageTime records visits and active browsing time on this device. For today, the last 7 days, the last 30 days, or a custom range, the ledger shows active time and each site's share.
 
-[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/pagetime/mgkjfbmfjjinomnajdllibjbgjbdhipj) · [Website](https://pagetime.yukiniro.workers.dev/home.html)
+[Download the GitHub ZIP](https://github.com/Yukiniro/pagetime/releases/latest) · [Website](https://pagetime.yukiniro.workers.dev/home.html)
 
-![PageTime product illustration](website/assets/dashboard-en.webp)
+![PageTime ledger with the top bar, active time, and site share for the selected range](website/assets/dashboard-en.webp)
 
-*Product illustration with example data, not a capture of real browsing records. Your ledger starts empty.*
+*Example data, not a capture of real browsing records. After you install, the ledger starts empty.*
 
 ## Features
 
-- Explore active time, visits, and site rankings for today, the last 7 or 30 days, or a custom date range.
-- Inspect daily trends, single-day timelines, and individual site details.
+- See active time and site share for today, the last 7 days, the last 30 days, or a custom range. Switch the chart to the daily trend.
+- Use active hours to see the habit, and visit history to check a specific time.
 - Check today's activity and top sites from the toolbar popup; pause or resume recording.
 - Control recording with an allowlist or blocklist, export JSON / CSV, and restore a valid JSON backup.
 - Choose from ten interface languages and system, light, or dark themes.
 
 ## Install and use
 
-Install from the Chrome Web Store above. Click the toolbar icon for today's activity and select “Open dashboard” for full statistics. PageTime does not import browsing history from before installation.
+For desktop Chrome and Edge, install the current version from the [GitHub ZIP](https://github.com/Yukiniro/pagetime/releases/latest). The [Chrome Web Store listing](https://chromewebstore.google.com/detail/pagetime/mgkjfbmfjjinomnajdllibjbgjbdhipj) has not caught up with this version.
 
-For manual Chrome / Edge installation, download the Chrome ZIP from [GitHub Releases](https://github.com/Yukiniro/pagetime/releases/latest), extract it, enable Developer mode at `chrome://extensions` or `edge://extensions`, and choose “Load unpacked”. To update a sideloaded installation, replace the contents of the same folder and reload the extension to preserve its ID and local records.
+1. Download the pagetime extension ZIP from GitHub Releases and unzip it into a permanent folder.
+2. Open `chrome://extensions` or `edge://extensions` and turn on Developer mode.
+3. Choose “Load unpacked” and select that folder. Pin PageTime to the toolbar and start browsing to begin recording.
+
+Click the toolbar icon for today's activity and select “Open dashboard” for the full ledger. PageTime does not import browsing history from before installation.
+
+When updating a manually loaded version, replace the files in the same folder and reload the extension to keep its identity and local records.
 
 ## Privacy
 

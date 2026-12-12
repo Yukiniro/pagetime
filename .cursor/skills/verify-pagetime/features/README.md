@@ -19,6 +19,7 @@ Drive one file per journey. Selectors assume English (`pagetime-language` = `en`
 | 详情内与上一周期的占比变化 | [site-detail-period-compare.md](site-detail-period-compare.md) | Extension after a real visit on a fresh profile. An empty preview has no rank row. The section stays collapsed until opened. A fresh profile has no previous recorded day, so the change is a dash. |
 | 站点过滤时活跃时段跟着过滤 | [heatmap-site-filter.md](heatmap-site-filter.md) | Preview or extension with hour rows. An empty preview has no rank row. |
 | 活跃时段每格是平均时长 | [heatmap-average.md](heatmap-average.md) | Preview or extension with hour rows. An empty preview does not mount Active hours. The 20-minute readings are in `tests/heatmap-average-copy.test.mjs`. A single local day is [heatmap-single-day.md](heatmap-single-day.md). |
+| 点开多日热力格子列出构成平均的那些天 | [heatmap-day-composition.md](heatmap-day-composition.md) | Preview or extension with hour rows on a multi-day range. An empty preview does not mount Active hours. The four-Wednesday reading is in `tests/heatmap-day-composition.test.mjs`. |
 | 单日本地日的活跃时段只留一行 | [heatmap-single-day.md](heatmap-single-day.md) | Preview or extension. Today or another one-day range. An empty day shows the heatmap empty line and no cells. |
 | 占比色块或文字打开站点详情 | [timeline-click.md](timeline-click.md) | Preview or extension with day totals. The text button is the keyboard path. An empty ledger has no segments. |
 | 点趋势柱跳到那一天 | [trend-day-click.md](trend-day-click.md) | Preview or extension with a multi-day trend. An empty ledger has no bars. |
