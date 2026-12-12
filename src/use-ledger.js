@@ -17,7 +17,7 @@ function useExtensionLedger(range) {
   const [marker, setMarker] = useState();
   useEffect(() => watchLedgerError(setMarker), []);
   // Date-range refetches keep the previous result until IndexedDB answers. The key marks that result stale.
-  const rangeKey = `${range.start}|${range.end}|${attempt}`;
+  const rangeKey = `${range.start}|${range.end}|${range.hour ?? ''}|${attempt}`;
   const result = useLiveQuery(async () => {
     try {
       db ??= openLedger();
@@ -39,7 +39,7 @@ function useExtensionLedger(range) {
         daysBetween(db, fetchFrom, fetchTo),
         hoursBetween(db, displayFrom, displayTo),
         spansBetween(db, chartDay, addDays(chartDay, 1)),
-        recentVisits(db, range.start, range.end, ids, VISIT_LIST_LIMIT),
+        recentVisits(db, range.start, range.end, ids, VISIT_LIST_LIMIT, range.hour),
       ]);
       const rows = {
         state: head.state,
@@ -100,7 +100,7 @@ function useExtensionLedger(range) {
       console.error('PageTime could not read the ledger', error);
       return { rangeKey, error: 'read' };
     }
-  }, [range.start, range.end, range.today, range.search, range.site, range.detail, range.focus, attempt]);
+  }, [range.start, range.end, range.today, range.search, range.site, range.detail, range.focus, range.hour, attempt]);
   const settled = result?.rangeKey === rangeKey;
   return {
     view: result?.view,

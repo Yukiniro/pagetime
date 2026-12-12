@@ -1,5 +1,5 @@
 import Dexie from 'dexie';
-import { dateKey, splitByHour } from './model.mjs';
+import { dateKey, splitByHour, visitInHour } from './model.mjs';
 
 export const LEDGER_NAME = 'pagetime-ledger';
 export const LEDGER_ERROR_KEY = 'ledgerError';
@@ -225,9 +225,14 @@ export const spansBetween = (db, start, end) => db.table('spans').where('start')
 /** Every visit in [start, end). @param {Dexie} db */
 export const visitsBetween = (db, start, end) => db.table('visits').where('at').between(start, end, true, false).toArray();
 
-/** Newest visits in [start, end) for the given domain ids. @param {Dexie} db */
-export const recentVisits = (db, start, end, domainIds, limit) =>
-  db.table('visits').where('at').between(start, end, true, false).reverse().filter(visit => domainIds.has(visit.domainId)).limit(limit).toArray();
+/** Newest visits in [start, end) for the given domain ids. `hour` keeps one local clock hour and still stops at `limit`. @param {Dexie} db */
+export const recentVisits = (db, start, end, domainIds, limit, hour = null) => {
+  const hourActive = Number.isInteger(hour) && hour >= 0 && hour <= 23;
+  return db.table('visits').where('at').between(start, end, true, false).reverse()
+    .filter(visit => domainIds.has(visit.domainId) && (!hourActive || visitInHour(visit.at, hour)))
+    .limit(limit)
+    .toArray();
+};
 
 /** @param {Dexie} db */
 export const readState = async db => (await db.table('meta').get('state'))?.value;

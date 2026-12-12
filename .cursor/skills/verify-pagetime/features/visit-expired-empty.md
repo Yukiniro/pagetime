@@ -6,7 +6,7 @@ The Visits page keeps visit rows for the last 31 days. Older days still have day
 - A range that starts before the cut-off and reaches into retention says the same when an older day in the range still has totals and no search or site filter is on.
 - Every other empty list keeps `No matching visits`: today or any range inside retention, and a search on a range that reaches back past the cut-off.
 
-The count line, the retention days, and the stored rows do not change. Overview filters and heatmap cells play no part.
+The count line, the retention days, and the stored rows do not change. Arriving from a single-day hour uses this same empty line: a day past retention stays expired.
 
 ## Sub-features
 

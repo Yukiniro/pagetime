@@ -1,4 +1,4 @@
-import { addDays, daily, dateKey, groupSites, midnight, openCredit, overlapMs, splitByHour, summarize } from './model.mjs';
+import { addDays, daily, dateKey, groupSites, midnight, openCredit, overlapMs, splitByHour, summarize, visitInHour } from './model.mjs';
 import { compareBlocks, compareSummary, dayCount, previousWindow, timelineDay, trendWindow } from './range.mjs';
 import { focusSummary } from './site-filter.mjs';
 import { siteOf } from './site.mjs';
@@ -7,17 +7,21 @@ export const VISIT_LIST_LIMIT = 200;
 
 // Both sources produce the same view for a range: { start, end, today } are local midnights, `search` is lower case.
 // `site` is an exact merged-site filter for the visit list and for trend day totals.
+// `hour`, when it is a local clock hour 0–23, narrows only the visit list to visits in that hour.
 // Stats, spans, and hour rows stay complete, so a site focus can narrow KPI, the timeline,
 // and the heatmap without hiding ranking rows or the site-detail totals. The heatmap matches
-// `row.site` in the view. Hour-cell filtering is not applied.
+// `row.site` in the view. The overview does not gain an hour filter.
+
+const clockHour = hour => (Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : null);
 
 const matches = (domain, search, site) => site ? siteOf(domain) === site : !search || domain.includes(search);
 const hourPieces = (start, end) => end > start ? splitByHour(start, end).map(piece => ({ date: piece.date, hour: piece.hour, ms: piece.end - piece.start })) : [];
 
-export function viewFromSnapshot(data, { start, end, today, search = '', site = '' }) {
+export function viewFromSnapshot(data, { start, end, today, search = '', site = '', hour = null }) {
   const keyOf = siteOf;
   const chartDay = timelineDay({ start, end }, today);
-  const visits = data.visits.filter(visit => visit.at >= start && visit.at < end && matches(visit.domain, search, site)).sort((a, b) => b.at - a.at);
+  const activeHour = clockHour(hour);
+  const visits = data.visits.filter(visit => visit.at >= start && visit.at < end && matches(visit.domain, search, site) && (activeHour === null || visitInHour(visit.at, activeHour))).sort((a, b) => b.at - a.at);
   const trendData = site ? {
     visits: data.visits.filter(visit => keyOf(visit.domain) === site),
     spans: data.spans.filter(span => keyOf(span.domain) === site),
@@ -38,7 +42,8 @@ export function viewFromSnapshot(data, { start, end, today, search = '', site = 
   };
 }
 
-export function viewFromLedger({ state, domains, days, hours = [], spans, visits, cursor = null, lastEnd }, { start, end, today, search = '', site = '', now }) {
+export function viewFromLedger({ state, domains, days, hours = [], spans, visits, cursor = null, lastEnd }, { start, end, today, search = '', site = '', hour = null, now }) {
+  const activeHour = clockHour(hour);
   const host = new Map(domains.map(row => [row.id, row.host]));
   const keyOf = siteOf;
   const todayKey = dateKey(today);
@@ -93,7 +98,7 @@ export function viewFromLedger({ state, domains, days, hours = [], spans, visits
   const listed = [];
   for (const visit of visits) {
     const domain = host.get(visit.domainId);
-    if (!domain || !matches(domain, search, site)) continue;
+    if (!domain || !matches(domain, search, site) || (activeHour !== null && !visitInHour(visit.at, activeHour))) continue;
     listed.push({ domain, site: keyOf(domain), at: visit.at });
   }
   const chartEnd = addDays(chartDay, 1);
@@ -115,7 +120,7 @@ export function viewFromLedger({ state, domains, days, hours = [], spans, visits
     hourRows,
     spans: listedSpans,
     visits: listed,
-    visitCount,
+    visitCount: activeHour === null ? visitCount : listed.length,
     hosts: domains.map(row => row.host),
     openDomain: typeof cursor?.domain === 'string' && cursor.domain ? cursor.domain : null,
   };

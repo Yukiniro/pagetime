@@ -64,6 +64,13 @@ export function splitByHour(start, end) {
   return pieces;
 }
 
+// True when `at` falls in local clock hour 0–23. A repeated fallback hour matches both copies.
+// An hour that spring-forward skips never matches. Any other hour matches nothing.
+export function visitInHour(at, hour) {
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23 || !Number.isFinite(at)) return false;
+  return new Date(at).getHours() === hour;
+}
+
 // Detail rows (spans, visits) that start before this local midnight are removed. Today counts as one of DETAIL_DAYS.
 export const detailCutoff = now => addDays(now, 1 - DETAIL_DAYS);
 

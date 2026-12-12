@@ -93,6 +93,7 @@
     "top": "Horas más activas",
     "item": "{{weekday}} {{from}}–{{to}} · Media {{duration}} · {{days}}",
     "open": "Ver los días de esta media: {{summary}}",
+    "viewVisits": "Ver las visitas de esta hora: {{summary}}",
     "composition": "Días de esta media",
     "compositionNote": "Cada día de este día de la semana en el periodo seleccionado y el tiempo activo de esa hora ese día.",
     "compositionDay": "{{date}} · {{duration}}",

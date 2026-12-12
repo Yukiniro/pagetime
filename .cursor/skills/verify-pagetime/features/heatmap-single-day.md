@@ -29,4 +29,4 @@ Language is English. Start at viewport 1280×800, then repeat the today row at 3
 - A fresh preview stays on `[data-status="empty"]` and does not mount Active hours. That is a failed precondition, not a cue to seed `pagetime-preview` or IndexedDB. Report the ready steps as not run.
 - The multi-day average wording stays in [heatmap-average.md](heatmap-average.md). This journey is the single-day shape.
 - A filtered site with no hour rows still shows `No active time to chart` from [heatmap-site-filter.md](heatmap-site-filter.md), not a row of empty cells.
-- Do not click a heatmap cell in this journey. A click on this one-row chart does not change the date range. Listing the days in an average belongs to the multi-day chart. Entering an hour's visits is a later step.
+- Do not click a heatmap cell in this journey. A click on this one-row chart does not change the date range. Listing the days in an average belongs to the multi-day chart. Entering an hour's visits is [heatmap-hour-visits.md](heatmap-hour-visits.md).

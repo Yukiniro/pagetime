@@ -29,4 +29,4 @@ This journey needs hour rows for more than one site, or a ranked site that has v
 - One recorded site cannot show the difference between the filtered heatmap and the full-site heatmap. The empty state needs a ranking row whose hour rows do not fall in the heatmap window.
 - The filter chip and the empty state both expose `Clear filter`. The empty-state button is the one inside `#active-hours-panel`.
 - Today, and any other one-day range, draws one row or the empty line. This journey chooses Last 7 days first so the graphic is the weekday-by-hour chart.
-- Do not click a heatmap cell in this journey. Opening one lists the days in the average and does not filter by hour or weekday. See [heatmap-day-composition.md](heatmap-day-composition.md).
+- Do not click a heatmap cell in this journey. On this multi-day chart, opening one lists the days in the average and does not filter by hour or weekday. See [heatmap-day-composition.md](heatmap-day-composition.md). A single-day hour opens visits in [heatmap-hour-visits.md](heatmap-hour-visits.md).

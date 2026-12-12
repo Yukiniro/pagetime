@@ -1,6 +1,6 @@
 # 点开多日热力格子列出构成平均的那些天
 
-On a multi-day Active hours chart, a cell that has duration opens the days in that average. The list is every day of that weekday in the selected range, with that hour's active duration on that day. A day with no duration in that hour is shown and is not a button. Choosing a day with duration sets the range the same way a trend bar does: today uses the Today preset, and any other day is a one-day custom range. The primary chart then opens on that day's site share. A site filter that is already on stays on, and an open site detail stays open. Until a day is chosen, the share chart still uses the whole multi-day range. A cell whose average is 0 does not change the range. A single-day row has no such list: choosing an hour does not change the date range. The overview chart and the KPI figures do not gain an hour filter.
+On a multi-day Active hours chart, a cell that has duration opens the days in that average. The list is every day of that weekday in the selected range, with that hour's active duration on that day. A day with no duration in that hour is shown and is not a button. Choosing a day with duration sets the range the same way a trend bar does: today uses the Today preset, and any other day is a one-day custom range. The primary chart then opens on that day's site share. A site filter that is already on stays on, and an open site detail stays open. Until a day is chosen, the share chart still uses the whole multi-day range. A cell whose average is 0 does not change the range. A single-day row has no such list. Choosing an hour does not change the date range; opening that hour's visits is [heatmap-hour-visits.md](heatmap-hour-visits.md). The overview chart and the KPI figures do not gain an hour filter.
 
 The pointer click on the canvas, the keyboard button, and the on-page busiest-hour button open the same list. The four-Wednesday reading (10, 20, 30, and 40 minutes, not only the 25-minute average) is in `tests/heatmap-day-composition.test.mjs`. This journey checks that the list is on the page and that choosing a day changes the range.
 
@@ -11,7 +11,7 @@ The pointer click on the canvas, the keyboard button, and the on-page busiest-ho
 - Choose a day: activate a `#heatmap-days button`. The date trigger changes to that day. The selected tab is `Site share`. The chart is not a timeline.
 - Empty cell: a cell with no duration does not change the trigger. The canvas hit is covered by `tests/heatmap-day-composition.test.mjs`, because the cells are not DOM nodes.
 - Filter: with `Filtered to <domain>` showing, choosing a day leaves that status in place. The heatmap becomes that day's one row (`#heatmap-day`), not seven weekday rows.
-- Single day: on Today, `#heatmap-days` is absent. Activating an hour does not change `Date range: Today`.
+- Single day: on Today, `#heatmap-days` is absent. Activating an hour does not change `Date range: Today`; that hour's visits are a separate journey.
 - Narrow width: at 375px the open day list stays inside the panel and the page does not gain a horizontal scrollbar.
 
 ## How to get to it (user POV)
@@ -36,5 +36,5 @@ Language is English. Start at viewport 1280×800, then repeat the open list at 3
 - A fresh preview stays on `[data-status="empty"]` and does not mount Active hours. That is a failed precondition, not a cue to seed `pagetime-preview` or IndexedDB. Report the ready steps as not run. The 10, 20, 30, and 40 minute list is asserted in `tests/heatmap-day-composition.test.mjs`.
 - The average wording stays in [heatmap-average.md](heatmap-average.md). The one-row chart stays in [heatmap-single-day.md](heatmap-single-day.md). This journey is the multi-day list and the day it opens.
 - Choosing a day replaces the range. It does not filter the primary chart or the KPI figures by hour.
-- A single-day hour does not change the range. Do not build that path here.
+- A single-day hour does not change the range and does not open the day list. Opening that hour's visits is [heatmap-hour-visits.md](heatmap-hour-visits.md). Do not build that path here.
 - Do not click `Clear data` or a delete confirm.

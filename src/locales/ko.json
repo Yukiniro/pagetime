@@ -89,6 +89,7 @@
     "top": "가장 활발한 시간대",
     "item": "{{weekday}} {{from}}–{{to}} · 평균 {{duration}} · {{days}}",
     "open": "이 평균을 이루는 날 보기: {{summary}}",
+    "viewVisits": "이 시간의 방문 기록 보기: {{summary}}",
     "composition": "이 평균을 이루는 날",
     "compositionNote": "선택한 범위에서 이 요일에 해당하는 각 날과, 그날 해당 시간의 활성 시간입니다.",
     "compositionDay": "{{date}} · {{duration}}",

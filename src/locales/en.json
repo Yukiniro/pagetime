@@ -91,6 +91,7 @@
     "top": "Busiest hours",
     "item": "{{weekday}} {{from}}–{{to}} · Average {{duration}} · {{days}}",
     "open": "Show the days in this average: {{summary}}",
+    "viewVisits": "View visits in this hour: {{summary}}",
     "composition": "Days in this average",
     "compositionNote": "Each day of this weekday in the selected range, and that hour's active time.",
     "compositionDay": "{{date}} · {{duration}}",

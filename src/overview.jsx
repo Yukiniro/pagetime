@@ -44,7 +44,7 @@ function chartKey(mode) {
   return mode === 'trend' ? 'trend' : 'share';
 }
 
-export function Overview({ compare, preset, stats, trendDays = [], hourRows, since, start, end, today, rangeLabel, chartMode = 'share', trendLabel, filterSite = '', onFilter, openSite, onSelectDay, isDark = false }) {
+export function Overview({ compare, preset, stats, trendDays = [], hourRows, since, start, end, today, rangeLabel, chartMode = 'share', trendLabel, filterSite = '', onFilter, openSite, onSelectDay, onOpenHour, isDark = false }) {
   const { t } = useTranslation();
   const [chart, setChart] = useState(() => chartKey(chartMode));
   const [metric, setMetric] = useState('time');
@@ -156,7 +156,7 @@ export function Overview({ compare, preset, stats, trendDays = [], hourRows, sin
         <span id="active-hours-title">{t('heatmap.title')}</span>
         <CaretDown className={hoursOpen ? 'heatmap-caret open' : 'heatmap-caret'} />
       </Button>
-      {hoursOpen && <div id="active-hours-panel" className="heatmap-panel">{/* Hour cells are not a filter. A multi-day cell lists the days in its average; choosing one uses onSelectDay. */}{showHeatmap ? <Heatmap rows={hourRows} site={filterSite} since={since} start={start} end={end} today={today} isDark={isDark} onSelectDay={onSelectDay} /> : <FilterEmpty domain={filterSite} onClear={() => onFilter('')} />}</div>}
+      {hoursOpen && <div id="active-hours-panel" className="heatmap-panel">{/* Hour cells are not a filter. A multi-day cell lists the days in its average; choosing one uses onSelectDay. A single-day cell with duration opens that hour's visits. */}{showHeatmap ? <Heatmap rows={hourRows} site={filterSite} since={since} start={start} end={end} today={today} isDark={isDark} onSelectDay={onSelectDay} onOpenHour={onOpenHour} /> : <FilterEmpty domain={filterSite} onClear={() => onFilter('')} />}</div>}
     </section>
   </div>;
 }

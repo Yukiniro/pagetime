@@ -36,10 +36,15 @@ import { toggleSiteFilter } from './site-filter.mjs';
 import { formatDate, languages, timeLabel } from './i18n.js';
 import { useDocumentTheme } from './use-theme.js';
 
+function visitHourLabel(hour, t) {
+  const from = new Date(2000, 0, 1, hour, 0, 0, 0);
+  return t('detail.hours.slot', { from: timeLabel(from), to: timeLabel(from.getTime() + 3_600_000) });
+}
+
 export function App() {
   const { t, i18n } = useTranslation();
   const [settings, setSettings] = useState(DEFAULT_SETTINGS), [ready, setReady] = useState(false), [error, setError] = useState(''), [busy, setBusy] = useState(false);
-  const [page, setPage] = useState('overview'), [range, setRange] = useState({ preset: 'today', start: 0, end: 0 }), [search, setSearch] = useState(''), [site, setSite] = useState(''), [filterSite, setFilterSite] = useState(''), [selected, setSelected] = useState(null);
+  const [page, setPage] = useState('overview'), [range, setRange] = useState({ preset: 'today', start: 0, end: 0 }), [search, setSearch] = useState(''), [site, setSite] = useState(''), [filterSite, setFilterSite] = useState(''), [visitHour, setVisitHour] = useState(null), [selected, setSelected] = useState(null);
   const [confirmClear, setConfirmClear] = useState(false), [ignoreTarget, setIgnoreTarget] = useState(null), [deleteTarget, setDeleteTarget] = useState(null);
   const detailTrigger = useRef(null);
   const headingRef = useRef(null);
@@ -49,7 +54,7 @@ export function App() {
   const active = activeRange(range, today);
   const start = active.start, end = active.end;
   const chip = rangeChip(t, active);
-  const ledger = useLedger({ start, end, today, search: search.trim().toLowerCase(), site: site.trim(), detail: selected ?? '', focus: filterSite });
+  const ledger = useLedger({ start, end, today, search: search.trim().toLowerCase(), site: site.trim(), detail: selected ?? '', focus: filterSite, hour: visitHour });
   const view = ledger.view, stats = view?.stats;
   async function act(type = 'snapshot', body) {
     setBusy(true);
@@ -105,7 +110,16 @@ export function App() {
   }, []);
   const shown = ready && view;
   const enabled = view?.enabled ?? true;
-  const goRecords = (domain = '') => { setSite(domain); setSearch(domain); setPage('records'); };
+  const goRecords = (domain = '', hour = null) => {
+    setSite(domain);
+    setSearch(domain);
+    setVisitHour(Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : null);
+    setPage('records');
+  };
+  const openHourVisits = hour => {
+    goRecords(filterSite, hour);
+    window.setTimeout(() => headingRef.current?.focus(), 0);
+  };
   const openSite = (domain, event) => { detailTrigger.current = event.currentTarget; setSelected(domain); };
   const onFilter = domain => setFilterSite(current => toggleSiteFilter(current, domain));
   const problem = error || ledger.error;
@@ -146,13 +160,14 @@ export function App() {
         <main className={page === 'overview' ? 'overview-page' : undefined}>
           {page !== 'settings' && <div className="ledger-range"><RangeControl range={active} today={today} since={rangeSince} onChange={setRange} /></div>}
           {problem && <Alert variant="destructive" className="my-4"><AlertTitle>{t('error.title')}</AlertTitle><AlertDescription>{errorText}<Button variant="link" size="sm" onClick={() => { ledger.retry(); act(); }}>{t('error.retry')}</Button></AlertDescription></Alert>}
-          {page === 'overview' ? (overviewStatus === 'loading' ? <DashboardSkeleton /> : overviewStatus === 'empty' ? <LedgerEmpty /> : overviewStatus === 'ready' ? <Overview compare={ledger.compare} preset={active.preset} stats={stats} trendDays={ledger.trendDays ?? []} hourRows={view.hourRows ?? []} since={view.since} start={start} end={end} today={today} rangeLabel={chip} chartMode={defaultChart(active)} trendLabel={trendTitle(t, active, today)} filterSite={filterSite} onFilter={onFilter} openSite={openSite} onSelectDay={onSelectDay} isDark={isDark} /> : null) : !shown ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : page === 'records' ? (ledger.pending ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : <section className="records">
+          {page === 'overview' ? (overviewStatus === 'loading' ? <DashboardSkeleton /> : overviewStatus === 'empty' ? <LedgerEmpty /> : overviewStatus === 'ready' ? <Overview compare={ledger.compare} preset={active.preset} stats={stats} trendDays={ledger.trendDays ?? []} hourRows={view.hourRows ?? []} since={view.since} start={start} end={end} today={today} rangeLabel={chip} chartMode={defaultChart(active)} trendLabel={trendTitle(t, active, today)} filterSite={filterSite} onFilter={onFilter} openSite={openSite} onSelectDay={onSelectDay} onOpenHour={openHourVisits} isDark={isDark} /> : null) : !shown ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : page === 'records' ? (ledger.pending ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : <section className="records">
             <InputGroup className="records-search h-9 max-w-[420px]"><InputGroupInput aria-label={t('records.search')} placeholder={t('records.placeholder')} value={search} onChange={e => { setSearch(e.target.value); setSite(''); }} /><InputGroupAddon><MagnifyingGlass /></InputGroupAddon>{search && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-sm" aria-label={t('records.clearSearch')} onClick={() => { setSearch(''); setSite(''); }}><X /></InputGroupButton></InputGroupAddon>}</InputGroup>
+            {visitHour !== null && <div className="records-hour session-filter" role="status"><div className="filter-chip"><span>{visitHourLabel(visitHour, t)}</span><Button variant="ghost" size="sm" onClick={() => setVisitHour(null)}>{t('filter.clear')}</Button></div></div>}
             <p className="muted">{t('records.count', { count: view.visitCount })}{view.visitCount > VISIT_LIST_LIMIT ? t('records.limited') : ''}</p>
             <Table><TableHeader><TableRow><TableHead>{t('ranking.site')}</TableHead><TableHead>{t('records.visitedAt')}</TableHead><TableHead>{t('records.details')}</TableHead></TableRow></TableHeader><TableBody>
               {view.visits.map((visit, i) => <TableRow key={`${visit.at}-${i}`}><TableCell><div className="site-link"><SiteIcon domain={visit.domain} site={visit.site} /><span>{visit.domain}</span></div></TableCell><TableCell>{formatDate(visit.at)} {timeLabel(visit.at)}</TableCell><TableCell><Button variant="link" className="px-0" onClick={event => openSite(visit.site ?? visit.domain, event)}>{t('records.view')}<ArrowRight /></Button></TableCell></TableRow>)}
             </TableBody></Table>
-            {!view.visits.length && <VisitEmpty end={end} days={view.days} filtered={Boolean(search.trim() || site.trim())} now={now} />}
+            {!view.visits.length && <VisitEmpty end={end} days={view.days} filtered={Boolean(search.trim() || site.trim() || visitHour !== null)} now={now} />}
           </section>) : <section className="settings">
             <div className="setting-row"><h2>{t('settings.language.title')}</h2><DropdownMenu>
               <DropdownMenuTrigger render={<Button variant="outline" className="action-button" />} aria-label={t('settings.language.label', { language: languageName })}><Translate />{languageName}<CaretDown /></DropdownMenuTrigger>

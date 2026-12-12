@@ -128,12 +128,13 @@ export function DayHourChart({hours, isDark=false}){
 }
 const weekdayAt=weekday=>new Date(2026,9,18+weekday).getTime();
 const hourRange=hour=>[`${String(hour).padStart(2,'0')}:00`,hour===23?'24:00':`${String(hour+1).padStart(2,'0')}:00`];
-export function Heatmap({rows,since,start,end,today,isDark=false,site='',onSelectDay}){
+export function Heatmap({rows,since,start,end,today,isDark=false,site='',onSelectDay,onOpenHour}){
   const {t,i18n}=useTranslation();
   const {theme,fontFamily,tooltip}=chartTheme(isDark);
   const view=heatmapView(rows,start,end,since,weekStartOf(i18n.resolvedLanguage),today,site);
-  // A single day has no multi-day composition. Choosing an hour there does not change the range.
+  // A single day has no multi-day composition. An hour with duration opens that hour's visits and does not change the range.
   const interactive=view.kind==='week'&&typeof onSelectDay==='function';
+  const openHour=view.kind==='day'&&typeof onOpenHour==='function';
   const rangeKey=`${start}:${end}:${since}:${today}:${site}:${view.kind}`;
   const [opened,setOpened]=useState(null);
   const [tracked,setTracked]=useState(rangeKey);
@@ -169,15 +170,21 @@ export function Heatmap({rows,since,start,end,today,isDark=false,site='',onSelec
   const note=day
     ? <p id="heatmap-day" className="heatmap-note">{t('heatmap.dayNote')}</p>
     : <p id="heatmap-average" className="heatmap-note">{t('heatmap.note')}</p>;
-  // A cell whose total is 0 does not open a list and does not change the range.
+  // A cell whose total is 0 does not open a list, does not open visits, and does not change the range.
   const openCell=cell=>{
     if(!interactive||!cell||!(cell.ms>0))return;
     setOpened(current=>current?.weekday===cell.weekday&&current?.hour===cell.hour?current:{weekday:cell.weekday,hour:cell.hour});
   };
-  const onChartClick=interactive?params=>{
+  const openVisits=cell=>{
+    if(!openHour||!cell||!(cell.ms>0))return;
+    onOpenHour(cell.hour);
+  };
+  const onChartClick=(interactive||openHour)?params=>{
     const index=params?.dataIndex;
     if(!Number.isInteger(index))return;
-    openCell(view.cells[index]);
+    const cell=view.cells[index];
+    if(openHour)openVisits(cell);
+    else openCell(cell);
   }:undefined;
   const composition=shown?weekdayHourDays(rows,start,end,since,today,shown.weekday,shown.hour,site):[];
   const [slotFrom,slotTo]=shown?hourRange(shown.hour):['',''];
@@ -186,10 +193,11 @@ export function Heatmap({rows,since,start,end,today,isDark=false,site='',onSelec
   const isOpen=cell=>shown?.weekday===cell.weekday&&shown?.hour===cell.hour;
   return <>{note}
     <div className="heatmap-chart-frame">
-      <div className="heatmap-scroll"><Chart option={option} className={day?'heatmap-chart heatmap-day':interactive?'heatmap-chart is-selectable':'heatmap-chart'} describedBy={day?'heatmap-day':'heatmap-average'} label={label} onClick={onChartClick}/></div>
-      {interactive&&<ul className="timeline-segments">{view.cells.map(cell=>{
+      <div className="heatmap-scroll"><Chart option={option} className={day?(openHour?'heatmap-chart heatmap-day is-selectable':'heatmap-chart heatmap-day'):interactive?'heatmap-chart is-selectable':'heatmap-chart'} describedBy={day?'heatmap-day':'heatmap-average'} label={label} onClick={onChartClick}/></div>
+      {(interactive||openHour)&&<ul className="timeline-segments">{view.cells.map(cell=>{
         if(!(cell.ms>0))return null;
         const key=`${cell.weekday}-${cell.hour}`;
+        if(openHour)return <li key={key}><button type="button" className="sr-only timeline-segment pointer-events-none" onClick={()=>openVisits(cell)}>{t('heatmap.viewVisits',{summary:item(cell)})}</button></li>;
         return <li key={key}><button type="button" className="sr-only timeline-segment pointer-events-none" aria-expanded={isOpen(cell)} aria-controls="heatmap-days" onClick={()=>openCell(cell)}>{t('heatmap.open',{summary:item(cell)})}</button></li>;
       })}</ul>}
     </div>
@@ -204,6 +212,7 @@ export function Heatmap({rows,since,start,end,today,isDark=false,site='',onSelec
     <h3 className="heatmap-top">{t('heatmap.top')}</h3>
     <ul className="heatmap-peaks">{top.length?top.map(cell=>{
       const key=`${cell.weekday}-${cell.hour}`;
+      if(openHour)return <li key={key}><button type="button" className="heatmap-peak" aria-label={t('heatmap.viewVisits',{summary:item(cell)})} onClick={()=>openVisits(cell)}>{item(cell)}</button></li>;
       if(!interactive)return <li key={key}>{item(cell)}</li>;
       return <li key={key}><button type="button" className="heatmap-peak" aria-expanded={isOpen(cell)} aria-controls="heatmap-days" aria-label={t('heatmap.open',{summary:item(cell)})} onClick={()=>openCell(cell)}>{item(cell)}</button></li>;
     }):<li>{t('heatmap.empty')}</li>}</ul></>;

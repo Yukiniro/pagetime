@@ -89,6 +89,7 @@
     "top": "もっともアクティブな時間帯",
     "item": "{{weekday}} {{from}}–{{to}} · 平均 {{duration}} · {{days}}",
     "open": "この平均を構成する日を表示：{{summary}}",
+    "viewVisits": "この時間の訪問記録を見る：{{summary}}",
     "composition": "この平均を構成する日",
     "compositionNote": "選択した期間でこの曜日にあたる各日と、その日のこの時間のアクティブ時間です。",
     "compositionDay": "{{date}} · {{duration}}",
