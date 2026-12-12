@@ -9,7 +9,7 @@
     "download": "Erweiterung herunterladen",
     "github": "Auf GitHub ansehen",
     "compatibility": "Für Chrome und Edge · Kein Konto nötig",
-    "dashboardAlt": "Beispiel eines PageTime-Dashboards mit aktiver Zeit, Tagestrends und Website-Ranglisten vom 18. bis 24. Oktober.",
+    "dashboardAlt": "Beispiel der PageTime-Übersicht mit aktiver Zeit, Anteil und einer Website-Liste vom 18. bis 24. Oktober.",
     "trust": {
       "local": {
         "title": "Lokal gespeichert",
@@ -25,8 +25,8 @@
       }
     },
     "timelineTitle": "Entdecke den Rhythmus deines Surftages.",
-    "timelineDescription": "Sieh in der Zeitleiste, wie sich deine Zeit auf Websites verteilt.",
-    "timelineAlt": "Beispiel einer Tageszeitleiste mit aktiver Browsernutzung und Leerlauf.",
+    "timelineDescription": "Beginne mit dem Anteil: welche Websites in diesem Zeitraum die meiste Zeit erhalten. Öffne einen Tag über den Tagestrend oder die aktiven Zeiten, und prüfe im Besuchsverlauf, was zu dieser Zeit geöffnet war.",
+    "timelineAlt": "Aktive Zeiten an einem Beispieltag: eine Zeile mit den Stunden dieses Tages.",
     "timelineTotal": "Gesamt {{duration}}",
     "install": {
       "title": "PageTime installieren",
@@ -45,13 +45,13 @@
       "title": "Vom Überblick bis ins Detail.",
       "description": "Sieh den ganzen Tag auf einen Blick und gehe dann den Aktivitäten einzelner Tage oder Websites nach.",
       "rankingTitle": "Welche Websites bekommen deine Zeit?",
-      "rankingDescription": "Aktive Zeit und Besuche erzählen unterschiedliche Geschichten. Vergleiche die Ranglisten und öffne eine Website für ihre Details.",
-      "rankingAlt": "Beispielranglisten nach aktiver Zeit und Besuchen mit relativen blauen Balken.",
-      "rankingCaption": "Dieselben Websites, zwei nützliche Perspektiven.",
+      "rankingDescription": "Eine Liste zeigt den Anteil jeder Website an der aktiven Zeit in diesem Zeitraum, zusammen mit der Anzahl der Besuche. Filtere eine Website, öffne einen Tag und prüfe den Besuchsverlauf.",
+      "rankingAlt": "Beispiel einer Website-Liste mit Anteil an der aktiven Zeit und Anzahl der Besuche.",
+      "rankingCaption": "Anteil an diesem Zeitraum, daneben die Anzahl der Besuche.",
       "points": {
         "range": "Heute, die letzten 7 oder 30 Tage oder ein eigener Zeitraum.",
-        "site": "Filtere die Übersicht nach einer Website.",
-        "visits": "Prüfe im Besuchsverlauf, wann du eine Website geöffnet hast."
+        "site": "Filtere die Übersicht auf eine Website und sieh ihren Anteil.",
+        "visits": "Prüfe im Besuchsverlauf, was an diesem Tag geöffnet war."
       },
       "capabilities": {
         "popup": {

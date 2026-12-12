@@ -9,7 +9,7 @@
     "download": "下載擴充功能",
     "github": "查看 GitHub",
     "compatibility": "支援 Chrome 與 Edge · 無需註冊",
-    "dashboardAlt": "PageTime 儀表板示意：活躍時間、每日趨勢及網站排名，展示 10 月 18 日至 24 日的範例記錄。",
+    "dashboardAlt": "PageTime 概覽示意：活躍時間、網站占比和一份網站列表，展示 10 月 18 日至 24 日的範例記錄。",
     "trust": {
       "local": {
         "title": "本機儲存",
@@ -25,8 +25,8 @@
       }
     },
     "timelineTitle": "從一天的瀏覽，看見自己的節奏。",
-    "timelineDescription": "沿著時間軸回顧當天的瀏覽活動，了解時間在不同網站間的分配。",
-    "timelineAlt": "一天中活躍瀏覽與閒置時段交替的時間軸示意。",
+    "timelineDescription": "先看這段時間的網站占比，時間主要花在哪些網站。再用每日趨勢或活躍時段進入某一天，到造訪記錄裡核對那一時刻開過什麼。",
+    "timelineAlt": "某一天的活躍時段示意：只顯示這一天各小時的一行。",
     "timelineTotal": "合計 {{duration}}",
     "install": {
       "title": "安裝 PageTime",
@@ -45,13 +45,13 @@
       "title": "從總覽，到每一個細節。",
       "description": "先看一天的全貌，再沿著日期和網站，找到你關心的瀏覽活動。",
       "rankingTitle": "哪些網站，占據了你的時間？",
-      "rankingDescription": "活躍時間和造訪次數，回答的是不同的問題。對照兩份排名，開啟網站詳情，看看它在一天裡出現的時刻。",
-      "rankingAlt": "範例網站排名：依活躍時間和造訪次數排序，以淺藍色相對長條呈現。",
-      "rankingCaption": "同一批網站，兩個觀察角度。",
+      "rankingDescription": "一份網站列表給出每個網站在這段時間裡的活躍時間占比，並附上造訪次數。篩選到一個網站，進入某一天，再用造訪記錄核對當時開過什麼。",
+      "rankingAlt": "範例網站列表：每個網站的活躍時間占比和造訪次數。",
+      "rankingCaption": "這段時間的占比，旁邊是造訪次數。",
       "points": {
         "range": "今天、近 7 天、近 30 天，或自行選擇日期區間。",
-        "site": "依網站篩選總覽，單獨看它的時間分配。",
-        "visits": "在造訪記錄裡，回顧每一次開啟網站的時間。"
+        "site": "依網站篩選總覽，看它在整段時間裡的占比。",
+        "visits": "打開造訪記錄，核對某一天裡開過什麼。"
       },
       "capabilities": {
         "popup": {

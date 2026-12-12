@@ -9,7 +9,7 @@
     "download": "Descargar extensión",
     "github": "Ver en GitHub",
     "compatibility": "Para Chrome y Edge · Sin cuenta",
-    "dashboardAlt": "Ejemplo del panel de PageTime con tiempo activo, tendencias diarias y clasificación de sitios del 18 al 24 de octubre.",
+    "dashboardAlt": "Ejemplo del resumen de PageTime con tiempo activo, proporción y una lista de sitios del 18 al 24 de octubre.",
     "trust": {
       "local": {
         "title": "Almacenamiento local",
@@ -25,8 +25,8 @@
       }
     },
     "timelineTitle": "Descubre el ritmo de tu día de navegación.",
-    "timelineDescription": "Revisa la línea de tiempo para ver cómo repartes tu tiempo entre sitios.",
-    "timelineAlt": "Ejemplo de una línea de tiempo diaria con navegación activa y períodos de inactividad.",
+    "timelineDescription": "Empieza por la proporción: qué sitios ocupan la mayor parte de este periodo. Abre un día desde la tendencia diaria o las horas activas, y revisa en el historial de visitas qué estaba abierto en ese momento.",
+    "timelineAlt": "Horas activas de un día de ejemplo: una sola fila con las horas de ese día.",
     "timelineTotal": "Total {{duration}}",
     "install": {
       "title": "Instalar PageTime",
@@ -45,13 +45,13 @@
       "title": "Del panorama general a cada detalle.",
       "description": "Empieza por el día completo y explora después los detalles de una fecha o un sitio que te interese.",
       "rankingTitle": "¿Qué sitios reciben tu tiempo?",
-      "rankingDescription": "El tiempo activo y las visitas cuentan historias diferentes. Compara sus clasificaciones y abre un sitio para explorar su actividad.",
-      "rankingAlt": "Ejemplo de clasificaciones por tiempo activo y visitas con barras azules relativas.",
-      "rankingCaption": "Los mismos sitios, dos perspectivas útiles.",
+      "rankingDescription": "Una lista muestra la proporción de tiempo activo de cada sitio en este periodo, junto a sus visitas. Filtra un sitio, abre un día y revisa el historial de visitas.",
+      "rankingAlt": "Ejemplo de la lista de sitios: proporción de tiempo activo y número de visitas.",
+      "rankingCaption": "Proporción de este periodo, con las visitas de cada sitio.",
       "points": {
         "range": "Hoy, los últimos 7 o 30 días o tu propio intervalo.",
-        "site": "Filtra el resumen por sitio para ver su tiempo en contexto.",
-        "visits": "Revisa en el historial cuándo abriste cada sitio."
+        "site": "Filtra el resumen por un sitio y mira su proporción en el periodo.",
+        "visits": "Abre el historial de visitas para comprobar qué estaba abierto ese día."
       },
       "capabilities": {
         "popup": {
