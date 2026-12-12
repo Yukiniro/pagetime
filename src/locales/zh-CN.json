@@ -89,6 +89,7 @@
     "top": "最活跃的时段",
     "item": "{{weekday}} {{from}}–{{to}} · 平均 {{duration}} · {{days}}",
     "open": "查看构成这个平均的日子：{{summary}}",
+    "viewVisits": "查看这一小时的访问记录：{{summary}}",
     "composition": "构成这个平均的日子",
     "compositionNote": "范围内这个星期几的每一天，以及那天该小时的活跃时长。",
     "compositionDay": "{{date}} · {{duration}}",

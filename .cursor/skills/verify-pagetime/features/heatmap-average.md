@@ -31,4 +31,4 @@ Language is English. Viewport 1280×800. Do not hover the heatmap.
 - A fresh preview stays on `[data-status="empty"]` and does not mount Active hours. That is a failed precondition, not a cue to seed `pagetime-preview` or IndexedDB. Report the ready steps as not run.
 - The legend still starts with `Light`. The word `average` is in that same line.
 - `Busiest hours` is a heading in the panel, not a tooltip. Hover is not the check.
-- Do not click a heatmap cell in this journey. Opening one lists the days in the average and does not filter by hour. See [heatmap-day-composition.md](heatmap-day-composition.md).
+- Do not click a heatmap cell in this journey. On this multi-day chart, opening one lists the days in the average and does not filter by hour. See [heatmap-day-composition.md](heatmap-day-composition.md). A single-day hour opens visits in [heatmap-hour-visits.md](heatmap-hour-visits.md).

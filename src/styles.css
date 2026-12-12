@@ -25,6 +25,7 @@ html.dark{--blue:#8eb6ff;--ink:#e8eef8;--ink-strong:#e8eef8;--ink-mid:#d0dbed;--
 .host-list input { font-size:13px; }
 .records { min-width:0; }
 .records-search { margin-bottom:16px; }
+.records-hour { margin: 0 0 12px; }
 .records>.muted { font-size:12px; margin:0 0 20px; }
 .records [data-slot=table-head] { height:36px; color:var(--ink-soft); font-size:12px; font-weight:400; }
 .records [data-slot=table-cell] { height:52px; padding:10px 8px; font-size:13px; color:var(--ink-mid); }

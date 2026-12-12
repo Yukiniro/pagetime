@@ -93,6 +93,7 @@
     "top": "Heures les plus actives",
     "item": "{{weekday}} {{from}}–{{to}} · Moyenne {{duration}} · {{days}}",
     "open": "Afficher les jours de cette moyenne : {{summary}}",
+    "viewVisits": "Voir les visites de cette heure : {{summary}}",
     "composition": "Jours de cette moyenne",
     "compositionNote": "Chaque jour de ce jour de la semaine dans la période choisie, et la durée active de cette heure ce jour-là.",
     "compositionDay": "{{date}} · {{duration}}",
