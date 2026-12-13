@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, MagnifyingGlass, X, Trash, CaretDown, Translate, WarningCircle } from '@phosphor-icons/react';
+import { MagnifyingGlass, X, Trash, CaretDown, Translate, WarningCircle } from '@phosphor-icons/react';
 import { Button } from '@app/components/ui/button';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@app/components/ui/dropdown-menu';
 import { RadioGroup, RadioGroupItem } from '@app/components/ui/radio-group';
@@ -7,7 +7,6 @@ import { Switch } from '@app/components/ui/switch';
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@app/components/ui/alert-dialog';
 import { TooltipProvider } from '@app/components/ui/tooltip';
 import { InputGroup, InputGroupInput, InputGroupAddon, InputGroupButton } from '@app/components/ui/input-group';
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@app/components/ui/table';
 import { Alert, AlertTitle, AlertDescription } from '@app/components/ui/alert';
 import { useTranslation } from 'react-i18next';
 import { midnight } from './model.mjs';
@@ -22,8 +21,7 @@ import { ExportData } from './export-data.jsx';
 import { command, isExtension } from './data.js';
 import { useLedger } from './use-ledger.js';
 import { docLinks } from './docs-links.mjs';
-import { VISIT_LIST_LIMIT } from './ledger-view.mjs';
-import { SiteIcon } from './site-icon.jsx';
+import { VisitDayTable, VisitHourMenu, visitHourLabel } from './visit-records.jsx';
 import { SiteDetailSheet } from './site-detail-panel.jsx';
 import { DashboardChrome } from './dashboard-chrome.jsx';
 import { detailFocusTarget } from './detail-focus.mjs';
@@ -33,13 +31,8 @@ import { LedgerEmpty } from './empty-state.jsx';
 import { dashboardStatus } from './dashboard-status.mjs';
 import { siteFromLocationHash } from './popup-model.mjs';
 import { toggleSiteFilter } from './site-filter.mjs';
-import { formatDate, languages, timeLabel } from './i18n.js';
+import { languages } from './i18n.js';
 import { useDocumentTheme } from './use-theme.js';
-
-function visitHourLabel(hour, t) {
-  const from = new Date(2000, 0, 1, hour, 0, 0, 0);
-  return t('detail.hours.slot', { from: timeLabel(from), to: timeLabel(from.getTime() + 3_600_000) });
-}
 
 export function App() {
   const { t, i18n } = useTranslation();
@@ -161,12 +154,13 @@ export function App() {
           {page !== 'settings' && <div className="ledger-range"><RangeControl range={active} today={today} since={rangeSince} onChange={setRange} /></div>}
           {problem && <Alert variant="destructive" className="my-4"><AlertTitle>{t('error.title')}</AlertTitle><AlertDescription>{errorText}<Button variant="link" size="sm" onClick={() => { ledger.retry(); act(); }}>{t('error.retry')}</Button></AlertDescription></Alert>}
           {page === 'overview' ? (overviewStatus === 'loading' ? <DashboardSkeleton /> : overviewStatus === 'empty' ? <LedgerEmpty /> : overviewStatus === 'ready' ? <Overview compare={ledger.compare} preset={active.preset} stats={stats} trendDays={ledger.trendDays ?? []} hourRows={view.hourRows ?? []} since={view.since} start={start} end={end} today={today} rangeLabel={chip} chartMode={defaultChart(active)} trendLabel={trendTitle(t, active, today)} filterSite={filterSite} onFilter={onFilter} openSite={openSite} onSelectDay={onSelectDay} onOpenHour={openHourVisits} isDark={isDark} /> : null) : !shown ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : page === 'records' ? (ledger.pending ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : <section className="records">
-            <InputGroup className="records-search h-9 max-w-[420px]"><InputGroupInput aria-label={t('records.search')} placeholder={t('records.placeholder')} value={search} onChange={e => { setSearch(e.target.value); setSite(''); }} /><InputGroupAddon><MagnifyingGlass /></InputGroupAddon>{search && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-sm" aria-label={t('records.clearSearch')} onClick={() => { setSearch(''); setSite(''); }}><X /></InputGroupButton></InputGroupAddon>}</InputGroup>
-            {visitHour !== null && <div className="records-hour session-filter" role="status"><div className="filter-chip"><span>{visitHourLabel(visitHour, t)}</span><Button variant="ghost" size="sm" onClick={() => setVisitHour(null)}>{t('filter.clear')}</Button></div></div>}
-            <p className="muted">{t('records.count', { count: view.visitCount })}{view.visitCount > VISIT_LIST_LIMIT ? t('records.limited') : ''}</p>
-            <Table><TableHeader><TableRow><TableHead>{t('ranking.site')}</TableHead><TableHead>{t('records.visitedAt')}</TableHead><TableHead>{t('records.details')}</TableHead></TableRow></TableHeader><TableBody>
-              {view.visits.map((visit, i) => <TableRow key={`${visit.at}-${i}`}><TableCell><div className="site-link"><SiteIcon domain={visit.domain} site={visit.site} /><span>{visit.domain}</span></div></TableCell><TableCell>{formatDate(visit.at)} {timeLabel(visit.at)}</TableCell><TableCell><Button variant="link" className="px-0" onClick={event => openSite(visit.site ?? visit.domain, event)}>{t('records.view')}<ArrowRight /></Button></TableCell></TableRow>)}
-            </TableBody></Table>
+            <div className="records-toolbar">
+              <InputGroup className="records-search h-9 max-w-[420px]"><InputGroupInput aria-label={t('records.search')} placeholder={t('records.placeholder')} value={search} onChange={e => { setSearch(e.target.value); setSite(''); }} /><InputGroupAddon><MagnifyingGlass /></InputGroupAddon>{search && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-sm" aria-label={t('records.clearSearch')} onClick={() => { setSearch(''); setSite(''); }}><X /></InputGroupButton></InputGroupAddon>}</InputGroup>
+              {visitHour !== null && <div className="records-hour session-filter" role="status"><div className="filter-chip"><span>{visitHourLabel(visitHour, t)}</span><Button variant="ghost" size="sm" onClick={() => setVisitHour(null)}>{t('filter.clear')}</Button></div></div>}
+              <VisitHourMenu hour={visitHour} onHour={setVisitHour} />
+            </div>
+            <p className="muted">{t('records.count', { count: view.visitCount })}</p>
+            <VisitDayTable visits={view.visits} onOpen={openSite} />
             {!view.visits.length && <VisitEmpty end={end} days={view.days} filtered={Boolean(search.trim() || site.trim() || visitHour !== null)} now={now} />}
           </section>) : <section className="settings">
             <div className="setting-row"><h2>{t('settings.language.title')}</h2><DropdownMenu>

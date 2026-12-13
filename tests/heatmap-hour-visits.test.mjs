@@ -71,12 +71,13 @@ test('a site filter on that hour keeps every merged hostname', () => {
   assert.equal(hour.visitCount, 2);
 });
 
-test('the hour list still stops at the latest 200 visits', () => {
+test('an hour lists every visit in that hour', () => {
   const crowded = Array.from({ length: 201 }, (_, index) => ({ domain: 'news.example', at: oct(18, 16, 0) + index * 1000 }));
   const later = { domain: 'maps.example', at: oct(18, 17, 0) };
   const hour = viewFromSnapshot(snapshot([...crowded, later]), range(16));
   assert.equal(hour.visitCount, 204);
-  assert.equal(hour.visits.length, 200);
+  assert.equal(hour.visits.length, 204);
+  assert.equal(Math.min(...hour.visits.map(visit => visit.at)), oct(18, 16, 0));
   assert.equal(hour.visits.some(visit => visit.at === later.at), false);
   assert.equal(hoursOf(hour.visits).every(hourOf => hourOf === 16), true);
 });

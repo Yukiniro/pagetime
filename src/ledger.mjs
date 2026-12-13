@@ -225,13 +225,12 @@ export const spansBetween = (db, start, end) => db.table('spans').where('start')
 /** Every visit in [start, end). @param {Dexie} db */
 export const visitsBetween = (db, start, end) => db.table('visits').where('at').between(start, end, true, false).toArray();
 
-/** Newest visits in [start, end) for the given domain ids. `hour` keeps one local clock hour and still stops at `limit`. @param {Dexie} db */
+/** Newest visits in [start, end) for the given domain ids. `hour` keeps one local clock hour. A finite `limit` stops after that many; otherwise every match is returned. @param {Dexie} db */
 export const recentVisits = (db, start, end, domainIds, limit, hour = null) => {
   const hourActive = Number.isInteger(hour) && hour >= 0 && hour <= 23;
-  return db.table('visits').where('at').between(start, end, true, false).reverse()
-    .filter(visit => domainIds.has(visit.domainId) && (!hourActive || visitInHour(visit.at, hour)))
-    .limit(limit)
-    .toArray();
+  const matched = db.table('visits').where('at').between(start, end, true, false).reverse()
+    .filter(visit => domainIds.has(visit.domainId) && (!hourActive || visitInHour(visit.at, hour)));
+  return Number.isInteger(limit) ? matched.limit(limit).toArray() : matched.toArray();
 };
 
 /** @param {Dexie} db */

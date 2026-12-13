@@ -24,9 +24,15 @@ html.dark{--blue:#8eb6ff;--ink:#e8eef8;--ink-strong:#e8eef8;--ink-mid:#d0dbed;--
 .host-list [data-slot=empty-title] { font-size:13px; font-weight:400; color:var(--ink-soft); }
 .host-list input { font-size:13px; }
 .records { min-width:0; }
+.records-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:16px; min-width:0; }
 .records-search { margin-bottom:16px; }
+.records-toolbar .records-search { flex:1 1 220px; min-width:0; max-width:420px; margin-bottom:0; }
 .records-hour { margin: 0 0 12px; }
+.records-toolbar .records-hour { margin:0; min-width:0; }
+.records-hour-menu { max-width:100%; }
 .records>.muted { font-size:12px; margin:0 0 20px; }
+.records .records-day [data-slot=table-cell]:last-child { height:auto; padding:16px 8px 4px; text-align:left; white-space:normal; color:var(--ink-strong); }
+.records-day-title { font-size:13px; line-height:1.4; font-weight:500; color:var(--ink-strong); }
 .records [data-slot=table-head] { height:36px; color:var(--ink-soft); font-size:12px; font-weight:400; }
 .records [data-slot=table-cell] { height:52px; padding:10px 8px; font-size:13px; color:var(--ink-mid); }
 .records [data-slot=table-head]:first-child { width:45%; }

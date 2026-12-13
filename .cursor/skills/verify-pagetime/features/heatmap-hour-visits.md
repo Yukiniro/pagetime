@@ -1,6 +1,6 @@
 # 单日热力的某一小时打开访问记录
 
-When the selected range is already one local day, an Active hours cell with duration opens Visit history for that day and that hour. The click does not change the date range, and the overview chart and the KPI figures do not gain an hour filter. Visit rows keep the raw hostname. If a site filter is already on, the visit list uses that merged site: every raw hostname of the site is included, and other sites are not. A status on Visit history names the hour, such as `16:00–17:00`, with `Clear filter`. Clearing it removes only the hour. A day past detail retention shows the existing expired empty line, not a blank that looks like a day with no visits. Returning to Overview leaves the date range and the site filter in place. A cell with no duration does nothing. A multi-day cell still lists the days in its average. The visit list stays capped at the latest 200 rows. Day sections are a separate change.
+When the selected range is already one local day, an Active hours cell with duration opens Visit history for that day and that hour. The click does not change the date range, and the overview chart and the KPI figures do not gain an hour filter. Visit rows keep the raw hostname. If a site filter is already on, the visit list uses that merged site: every raw hostname of the site is included, and other sites are not. A status on Visit history names the hour, such as `16:00–17:00`, with `Clear filter`. Clearing it removes only the hour. A day past detail retention shows the existing expired empty line, not a blank that looks like a day with no visits. Returning to Overview leaves the date range and the site filter in place. A cell with no duration does nothing. A multi-day cell still lists the days in its average. Visit history then groups that hour by local day and lists every visit in the hour. Day sections and the hour control on the visit page are in [visit-days.md](visit-days.md).
 
 The three-site reading (only the 16:00–17:00 rows, raw hostnames, and the merged `github.com` filter) is in `tests/heatmap-hour-visits.test.mjs`. This journey checks that the hour is a way into Visit history and that coming back keeps the range and the site filter.
 
@@ -37,5 +37,7 @@ Language is English. Viewport 1280×800.
 - The one-row chart stays in [heatmap-single-day.md](heatmap-single-day.md). The multi-day day list stays in [heatmap-day-composition.md](heatmap-day-composition.md). This journey is the hour that opens Visit history.
 - Choosing the hour does not change the date range and does not filter the overview chart or the KPI figures.
 - `Clear filter` on the hour status is not the overview site-filter chip. The site filter stays when you return.
-- The list can still stop at the latest 200 visits. Do not treat a missing older row in a crowded hour as a failure of this entry.
+- A crowded hour lists every visit in that hour. A missing older row in that hour is a failure of this entry. Day sections are in [visit-days.md](visit-days.md).
 - Do not click `Clear data` or a delete confirm.
+
+The visit list no longer stops at the latest 200 rows. An older visit in the selected hour stays in this entry's list. Grouping those rows by local day, and choosing the hour from the visit page, are [visit-days.md](visit-days.md).

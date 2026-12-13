@@ -40,3 +40,4 @@ Drive one file per journey. Selectors assume English (`pagetime-language` = `en`
 | popup 今日前几名 | [popup-top-sites.md](popup-top-sites.md) | Extension. Up to five of today's top sites under the total, in dashboard order; a row opens that site's detail. No data renders no list. |
 | 站点图标 | [site-favicon.md](site-favicon.md) | Preview shows packaged SVG or the globe and never calls `_favicon`. Extension rankings use the browser favicon cache after a real https visit. |
 | 访问记录空状态：无匹配与明细已过期 | [visit-expired-empty.md](visit-expired-empty.md) | Extension with day totals older than 31 days. `tests/e2e/visit-expired.spec.mjs` seeds them. |
+| 访问记录按天分段并可按小时收窄 | [visit-days.md](visit-days.md) | Preview for the empty list and the hour control. The crowded-range reading is in `tests/visit-days.test.mjs`. |

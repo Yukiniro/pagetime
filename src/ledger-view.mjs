@@ -3,11 +3,10 @@ import { compareBlocks, compareSummary, dayCount, previousWindow, timelineDay, t
 import { focusSummary } from './site-filter.mjs';
 import { siteOf } from './site.mjs';
 
-export const VISIT_LIST_LIMIT = 200;
-
 // Both sources produce the same view for a range: { start, end, today } are local midnights, `search` is lower case.
 // `site` is an exact merged-site filter for the visit list and for trend day totals.
 // `hour`, when it is a local clock hour 0–23, narrows only the visit list to visits in that hour.
+// The visit list is every match in the range, newest first. The page groups it by local day.
 // Stats, spans, and hour rows stay complete, so a site focus can narrow KPI, the timeline,
 // and the heatmap without hiding ranking rows or the site-detail totals. The heatmap matches
 // `row.site` in the view. The overview does not gain an hour filter.
@@ -35,7 +34,7 @@ export function viewFromSnapshot(data, { start, end, today, search = '', site = 
     hourRows: data.spans.flatMap(span => hourPieces(Math.max(span.start, start), Math.min(span.end, end)).map(piece => ({ ...piece, site: keyOf(span.domain) }))),
     // A single day shows that day's sessions. A longer range keeps today's timeline.
     spans: data.spans.filter(span => span.end > chartDay && span.start < addDays(chartDay, 1)).map(span => ({ ...span, site: keyOf(span.domain) })),
-    visits: visits.slice(0, VISIT_LIST_LIMIT).map(visit => ({ domain: visit.domain, site: keyOf(visit.domain), at: visit.at })),
+    visits: visits.map(visit => ({ domain: visit.domain, site: keyOf(visit.domain), at: visit.at })),
     visitCount: visits.length,
     hosts: [...new Set([...data.visits.map(visit => visit.domain), ...data.spans.map(span => span.domain)])],
     openDomain: null,
@@ -101,6 +100,7 @@ export function viewFromLedger({ state, domains, days, hours = [], spans, visits
     if (!domain || !matches(domain, search, site) || (activeHour !== null && !visitInHour(visit.at, activeHour))) continue;
     listed.push({ domain, site: keyOf(domain), at: visit.at });
   }
+  listed.sort((a, b) => b.at - a.at);
   const chartEnd = addDays(chartDay, 1);
   const listedSpans = [];
   for (const span of spans) {
