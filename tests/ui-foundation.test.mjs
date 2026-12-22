@@ -144,6 +144,8 @@ test('shared kit and both entries expose the segment, icon button, and mint swit
   assert.match(css, /\.ui-row:hover/);
   assert.match(switchSource, /var\(--mint\)/);
   assert.match(switchSource, /cubic-bezier\(\.34,1\.4,\.64,1\)/);
+  assert.match(switchSource, /data-checked:translate-x-4/);
+  assert.doesNotMatch(css, /data-checked\] \[data-slot="switch-thumb"\]/);
   assert.match(read('src/main.jsx'), /ui-kit\.css/);
   assert.match(read('src/popup-main.jsx'), /ui-kit\.css/);
 });

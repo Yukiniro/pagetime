@@ -121,10 +121,6 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   transition: transform 240ms cubic-bezier(.34, 1.4, .64, 1);
 }
-[data-slot="switch"][data-size="default"] [data-slot="switch-thumb"][data-checked],
-[data-slot="switch"][data-checked] [data-slot="switch-thumb"] {
-  transform: translateX(16px);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .status-dot,
