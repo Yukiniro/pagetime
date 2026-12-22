@@ -4,6 +4,7 @@ import './i18n.js';
 import { Popup } from './popup.jsx';
 import './shadcn.css';
 import './styles.css';
+import './ui-kit.css';
 import './popup.css';
 
 createRoot(document.getElementById('root')).render(

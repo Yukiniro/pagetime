@@ -10,37 +10,37 @@ export function applyDocumentTheme(isDark) {
 }
 
 const light = {
-  label: '#64748b',
-  labelMid: '#40577b',
-  labelStrong: '#122040',
-  axis: '#dfe6f2',
-  split: '#e8edf6',
-  bar: '#2875ff',
-  heatmapLow: '#e4ecf8',
-  heatmapHigh: '#2875ff',
-  cell: '#ffffff',
-  emphasis: '#2875ff',
-  timeline: '#f2f5fa',
-  tooltipBg: '#ffffff',
-  tooltipBorder: '#e9eef6',
-  tooltipText: '#122040',
+  label: '#676D76',
+  labelMid: '#5E6773',
+  labelStrong: '#15181D',
+  axis: '#EBEEF2',
+  split: '#EBEEF2',
+  bar: '#0C93CF',
+  heatmapLow: '#F1F4F7',
+  heatmapHigh: '#0C93CF',
+  cell: '#FFFFFF',
+  emphasis: '#0C93CF',
+  timeline: '#F6F8FA',
+  tooltipBg: '#16181D',
+  tooltipBorder: '#16181D',
+  tooltipText: '#FFFFFF',
 };
 
 const dark = {
-  label: '#b7c4d8',
-  labelMid: '#d0dbed',
-  labelStrong: '#e8eef8',
-  axis: '#3a4d6c',
-  split: '#2a3b56',
-  bar: '#8eb6ff',
-  heatmapLow: '#2c4064',
-  heatmapHigh: '#8eb6ff',
-  cell: '#162033',
-  emphasis: '#d6e6ff',
-  timeline: '#10182a',
-  tooltipBg: '#1c2942',
-  tooltipBorder: '#3a4d6c',
-  tooltipText: '#e8eef8',
+  label: '#A3ABB6',
+  labelMid: '#A3ABB6',
+  labelStrong: '#F3F5F8',
+  axis: '#272C34',
+  split: '#272C34',
+  bar: '#38BDF8',
+  heatmapLow: '#222830',
+  heatmapHigh: '#38BDF8',
+  cell: '#16191E',
+  emphasis: '#F3F5F8',
+  timeline: '#1D2127',
+  tooltipBg: '#0A0C0F',
+  tooltipBorder: '#272C34',
+  tooltipText: '#F8FAFC',
 };
 
 export function getChartTheme(isDark) {
@@ -48,15 +48,16 @@ export function getChartTheme(isDark) {
 }
 
 // Five rank colors plus one neutral gray for every site outside the legend.
-// Light and dark are separate so each stays distinct on that theme's timeline.
+// Light and dark keep the prototype hues, then shift within each hue so the
+// five ranks and the gray stay distinct on that theme's canvas.
 const timelineLight = {
-  ranks: ['#2563eb', '#059669', '#c2410c', '#4c1d95', '#9f1239'],
-  other: '#64748b',
+  ranks: ['#0C93CF', '#1F8A5B', '#0B6B62', '#6D76E0', '#A67C12'],
+  other: '#5E6773',
 };
 
 const timelineDark = {
-  ranks: ['#4f8df8', '#a6f2c6', '#f6ae6f', '#c7a0ee', '#f74569'],
-  other: '#8b97ab',
+  ranks: ['#38BDF8', '#34D399', '#67E8F9', '#A5B4FC', '#FBBF24'],
+  other: '#94A3B8',
 };
 
 export function timelineSwatchesFor(isDark) {
