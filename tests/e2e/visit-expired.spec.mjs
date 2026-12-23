@@ -64,8 +64,7 @@ const dateInput = offset => {
 };
 
 async function pickRange(dashboard, from, to) {
-  await dashboard.getByRole('button', { name: /^Date range/ }).click();
-  await dashboard.getByRole('menuitemradio', { name: 'Custom' }).click();
+  await dashboard.getByRole('radio', { name: 'Custom' }).click();
   const form = dashboard.getByRole('form', { name: 'Custom' });
   await form.getByLabel('Start date').fill(dateInput(from));
   await form.getByLabel('End date').fill(dateInput(to));
@@ -126,8 +125,7 @@ test('the visit list says detail expired for old days and keeps the no-match cop
     await expect(empty).toHaveText(NO_MATCH);
     await shot(dashboard, 'visits-range-inside-retention.png');
 
-    await dashboard.getByRole('button', { name: /^Date range/ }).click();
-    await dashboard.getByRole('menuitemradio', { name: 'Today' }).click();
+    await dashboard.getByRole('radio', { name: 'Today' }).click();
     await search.fill('zzz');
     await expect(empty).toHaveText(NO_MATCH);
     await shot(dashboard, 'visits-today-no-match.png');

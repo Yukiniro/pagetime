@@ -18,7 +18,7 @@ Open Overview. The chart sits under the KPI bar. Page with `Previous period`, or
 Preview origin is the URL `launch` printed (default `http://127.0.0.1:4173/`), or the extension `dashboard.html`. Language is already English.
 
 1. Wait until `[data-status="empty"]` or `[data-status="ready"]` exists.
-2. When status is `ready` and the trigger is `Date range: Today`: the selected tab is `Site share`.
+2. When status is `ready` and the date radiogroup is `Date range: Today`: the selected tab is `Site share`.
 3. Move to the previous day (`Previous period`, or Custom with that one day). The selected tab is `Site share`. The caption names that day, not today.
 4. Choose `Last 7 days`. The selected tab is `Site share`. Open the trend tab and assert it is `Last 7 days`, then return to `Site share`.
 5. Apply one day that is past detail retention when the ledger has day totals for it. The selected tab is `Site share`. `.primary-hours` and `.timeline-empty` are absent.

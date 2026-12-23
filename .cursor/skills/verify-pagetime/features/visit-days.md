@@ -10,7 +10,7 @@ A range with no matching visits shows `No matching visits`. A range past detail 
 
 - Days: on a ready ledger, open Visits. Each day is a heading, newest first. A row's site text is the raw hostname. View opens that site.
 - Reach: a visit older than the newest 200 in the selected range is still in its day, and that day shows every matching visit. The count matches the range. This reading is in `tests/visit-days.test.mjs`. An empty preview cannot hold it. Do not seed `pagetime-preview`.
-- Hour: the Hour button opens the clock hours. Choosing one shows a status for that hour and `Clear filter`. Rows outside the hour are gone. The date trigger stays.
+- Hour: the Hour button opens the clock hours. Choosing one shows a status for that hour and `Clear filter`. Rows outside the hour are gone. The date radiogroup stays.
 - Search: a search for `github` leaves rows whose raw hostname contains github, including more than one on the same day. The hour stays if it was set.
 - Empty: today with no visits, or a search that matches nothing inside retention, reads `No matching visits`.
 - Expired: a custom range entirely older than 31 days reads the 31-day line. No visit row is invented from the day total. The preview cannot hold that day. The reading is in `tests/visit-days.test.mjs`. Do not seed `pagetime-preview`.
@@ -26,9 +26,9 @@ Language is English. Viewport 1280×800.
 1. Pin English. Open `Visits`. The heading is `Visit history`. There is no text `Showing the latest 200`.
 2. If the ledger has no visits, the list has no `[data-day]` headings and no visit rows. That is an empty ledger, not a cue to seed storage. The 30-day section, the 22:00 hour, the github search, and the 40-day expired line are in `tests/visit-days.test.mjs`. Continue with the empty-list steps below.
 3. The empty line is `No matching visits`.
-4. The button whose name starts `Hour:` opens a menu. Choose a `22:00` item. A status shows that hour and `Clear filter`. The empty line stays `No matching visits`. The date trigger is unchanged.
-5. `Clear filter` on that status removes the status. The date trigger stays. The Hour button stays.
-6. Return to Overview. The date trigger is unchanged.
+4. The button whose name starts `Hour:` opens a menu. Choose a `22:00` item. A status shows that hour and `Clear filter`. The empty line stays `No matching visits`. The date radiogroup is unchanged.
+5. `Clear filter` on that status removes the status. The date radiogroup stays. The Hour button stays.
+6. Return to Overview. The date radiogroup is unchanged.
 
 ## Gotchas
 

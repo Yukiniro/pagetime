@@ -14,12 +14,14 @@ export async function attachPopup(debugPort) {
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
+  const requests = [];
   await new Promise((resolve, reject) => {
     ws.addEventListener('open', resolve, { once: true });
     ws.addEventListener('error', reject, { once: true });
   });
   ws.addEventListener('message', event => {
     const message = JSON.parse(event.data);
+    if (message.method === 'Network.requestWillBeSent' && message.params?.request?.url) requests.push(message.params.request.url);
     const done = pending.get(message.id);
     if (!done) return;
     pending.delete(message.id);
@@ -30,6 +32,9 @@ export async function attachPopup(debugPort) {
     pending.set(messageId, message => message.error ? reject(new Error(message.error.message)) : resolve(message.result));
     ws.send(JSON.stringify({ id: messageId, method, params }));
   });
+  // Resource timing on the popup stays empty unless another extension page already
+  // fetched the same _favicon URL. Network events still show the probe.
+  await send('Network.enable');
   const evaluate = async expression => {
     const result = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.text || 'popup evaluate failed');
@@ -38,6 +43,7 @@ export async function attachPopup(debugPort) {
 
   return {
     evaluate,
+    requests,
     async snap() {
       return evaluate(`(() => {
         const labelOf = el => {

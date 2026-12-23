@@ -1,13 +1,14 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { CalendarBlank, CaretDown, CaretLeft, CaretRight } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { Button } from '@app/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@app/components/ui/dropdown-menu';
 import { Input } from '@app/components/ui/input';
 import { useTranslation } from 'react-i18next';
 import { formatDate } from './i18n.js';
 import { addDays, dateKey, dateKeyStart } from './model.mjs';
 import { applyCustomRange, customRange, dayCount, presetRange, shiftRange } from './range.mjs';
 import { presetLabel, singleDayLabel } from './range-label.mjs';
+import { IconButton, Seg } from './ui-kit.jsx';
+import './overview.css';
 
 const PRESETS = ['today', '7d', '30d', 'custom'];
 const FIELD = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
@@ -21,6 +22,15 @@ function shortcutBlocked(event) {
     return true;
   }
   return false;
+}
+
+function rangeCaption(range, today, t) {
+  const last = addDays(range.end, -1);
+  if (dayCount(range.start, range.end) === 1) {
+    const day = singleDayLabel(range.start);
+    return range.start === today ? `${day} · ${t('range.today')}` : day;
+  }
+  return `${formatDate(range.start, { month: 'numeric', day: 'numeric' })} – ${formatDate(last, { month: 'numeric', day: 'numeric' })} · ${singleDayLabel(last)}`;
 }
 
 export function RangeControl({ range, today, since, onChange }) {
@@ -40,6 +50,7 @@ export function RangeControl({ range, today, since, onChange }) {
   const parsedEnd = dateKeyStart(draftEnd);
   const invalid = parsedStart !== null && parsedEnd !== null && parsedEnd < parsedStart;
   const draftRange = customRange(draftStart, draftEnd, since);
+  const caption = rangeCaption(range, today, t);
 
   function openCustom() {
     setDraftStart(dateKey(range.start));
@@ -79,18 +90,18 @@ export function RangeControl({ range, today, since, onChange }) {
   }, [range, today, since]);
 
   return <div className="range-control">
-    <Button type="button" variant="outline" size="icon" className="range-step" aria-label={t('range.previous')} disabled={!earlier} onClick={() => step(earlier)}><CaretLeft /></Button>
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" className="range" />} aria-label={t('range.label', { range: spoken })}>
-        <CalendarBlank /><span className="range-text"><span className="range-title">{title}</span>{showDates && <span className="range-dates">{dates}</span>}</span><CaretDown />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-auto min-w-44">
-        <DropdownMenuRadioGroup value={range.preset} onValueChange={value => { if (value === 'custom') openCustom(); else applyPreset(value); }}>
-          {PRESETS.map(preset => <DropdownMenuRadioItem closeOnClick key={preset} value={preset} onClick={preset === 'custom' ? openCustom : undefined}>{presetLabel(t, preset)}</DropdownMenuRadioItem>)}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
-    <Button type="button" variant="outline" size="icon" className="range-step" aria-label={t('range.next')} disabled={!later} onClick={() => step(later)}><CaretRight /></Button>
+    <Seg
+      className="range"
+      label={t('range.label', { range: spoken })}
+      value={range.preset}
+      options={PRESETS.map(preset => ({ value: preset, label: presetLabel(t, preset) }))}
+      onChange={value => { if (value === 'custom') openCustom(); else applyPreset(value); }}
+    />
+    <div className="range-steps">
+      <IconButton type="button" className="range-step" label={t('range.previous')} disabled={!earlier} onClick={() => step(earlier)}><CaretLeft /></IconButton>
+      <IconButton type="button" className="range-step" label={t('range.next')} disabled={!later} onClick={() => step(later)}><CaretRight /></IconButton>
+    </div>
+    <span key={`${range.start}:${range.end}:${range.preset}`} className="range-caption ui-slide">{caption}</span>
     {drafting && <form className="range-panel" aria-label={t('range.custom')} onSubmit={event => { event.preventDefault(); applyCustom(); }} onKeyDown={event => { if (event.key === 'Escape') setDrafting(false); }}>
       <label className="range-field"><span>{t('range.start')}</span><Input type="date" autoFocus value={draftStart} min={dateKey(since)} max={dateKey(today)} aria-invalid={invalid || undefined} onChange={event => setDraftStart(event.target.value)} /></label>
       <label className="range-field"><span>{t('range.end')}</span><Input type="date" value={draftEnd} min={dateKey(since)} max={dateKey(today)} aria-invalid={invalid || undefined} onChange={event => setDraftEnd(event.target.value)} /></label>

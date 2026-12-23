@@ -16,7 +16,7 @@ Preview origin is the URL `launch` printed, or the extension `dashboard.html`. L
 4. Activate a named site from the bar or from its text button. A dialog titled `Site details` shows that site. The filter chip does not appear. `Close details`.
 5. Activate `Other`. The dialog does not open. Focus lands in the site ledger (`#site-ledger`). A site with visits and no active time is still in that ledger at `0%`.
 6. Filter a site from the ledger. The primary figure counts only that site. The share chart still shows that site and `Other sites`, the caption includes `Share of all sites`, and the two percentages use the full range. Activating the site opens details and leaves the filter chip in place.
-7. Open the trend tab and activate a day that has active time. The date trigger changes to that day and the selected tab returns to `Site share`. The filter chip and an open site dialog, if either was present, stay.
+7. Open the trend tab and activate a day that has active time. The date radiogroup changes to that day and the selected tab returns to `Site share`. The filter chip and an open site dialog, if either was present, stay.
 8. At 1440, 375, and 320 pixels wide, `document.documentElement.scrollWidth` equals `clientWidth`. The share text is readable without hovering. Repeat in Dark. With `emulateMedia({ reducedMotion: 'reduce' })`, the figures update in place.
 
 ## Gotchas

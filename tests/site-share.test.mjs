@@ -69,12 +69,14 @@ test('a filtered site keeps the full-range denominator', () => {
   assert.equal(absent.parts[1].width, 100);
 });
 
-test('a site keeps its color when its rank changes', () => {
+test('share colors follow the current rank order', () => {
   const leading = siteShareParts([row('a.test', 90), row('b.test', 10)], 100 * minute, { swatches });
   const trailing = siteShareParts([row('a.test', 10), row('b.test', 90)], 100 * minute, { swatches });
-  assert.equal(byDomain(leading.parts, 'a.test').color, shareColor('a.test', swatches));
-  assert.equal(byDomain(leading.parts, 'a.test').color, byDomain(trailing.parts, 'a.test').color);
-  assert.equal(byDomain(leading.parts, 'b.test').color, byDomain(trailing.parts, 'b.test').color);
+  assert.equal(byDomain(leading.parts, 'a.test').color, swatches.ranks[0]);
+  assert.equal(byDomain(leading.parts, 'b.test').color, swatches.ranks[1]);
+  assert.equal(byDomain(trailing.parts, 'b.test').color, swatches.ranks[0]);
+  assert.equal(byDomain(trailing.parts, 'a.test').color, swatches.ranks[1]);
+  assert.equal(shareColor('a.test', swatches, [row('a.test', 90), row('b.test', 10)]), swatches.ranks[0]);
   const other = siteShareParts(['a', 'b', 'c', 'd', 'e', 'f'].map(name => ({ domain: `${name}.test`, ms: 1, visits: 1 })), 6, { swatches });
   assert.equal(other.parts.at(-1).kind, 'other');
   assert.equal(other.parts.at(-1).color, swatches.other);
@@ -390,7 +392,7 @@ describe('site share chart', () => {
     await React.act(async () => {
       view.root.render(React.createElement(Overview, props([row('only.test', 8)], { isDark: true })));
     });
-    assert.equal(view.host.querySelector('.share-segment').style.background, shareColor('only.test', dark));
+    assert.equal(view.host.querySelector('.share-segment').style.background, shareColor('only.test', dark, [row('only.test', 8)]));
     await unmount(view);
   });
 

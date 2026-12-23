@@ -7,7 +7,6 @@ import { createRoot } from 'react-dom/client';
 import { parseHTML } from 'linkedom';
 import { fileURLToPath } from 'node:url';
 import { weekHourMatrix } from '../src/heatmap.mjs';
-import { getChartTheme } from '../src/theme.mjs';
 import { resetTrendCharts, trendCharts } from './helpers/echarts-click-mock.mjs';
 
 const MINUTE = 60_000;
@@ -130,8 +129,7 @@ describe('heatmap average copy', () => {
     assert.equal(chart.series[0].data.some(item => item[2] === 80 * MINUTE), false);
     assert.equal(chart.visualMap.min, 0);
     assert.equal(chart.visualMap.max, 20 * MINUTE);
-    assert.equal(chart.visualMap.inRange.color[0], getChartTheme(false).heatmapLow);
-    assert.equal(chart.visualMap.inRange.color[1], getChartTheme(false).heatmapHigh);
+    assert.deepEqual(chart.visualMap.inRange.color, ['#D6F4E8', '#34D399', '#0EA5E9']);
     const tip = chart.tooltip.formatter({ value: point });
     assert.ok(tip.includes('Average 20 min'));
     assert.ok(tip.includes('4 days'));
@@ -157,8 +155,7 @@ describe('heatmap average copy', () => {
     const chart = option();
     assert.ok(chart.series[0].data.every(item => item[2] === 0));
     assert.equal(chart.visualMap.max, 1);
-    assert.equal(chart.visualMap.inRange.color[0], getChartTheme(false).heatmapLow);
-    assert.equal(chart.visualMap.inRange.color[1], getChartTheme(false).heatmapHigh);
+    assert.deepEqual(chart.visualMap.inRange.color, ['#D6F4E8', '#34D399', '#0EA5E9']);
     await view.unmount();
   });
 

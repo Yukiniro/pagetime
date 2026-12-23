@@ -97,7 +97,7 @@ Stable handles, from `src/app.jsx`, `src/overview.jsx`, `src/range-control.jsx`,
 | --- | --- |
 | Pages | `getByRole('button', { name: 'Overview' \| 'Visits' \| 'Settings', exact: true })` inside `getByRole('navigation', { name: 'Main navigation' })` |
 | Page title | `getByRole('heading', { level: 1 })` — `Browsing overview`, `Visit history`, `Settings` |
-| Date range | `getByRole('button', { name: /^Date range/ })`, then `getByRole('menuitemradio', { name: 'Today' \| 'Last 7 days' \| 'Last 30 days' \| 'Custom' })`. `Previous period` and `Next period` sit on either side; `Next period` is disabled while the range ends today |
+| Date range | `getByRole('radiogroup', { name: /^Date range/ })`, then `getByRole('radio', { name: 'Today' \| 'Last 7 days' \| 'Last 30 days' \| 'Custom' })`. `Previous period` and `Next period` sit beside the capsule; `Next period` is disabled while the range ends today |
 | Custom panel | `getByRole('form', { name: 'Custom' })`, labels `Start date` and `End date`, button `Apply`, alert `The end date must be on or after the start date` |
 | Empty ledger | `[data-status="empty"]` and text `Your browsing will show up here` |
 | Ready ledger | `[data-status="ready"]` |
@@ -122,7 +122,7 @@ Write one directory per run: `/tmp/pagetime-verify-evidence/<run-id>/`. Put scre
 Proof bar:
 
 - Use the clicks in the feature file. Setting `pagetime-language` is the locale pin the e2e already uses, not a shortcut around the feature.
-- Check the side effect the feature claims. The date range is React state only: after a preset change, reload returns the trigger to `Date range: Today`, and `localStorage` has no range key. A recording-scope add writes `pagetime-preview-settings` (preview) or the settings message (extension) and leaves the other list in place. Export resolves a Playwright `download` event whose body matches the on-screen status filename.
+- Check the side effect the feature claims. The date range is React state only: after a preset change, reload returns the date radiogroup to `Date range: Today`, and `localStorage` has no range key. A recording-scope add writes `pagetime-preview-settings` (preview) or the settings message (extension) and leaves the other list in place. Export resolves a Playwright `download` event whose body matches the on-screen status filename.
 - Preview export and settings stay in that browser context. Confirm no request during the export click leaves the page origin. The file is built in the page (`src/export-file.js`) and saved with a blob link.
 - Do not treat a dry name as proof. An empty export still downloads a file: JSON `format` is `pagetime-ledger` and the CSV starts with the UTF-8 BOM plus `date,host,active_ms,visits`.
 - Do not commit this directory. Attach screenshots to the PR from outside the repo.

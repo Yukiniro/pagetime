@@ -21,7 +21,7 @@ Overview, after the ledger is ready. The heatmap toggle is under the site ledger
 Language is English. Viewport 1280×800. Do not hover the heatmap.
 
 1. If `[data-status="empty"]`, stop. The steps below need a ready ledger. Do not write `pagetime-preview` or IndexedDB.
-2. Open `getByRole('button', { name: /^Date range/ })` and choose `Last 7 days`, so the chart is the weekday-by-hour average and not the single-day row. Click `getByRole('button', { name: 'Active hours' })` (keyboard: focus it and press Enter). Assert `#heatmap-average` has the paragraph above, `#active-hours-panel .heatmap-legend` starts with `Light` and includes `average`, and `getByRole('heading', { name: 'Busiest hours' })` is visible. `ul.heatmap-peaks` is visible and its text includes `Average`.
+2. Open `getByRole('radiogroup', { name: /^Date range/ })` and choose `Last 7 days`, so the chart is the weekday-by-hour average and not the single-day row. Click `getByRole('button', { name: 'Active hours' })` (keyboard: focus it and press Enter). Assert `#heatmap-average` has the paragraph above, `#active-hours-panel .heatmap-legend` starts with `Light` and includes `average`, and `getByRole('heading', { name: 'Busiest hours' })` is visible. `ul.heatmap-peaks` is visible and its text includes `Average`.
 3. The graphic's accessible description equals `#heatmap-average`. Do not hover.
 4. `page.emulateMedia({ reducedMotion: 'reduce' })`, then assert the same paragraph and `Busiest hours` are still visible.
 5. Do not click a heatmap cell.

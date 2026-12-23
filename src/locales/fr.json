@@ -46,7 +46,7 @@
     "topSites": "Sites principaux aujourd'hui",
     "openTopSite": "Ouvrir {{site}} ({{duration}}) dans le tableau de bord"
   },
-  "kpi": { "label": "Totaux pour {{range}}", "sites": "Sites" },
+  "kpi": { "label": "Totaux pour {{range}}", "sites": "Sites", "totalTime": "Temps actif total", "siteTime": "Temps actif de {{domain}}" },
   "compare": {"yesterday": "par rapport à hier", "previous7": "par rapport aux 7 jours précédents", "previous30": "par rapport aux 30 jours précédents", "previousPeriod": "par rapport à la période précédente", "asOf": "{{period}}, jusqu’à {{time}}", "change": "{{diff}} ({{percent}})", "unchanged": "Aucun changement", "underMinute": "{{sign}}moins de 1 min", "basis": "Période précédente : {{range}}", "basisAsOf": "Période précédente : {{range}}. Les deux périodes sont comptées jusqu’à {{time}} le dernier jour.", "unavailable": "Pas assez de données enregistrées pour comparer."},
   "filter": {
     "active": "Filtré : {{domain}}",
@@ -56,7 +56,7 @@
     "emptyRankingTitle": "Aucun classement sur cette période",
     "emptyRankingDescription": "{{domain}} n’a aucun enregistrement sur cette période."
   },
-  "chart": { "label": "Graphique principal" },
+  "chart": { "label": "Graphique principal", "shareHint": "Survolez un segment pour surligner la liste · cliquez pour ouvrir les détails", "trendHint": "Survolez pour voir · cliquez une barre pour ouvrir ce jour" },
   "share": {
     "title": "Répartition",
     "ofAll": "Part de tous les sites",
@@ -81,6 +81,7 @@
   },
   "heatmap": {
     "title": "Heures actives",
+    "filtered": "{{title}} · {{domain}}",
     "note": "Chaque case est la durée active moyenne de ce jour de la semaine et de cette heure sur la période choisie, pour les jours de ce jour de la semaine qui tombent dans la période.",
     "dayNote": "Chaque case est la durée active de cette heure pour ce jour.",
     "dayLegend": "Clair {{min}}, foncé {{max}}",
@@ -103,6 +104,10 @@
   },
   "ranking": {
     "title": "Sites les plus visités",
+    "ledgerTitle": "Journal des sites",
+    "share": "Part",
+    "details": "Détails",
+    "ignored": "Non enregistré",
     "timeTitle": "Par temps actif",
     "visitsTitle": "Par visites",
     "metricLabel": "Trier par",

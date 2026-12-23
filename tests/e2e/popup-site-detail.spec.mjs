@@ -188,8 +188,7 @@ test('clicking the popup site name opens that site’s detail on today', async (
     await dashboard.getByRole('button', { name: `Filter to ${host}` }).first().click();
     await expect(dashboard.getByRole('status').filter({ hasText: `Filtered to ${host}` })).toBeVisible();
     notes.push(`filter was on for ${host}`);
-    await dashboard.getByRole('button', { name: /^Date range/ }).click();
-    await dashboard.getByRole('menuitemradio', { name: 'Last 7 days' }).click();
+    await dashboard.getByRole('radio', { name: 'Last 7 days' }).click();
     await dashboard.getByRole('button', { name: 'Settings', exact: true }).click();
     await dashboard.getByRole('button', { name: 'Clear data' }).click();
     await expect(dashboard.getByRole('heading', { name: 'Clear all browsing records?' })).toBeVisible();
@@ -219,7 +218,7 @@ test('clicking the popup site name opens that site’s detail on today', async (
     await expect(dashboard.getByRole('dialog')).toContainText(host);
     // The open drawer hides the page behind it from the accessibility tree.
     await expect.poll(() => dashboard.evaluate(() => document.querySelector('h1')?.textContent)).toBe('Browsing overview');
-    await expect.poll(() => dashboard.evaluate(() => document.querySelector('button[aria-label^="Date range"]')?.getAttribute('aria-label'))).toBe('Date range: Today');
+    await expect.poll(() => dashboard.evaluate(() => document.querySelector('[role="radiogroup"][aria-label^="Date range"]')?.getAttribute('aria-label'))).toBe('Date range: Today');
     await expect(dashboard.getByRole('heading', { name: 'Clear all browsing records?' })).toHaveCount(0);
     await expect(dashboard.getByText(/Filtered to/)).toHaveCount(0);
     expect(dashboardTabs()).toHaveLength(1);

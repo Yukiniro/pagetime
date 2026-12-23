@@ -757,8 +757,7 @@ test('the overview compares each KPI with the previous period and says when it c
     await dashboard.reload();
     const lines = dashboard.locator('[data-compare]');
     await expect(dashboard.getByRole('button', { name: /How is this time counted/ })).toHaveCount(0);
-    await dashboard.getByRole('button', { name: /^Date range/ }).click();
-    await dashboard.getByRole('menuitemradio', { name: 'Last 7 days' }).click();
+    await dashboard.getByRole('radio', { name: 'Last 7 days' }).click();
     await expect(dashboard.locator('[data-compare="ms"]')).toContainText('vs previous 7 days');
     await expect(dashboard.locator('[data-compare="ms"]')).toContainText('+10 min (+50%)');
     await expect(dashboard.locator('[data-compare="visits"]')).toContainText('+1 (+100%)');
@@ -766,8 +765,7 @@ test('the overview compares each KPI with the previous period and says when it c
     await dashboard.locator('[data-compare="ms"]').hover();
     await expect(dashboard.getByText(/^Previous period: \d\d\/\d\d–\d\d\/\d\d/)).toBeVisible();
 
-    await dashboard.getByRole('button', { name: /^Date range/ }).click();
-    await dashboard.getByRole('menuitemradio', { name: 'Last 30 days' }).click();
+    await dashboard.getByRole('radio', { name: 'Last 30 days' }).click();
     for (const line of await lines.all()) {
       await expect(line.locator('.kpi-compare-change')).toHaveText('—');
       await expect(line).not.toContainText('Recording started on');
@@ -794,16 +792,13 @@ test('the date control fits a 320px and a 375px page and its step buttons still 
         await dashboard.setViewportSize({ width, height: 700 });
         await dashboard.reload();
         const trigger = dashboard.locator('.range-control .range');
-        await trigger.click();
-        await dashboard.getByRole('menuitemradio').nth(2).click();
+        await dashboard.getByRole('radio').nth(2).click();
         expect(await fits(), `${language} ${width}px, 30 days`).toBe(true);
-        const sizes = await dashboard.evaluate(() => [...document.querySelectorAll('.range-control > *:not(form)')].map(node => { const box = node.getBoundingClientRect(); return [Math.round(box.width), Math.round(box.height), node.scrollHeight <= node.clientHeight]; }));
+        const sizes = await dashboard.evaluate(() => [...document.querySelectorAll('.range-step')].map(node => { const box = node.getBoundingClientRect(); return [Math.round(box.width), Math.round(box.height), node.scrollHeight <= node.clientHeight]; }));
         expect(sizes[0], `${language} ${width}px, previous button size`).toEqual([44, 44, true]);
-        expect(sizes[2], `${language} ${width}px, next button size`).toEqual([44, 44, true]);
-        expect(sizes[1][1], `${language} ${width}px, date button height`).toBe(44);
-        expect(sizes[1][2], `${language} ${width}px, date button text is not clipped`).toBe(true);
-        await trigger.click();
-        await dashboard.getByRole('menuitemradio').nth(1).click();
+        expect(sizes[1], `${language} ${width}px, next button size`).toEqual([44, 44, true]);
+        expect(await trigger.evaluate(node => node.scrollWidth <= node.clientWidth + 1), `${language} ${width}px, date capsule text is not clipped`).toBe(true);
+        await dashboard.getByRole('radio').nth(1).click();
         const label = await trigger.getAttribute('aria-label');
         const steps = dashboard.locator('.range-step');
         await expect(steps).toHaveCount(2);

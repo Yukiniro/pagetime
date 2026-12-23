@@ -211,7 +211,7 @@ describe('site ledger', () => {
   }
 
   function domains(host) {
-    return [...host.querySelectorAll('.rank-line')].map(line => line.querySelector('.rank-main').lastElementChild.textContent);
+    return [...host.querySelectorAll('.rank-line')].map(line => line.querySelector('.rank-name').textContent);
   }
 
   function button(host, label) {
@@ -241,12 +241,12 @@ describe('site ledger', () => {
     assert.equal(view.host.querySelector('input').tagName, 'INPUT');
     assert.equal(button(view.host, 'Details for alpha.test').tagName, 'BUTTON');
     const before = domains(view.host);
-    const widths = new Map([...view.host.querySelectorAll('.rank-line')].map(line => [line.querySelector('.rank-main').lastElementChild.textContent, line.querySelector('.rank-bar').style.width]));
+    const widths = new Map([...view.host.querySelectorAll('.rank-line')].map(line => [line.querySelector('.rank-name').textContent, line.querySelector('.rank-bar').style.width]));
     await click(button(view.host, 'By visits'));
     assert.deepEqual(domains(view.host), names(orderSites(rows, 'visits')));
     assert.deepEqual(domains(view.host), ['beta.test', 'zero.test', 'alpha.test']);
     for (const line of view.host.querySelectorAll('.rank-line')) {
-      const domain = line.querySelector('.rank-main').lastElementChild.textContent;
+      const domain = line.querySelector('.rank-name').textContent;
       assert.equal(line.querySelector('.rank-bar').style.width, widths.get(domain));
       assert.equal(line.querySelector('.rank-value').textContent.includes('visit'), false);
     }

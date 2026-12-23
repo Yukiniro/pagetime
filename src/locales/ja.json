@@ -46,7 +46,7 @@
     "topSites": "今日のトップサイト",
     "openTopSite": "ダッシュボードで {{site}}（{{duration}}）を開く"
   },
-  "kpi": { "label": "{{range}}の合計", "sites": "サイト数" },
+  "kpi": { "label": "{{range}}の合計", "sites": "サイト数", "totalTime": "合計アクティブ時間", "siteTime": "{{domain}} のアクティブ時間" },
   "compare": {"yesterday": "昨日比", "previous7": "直前の 7 日間との比較", "previous30": "直前の 30 日間との比較", "previousPeriod": "直前の期間との比較", "asOf": "{{period}}（{{time}} 時点）", "change": "{{diff}}（{{percent}}）", "unchanged": "変化なし", "underMinute": "{{sign}}1 分未満", "basis": "比較対象の期間：{{range}}", "basisAsOf": "比較対象の期間：{{range}}。どちらの期間も最終日の {{time}} までを集計しています。", "unavailable": "記録が足りないため比較できません。"},
   "filter": {
     "active": "{{domain}} で絞り込み中",
@@ -56,7 +56,7 @@
     "emptyRankingTitle": "この範囲に順位はありません",
     "emptyRankingDescription": "{{domain}} の記録はこの範囲にありません。"
   },
-  "chart": { "label": "メインのグラフ" },
+  "chart": { "label": "メインのグラフ", "shareHint": "区間に重ねると下の一覧が強調されます · クリックで詳細を開きます", "trendHint": "重ねて確認 · 棒をクリックしてその日を開きます" },
   "share": {
     "title": "サイトの割合",
     "ofAll": "全サイトに占める割合",
@@ -77,6 +77,7 @@
   },
   "heatmap": {
     "title": "アクティブな時間帯",
+    "filtered": "{{title}} · {{domain}}",
     "note": "各マスは、選択した期間でその曜日が実際にある日についての、その曜日・その時間の平均アクティブ時間です。",
     "dayNote": "各マスは、この日のその時間のアクティブ時間です。",
     "dayLegend": "薄い色は {{min}}、濃い色は {{max}}",
@@ -97,6 +98,10 @@
   },
   "ranking": {
     "title": "サイトランキング",
+    "ledgerTitle": "サイト台帳",
+    "share": "割合",
+    "details": "詳細",
+    "ignored": "記録しない",
     "timeTitle": "アクティブ時間順",
     "visitsTitle": "訪問回数順",
     "metricLabel": "並べ替え",

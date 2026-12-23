@@ -40,7 +40,7 @@
 
 ## `favicon`
 
-统计页的 `SiteIcon`（站点排行、站点详情、访问记录）用它读取浏览器已经缓存的 favicon。图片地址是 `runtime.getURL('/_favicon/')`，`pageUrl` 为 `https://` 加上这一行已经在显示的主机名，`size` 为 `32`。这个地址在扩展自己的源上。PageTime 不请求该站点，不请求 `/favicon.ico`，不使用第三方图床，也不上传图标或主机名。
+统计页的 `SiteIcon`（站点详情、访问记录）用它读取浏览器已经缓存的 favicon。图片地址是 `runtime.getURL('/_favicon/')`，`pageUrl` 为 `https://` 加上这一行已经在显示的主机名，`size` 为 `32`。这个地址在扩展自己的源上。PageTime 不请求该站点，不请求 `/favicon.ico`，不使用第三方图床，也不上传图标或主机名。
 
 安装包里自带 SVG 的主机名仍用那个文件（`github.com`、`wxt.dev`、`developer.mozilla.org`、`youtube.com`、`notion.so`）。其他主机名才读缓存。图片加载失败，或得到的图和浏览器在「没有缓存」时返回的通用图标相同，这一行仍显示地球占位。本地预览不调用 `_favicon`。
 

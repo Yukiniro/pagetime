@@ -10,6 +10,7 @@ import {trendDayAt, trendUnrecorded} from './trend-select.mjs';
 import {heatmapView,weekStartOf,weekdayHourDays} from './heatmap.mjs';
 import {duration,formatDate,timeLabel} from './i18n.js';
 import {getChartTheme,timelineSwatchesFor} from './theme.mjs';
+import {reducedMotion} from './retarget-motion.mjs';
 echarts.use([BarChart,CustomChart,HeatmapChart,GridComponent,TooltipComponent,VisualMapComponent,CanvasRenderer]);
 function Chart({option,label,className,height,onClick,describedBy}){
   const ref=useRef(null);
@@ -22,9 +23,66 @@ function Chart({option,label,className,height,onClick,describedBy}){
       onClick?.(params,el);
     };
     if(onClick)chart.on('click',handleClick);
+    const hoverKind=className?.includes('primary-trend')?'trend':className?.includes('heatmap-chart')?'heatmap':'';
+    let hovered=null;
+    const clearHover=()=>{
+      if(!hovered)return;
+      if(hovered.kind==='trend'){
+        hovered.el.y=hovered.y;
+        hovered.cap.parent?.remove(hovered.cap);
+      }else{
+        hovered.el.scaleX=1;
+        hovered.el.scaleY=1;
+      }
+      hovered=null;
+      chart.getZr().refresh();
+    };
+    const onOver=params=>{
+      if(!hoverKind||params?.componentType!=='series')return;
+      const target=params.event?.target;
+      if(!target?.shape)return;
+      clearHover();
+      const reduce=reducedMotion();
+      if(hoverKind==='heatmap'&&params.seriesType==='heatmap'){
+        if(reduce)return;
+        const shape=target.shape;
+        target.originX=shape.x+shape.width/2;
+        target.originY=shape.y+shape.height/2;
+        target.scaleX=1.18;
+        target.scaleY=1.18;
+        hovered={kind:'heatmap',el:target};
+        chart.getZr().refresh();
+        return;
+      }
+      if(hoverKind==='trend'&&params.seriesType==='bar'){
+        const shape=target.shape;
+        const barHeight=Math.abs(shape.height);
+        const barWidth=Math.abs(shape.width);
+        if(!(barHeight>0)||!(barWidth>0))return;
+        const lift=reduce?0:2;
+        const baseY=target.y||0;
+        if(lift)target.y=baseY-lift;
+        // Bar rects grow upward, so shape.height is negative and the top is y+height.
+        const top=(shape.height<0?shape.y+shape.height:shape.y)-lift;
+        const cap=new target.constructor({
+          silent:true,
+          shape:{x:shape.x,y:top,width:shape.width,height:Math.min(6,barHeight),r:[8,8,0,0]},
+          style:{fill:'#38BDF8'},
+          z:(target.z||2)+1,
+        });
+        target.parent?.add(cap);
+        hovered={kind:'trend',el:target,y:baseY,cap};
+        chart.getZr().refresh();
+      }
+    };
+    if(hoverKind){
+      chart.on('mouseover',onOver);
+      chart.on('mouseout',clearHover);
+      chart.on('globalout',clearHover);
+    }
     const observer=new ResizeObserver(()=>chart.resize());observer.observe(el);
     return()=>{observer.disconnect();chart.dispose();};
-  },[option,onClick]);
+  },[option,onClick,className]);
   return <div ref={ref} role="img" aria-label={label} aria-describedby={describedBy} className={className} style={height?{height}:undefined} tabIndex={onClick?-1:undefined}/>;
 }
 const DIMMED_BAR_ALPHA=0.4;
@@ -47,7 +105,9 @@ export function Trend({days, label, className='trend-chart', variant='overview',
     if(at===null)return;
     onSelectDay(at);
   }:undefined;
-  const bars={type:'bar',barMaxWidth:46,itemStyle:{color:theme.bar,borderRadius:[2,2,0,0]},data:days.map(d=>trendUnrecorded(d)?null:d.ms/3_600_000)};
+  const overviewBar=isDark?'#2A313A':'#E3E8EE';
+  const overviewSel=isDark?'#F1F4F8':'#1B1E24';
+  const bars={type:'bar',barMaxWidth:46,itemStyle:{color:detail?theme.bar:overviewBar,borderRadius:detail?[2,2,0,0]:[8,8,8,8]},emphasis:detail?undefined:{itemStyle:{color:overviewSel,borderColor:'#38BDF8',borderWidth:0}},data:days.map(d=>trendUnrecorded(d)?null:d.ms/3_600_000)};
   // A recorded zero is a one-pixel bar so it can be clicked. An unrecorded day stays null.
   if(onSelectDay){bars.barMinHeight=1;bars.cursor='pointer';}
   const option={animation:false,backgroundColor:'transparent',textStyle:{fontFamily,color:theme.label},grid:detail?{left:8,right:8,top:8,bottom:4,containLabel:true}:{left:56,right:10,top:12,bottom:52},
@@ -163,10 +223,10 @@ export function Heatmap({rows,since,start,end,today,isDark=false,site='',onSelec
   const label=day?t('heatmap.dayLabel',{date:dateLabel,summary}):t('heatmap.label',{summary:summary||t('heatmap.empty')});
   const option={animation:false,backgroundColor:'transparent',textStyle:{fontFamily,color:theme.label},grid:{left:4,right:8,top:8,bottom:18,containLabel:true},
     tooltip:tooltip({trigger:'item',renderMode:'richText',formatter:params=>item(view.cells[params.value[1]*24+params.value[0]])}),
-    visualMap:{type:'continuous',min:0,max:peak||1,dimension:2,seriesIndex:0,show:false,inRange:{color:[theme.heatmapLow,theme.heatmapHigh]}},
+    visualMap:{type:'continuous',min:0,max:peak||1,dimension:2,seriesIndex:0,show:false,inRange:{color:isDark?['#1E3A42','#34D399','#38BDF8']:['#D6F4E8','#34D399','#0EA5E9']}},
     xAxis:{type:'category',data:Array.from({length:24},(_,hour)=>String(hour)),axisTick:{show:false},axisLine:{lineStyle:{color:theme.axis}},axisLabel:{color:theme.label,fontSize:11,interval:2,hideOverlap:day},splitLine:{show:false}},
     yAxis:{type:'category',inverse:true,data:view.weekdays.map(weekday=>weekdayName(weekday,'short')),axisTick:{show:false},axisLine:{show:false},axisLabel:{color:theme.labelMid,fontSize:12}},
-    series:[{type:'heatmap',data:view.cells.map(cell=>[cell.hour,cell.row,cell.value]),itemStyle:{borderColor:theme.cell,borderWidth:3,borderRadius:3},emphasis:{itemStyle:{borderColor:theme.emphasis,borderWidth:2}}}]};
+    series:[{type:'heatmap',data:view.cells.map(cell=>[cell.hour,cell.row,cell.value]),itemStyle:{borderColor:theme.cell,borderWidth:3,borderRadius:6},emphasis:{itemStyle:{borderColor:'#38BDF8',borderWidth:2,shadowBlur:0}}}]};
   const note=day
     ? <p id="heatmap-day" className="heatmap-note">{t('heatmap.dayNote')}</p>
     : <p id="heatmap-average" className="heatmap-note">{t('heatmap.note')}</p>;

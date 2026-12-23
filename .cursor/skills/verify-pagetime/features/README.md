@@ -12,6 +12,7 @@ Drive one file per journey. Selectors assume English (`pagetime-language` = `en`
 | 当前范围的站点占比 | [site-share.md](site-share.md) | Preview or extension. The share bar needs day totals. An empty preview has no bar. |
 | 站点占比账本 | [site-ledger.md](site-ledger.md) | Preview or extension. Search, sort, share, and expand need a non-empty ledger. An empty preview has no rows. |
 | 概览顶栏、阅读顺序与可中断过渡 | [overview-shell.md](overview-shell.md) | Preview or extension. An empty ledger still shows the top bar and the date control. |
+| 新版概览外观与悬停联动 | [overview-redesign.md](overview-redesign.md) | Preview or extension. Capsule date range, KPI, share bar, ledger, and collapsed heatmap. An empty preview has no ready ledger. |
 | 浅色 / 深色双主题与顶栏记录状态 | [theme-topbar.md](theme-topbar.md) | Preview or extension. Empty ledger is sufficient. Checks the capsule top bar, light and dark appearance, the recording dot, and 320px / 375px in all ten languages. |
 | 自定义日期不能早于记录开始日 | [custom-range-since.md](custom-range-since.md) | Preview or extension. An empty ledger's `since` is today. |
 | 日期范围前后翻页与单日占比 | [range-shift.md](range-shift.md) | Preview or extension. Chart steps need a non-empty ledger. |
@@ -39,6 +40,6 @@ Drive one file per journey. Selectors assume English (`pagetime-language` = `en`
 | popup 站点名单状态 | [popup-list-status.md](popup-list-status.md) | Extension. The popup status line names a blacklist or whitelist exclusion for the current site. |
 | popup 当前站点图标 | [popup-site-icon.md](popup-site-icon.md) | Extension. A current site shows `SiteIcon` beside the name. No site shows no icon. |
 | popup 今日前几名 | [popup-top-sites.md](popup-top-sites.md) | Extension. Up to five of today's top sites under the total, in dashboard order; a row opens that site's detail. No data renders no list. |
-| 站点图标 | [site-favicon.md](site-favicon.md) | Preview shows packaged SVG or the globe and never calls `_favicon`. Extension rankings use the browser favicon cache after a real https visit. |
+| 站点图标 | [site-favicon.md](site-favicon.md) | Preview shows packaged SVG or the globe and never calls `_favicon`. Extension site details and visits use the browser favicon cache after a real https visit. |
 | 访问记录空状态：无匹配与明细已过期 | [visit-expired-empty.md](visit-expired-empty.md) | Extension with day totals older than 31 days. `tests/e2e/visit-expired.spec.mjs` seeds them. |
 | 访问记录按天分段并可按小时收窄 | [visit-days.md](visit-days.md) | Preview for the empty list and the hour control. The crowded-range reading is in `tests/visit-days.test.mjs`. |
