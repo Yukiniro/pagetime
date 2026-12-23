@@ -211,7 +211,7 @@ describe('site ledger', () => {
   }
 
   function domains(host) {
-    return [...host.querySelectorAll('.rank-line')].map(line => line.querySelector('.rank-main').lastElementChild.textContent);
+    return [...host.querySelectorAll('.rank-line')].map(line => line.querySelector('.rank-name').textContent);
   }
 
   function button(host, label) {
@@ -241,12 +241,12 @@ describe('site ledger', () => {
     assert.equal(view.host.querySelector('input').tagName, 'INPUT');
     assert.equal(button(view.host, 'Details for alpha.test').tagName, 'BUTTON');
     const before = domains(view.host);
-    const widths = new Map([...view.host.querySelectorAll('.rank-line')].map(line => [line.querySelector('.rank-main').lastElementChild.textContent, line.querySelector('.rank-bar').style.width]));
+    const widths = new Map([...view.host.querySelectorAll('.rank-line')].map(line => [line.querySelector('.rank-name').textContent, line.querySelector('.rank-bar').style.width]));
     await click(button(view.host, 'By visits'));
     assert.deepEqual(domains(view.host), names(orderSites(rows, 'visits')));
     assert.deepEqual(domains(view.host), ['beta.test', 'zero.test', 'alpha.test']);
     for (const line of view.host.querySelectorAll('.rank-line')) {
-      const domain = line.querySelector('.rank-main').lastElementChild.textContent;
+      const domain = line.querySelector('.rank-name').textContent;
       assert.equal(line.querySelector('.rank-bar').style.width, widths.get(domain));
       assert.equal(line.querySelector('.rank-value').textContent.includes('visit'), false);
     }
@@ -331,5 +331,22 @@ describe('site ledger', () => {
     assert.equal(view.host.querySelector('.rank-bar').style.width, '0%');
     assert.equal(view.host.querySelector('.rank-section').textContent.includes('NaN'), false);
     await unmount(view);
+  });
+
+  test('the not-recorded badge follows the active recording policy', async () => {
+    const rows = [site('mail.example.com', 20, 1), site('other.test', 10, 1)];
+    const blacklist = await render(props(rows, { settings: { recordMode: 'blacklist', ignored: ['example.com'], allowed: [] } }));
+    const mail = [...blacklist.host.querySelectorAll('.rank-line')].find(line => line.textContent.includes('mail.example.com'));
+    const other = [...blacklist.host.querySelectorAll('.rank-line')].find(line => line.textContent.includes('other.test'));
+    assert.equal(mail.querySelector('.rank-ignored')?.textContent, 'Not recorded');
+    assert.equal(other.querySelector('.rank-ignored'), null);
+    await unmount(blacklist);
+
+    const whitelist = await render(props(rows, { settings: { recordMode: 'whitelist', ignored: ['mail.example.com'], allowed: ['mail.example.com'] } }));
+    const allowed = [...whitelist.host.querySelectorAll('.rank-line')].find(line => line.textContent.includes('mail.example.com'));
+    const blocked = [...whitelist.host.querySelectorAll('.rank-line')].find(line => line.textContent.includes('other.test'));
+    assert.equal(allowed.querySelector('.rank-ignored'), null);
+    assert.equal(blocked.querySelector('.rank-ignored')?.textContent, 'Not recorded');
+    await unmount(whitelist);
   });
 });

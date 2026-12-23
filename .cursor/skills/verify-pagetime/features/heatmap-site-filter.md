@@ -18,7 +18,7 @@ Overview, after the ledger is ready. The heatmap toggle is under the site ledger
 This journey needs hour rows for more than one site, or a ranked site that has visits and no hour rows. Language is English. Viewport 1280×800.
 
 1. If `[data-status="empty"]`, stop. The steps below need a ready ledger. Do not write `pagetime-preview` or IndexedDB.
-2. Open `getByRole('button', { name: /^Date range/ })` and choose `Last 7 days`. Click `getByRole('button', { name: 'Active hours' })`. Assert `#active-hours-panel` contains a graphic whose label starts `Active hours by weekday and hour` and a legend starting `Light`.
+2. Choose `Last 7 days` in `getByRole('radiogroup', { name: /^Date range/ })`. Click `getByRole('button', { name: 'Active hours' })`. Assert `#active-hours-panel` contains a graphic whose label starts `Active hours by weekday and hour` and a legend starting `Light`.
 3. Click `getByRole('button', { name: 'Filter to <domain>' })` for a site that has hour rows in the range. Assert the status `Filtered to <domain>` and that the panel graphic is still there, with no `[data-status="filter-empty"]` inside `#active-hours-panel`.
 4. Click `Filter to <domain>` for a ranked site with no hour rows in the range, when one is visible. Assert `#active-hours-panel [data-status="filter-empty"]` contains `No active time to chart` and `Clear filter`, and the panel has no heatmap graphic.
 5. Click the chip's `Clear filter` (the status bar, not the empty-state button). The status chip is gone. The panel graphic's label starts `Active hours by weekday and hour` again.

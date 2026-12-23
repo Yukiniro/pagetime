@@ -6,11 +6,11 @@ The three-site reading (only the 16:00–17:00 rows, raw hostnames, and the merg
 
 ## Sub-features
 
-- Hour: on a single day with active time, activate a `Busiest hours` button or a `button.timeline-segment` inside `.heatmap-chart-frame` whose name starts `View visits in this hour`. The heading is `Visit history`. `button.range` is unchanged. A status shows that hour and `Clear filter`.
+- Hour: on a single day with active time, activate a `Busiest hours` button or a `button.timeline-segment` inside `.heatmap-chart-frame` whose name starts `View visits in this hour`. The heading is `Visit history`. `.range-control .range` is unchanged. A status shows that hour and `Clear filter`.
 - Rows: when that hour has visits, each visited-at time falls in the hour, and the site cell is the raw hostname.
 - Filter: with `Filtered to <domain>` showing before the hour, the visit search names that site. Other sites in the hour stay out. The three-host reading is in the unit test.
-- Clear: `Clear filter` on the hour status removes the hour. The date trigger stays. A site search that was carried in stays.
-- Back: `Overview` again. The date trigger is the same single day. `Filtered to <domain>` is still there when it was on before.
+- Clear: `Clear filter` on the hour status removes the hour. The date radiogroup stays. A site search that was carried in stays.
+- Back: `Overview` again. The date radiogroup is the same single day. `Filtered to <domain>` is still there when it was on before.
 - Empty hour: a cell with no duration is not a button and does not open Visit history.
 - Past retention: a single day older than 31 days still shows that day's share and that hour's duration. Visit history shows `Visit details are kept for the last 31 days only. Day totals are still on the overview.` The preview cannot hold that day without seeding; the empty-line reading is in the unit test.
 - Multi-day: `Last 7 days` still opens `#heatmap-days` and does not open Visit history.
@@ -24,11 +24,11 @@ Overview, on today or any other one-day range, after the ledger is ready. Open `
 Language is English. Viewport 1280×800.
 
 1. If `[data-status="empty"]`, stop. The steps below need a ready ledger with hour rows on one local day. Do not write `pagetime-preview` or IndexedDB.
-2. The date trigger is one day (`Date range: Today`, or a one-day custom range). Click `getByRole('button', { name: 'Active hours' })`. If the panel shows `No active browsing in this range`, stop. That is a failed precondition.
-3. Click a `button.heatmap-peak` whose accessible name starts `View visits in this hour`. The heading is `Visit history`. `button.range` is unchanged. A status shows the same hour and `Clear filter`. `#heatmap-days` is absent.
+2. The date radiogroup is one day (`Date range: Today`, or a one-day custom range). Click `getByRole('button', { name: 'Active hours' })`. If the panel shows `No active browsing in this range`, stop. That is a failed precondition.
+3. Click a `button.heatmap-peak` whose accessible name starts `View visits in this hour`. The heading is `Visit history`. `.range-control .range` is unchanged. A status shows the same hour and `Clear filter`. `#heatmap-days` is absent.
 4. If the table has rows, each visited-at time falls inside that hour, and the site text is a hostname, not a merged label that dropped a raw host.
-5. If `Filtered to <domain>` was showing, the visit search field contains that domain. Click `Overview`. The same status and the same date trigger are still there.
-6. Open Visit history again if the previous step left Overview. Click the hour status's `Clear filter`. The status is gone. `button.range` is unchanged.
+5. If `Filtered to <domain>` was showing, the visit search field contains that domain. Click `Overview`. The same status and the same date radiogroup are still there.
+6. Open Visit history again if the previous step left Overview. Click the hour status's `Clear filter`. The status is gone. `.range-control .range` is unchanged.
 7. Return to Overview, open `Last 7 days`, and open Active hours. A `button.heatmap-peak` whose name includes `Show the days in this average` opens `#heatmap-days` and does not change the heading to `Visit history`.
 
 ## Gotchas

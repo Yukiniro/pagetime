@@ -4,9 +4,9 @@ On a multi-day trend (Last 7 days, Last 30 days, or a custom range of more than 
 
 ## Sub-features
 
-- Bar: on the trend tab, click a column that has active time. The trigger no longer starts with `Date range: Last 7 days`. The selected tab is `Site share`.
+- Bar: on the trend tab, click a column that has active time. The date radiogroup no longer starts with `Date range: Last 7 days`. The selected tab is `Site share`.
 - Filter: with `Filtered to <domain>` showing, the same click leaves that status in place.
-- Empty column: a day with no recorded bar does not change the trigger.
+- Empty column: a day with no recorded bar does not change the date radiogroup.
 - Paging: after the jump, `Previous period` and `Next period` are the same controls as a one-day range. `Next period` is disabled when the selected day is today.
 - Single-day trend tab: open `Last 7 days` on a one-day range and click another recorded column. The range becomes that column's day.
 - Keyboard: focus a trend day button (its name is that date and duration) and press Enter or Space. The range becomes that day, the same as clicking the bar.
@@ -21,12 +21,12 @@ Overview, range is Last 7 days, Last 30 days, or a multi-day custom range. The t
 Language is English. Viewport 1280×800.
 
 1. Assert `[data-status="ready"]`. If the status is `empty`, stop. Do not insert a host.
-2. Open `getByRole('button', { name: /^Date range/ })` and choose `Last 7 days`. The selected tab is `Site share`. Open the trend tab.
-3. Click a trend column that has a bar (the same spot that shows that day's tooltip). The trigger's accessible name changes. The selected tab is `Site share`. The share caption names that day.
+2. Choose `Last 7 days` in `getByRole('radiogroup', { name: /^Date range/ })`. The selected tab is `Site share`. Open the trend tab.
+3. Click a trend column that has a bar (the same spot that shows that day's tooltip). The date radiogroup's accessible name changes. The selected tab is `Site share`. The share caption names that day.
 4. Click `Filter to <domain>`, return to `Last 7 days` if the filter click left a single day, then click a recorded column again. The status `Filtered to <domain>` is still present.
-5. Click the empty part of the plot where a day has no bar. The trigger stays the same.
-6. Click `Previous period`. The trigger changes and the filter status, if it was on, is still present. `Next period` is enabled unless the range already ends today.
-7. On a single day, open the trend tab `Last 7 days` and click a different recorded column. The trigger changes to that day.
+5. Click the empty part of the plot where a day has no bar. The date radiogroup stays the same.
+6. Click `Previous period`. The date radiogroup changes and the filter status, if it was on, is still present. `Next period` is enabled unless the range already ends today.
+7. On a single day, open the trend tab `Last 7 days` and click a different recorded column. The date radiogroup changes to that day.
 
 ## Gotchas
 

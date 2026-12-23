@@ -69,12 +69,14 @@ test('a filtered site keeps the full-range denominator', () => {
   assert.equal(absent.parts[1].width, 100);
 });
 
-test('a site keeps its color when its rank changes', () => {
+test('share colors follow the current rank order', () => {
   const leading = siteShareParts([row('a.test', 90), row('b.test', 10)], 100 * minute, { swatches });
   const trailing = siteShareParts([row('a.test', 10), row('b.test', 90)], 100 * minute, { swatches });
-  assert.equal(byDomain(leading.parts, 'a.test').color, shareColor('a.test', swatches));
-  assert.equal(byDomain(leading.parts, 'a.test').color, byDomain(trailing.parts, 'a.test').color);
-  assert.equal(byDomain(leading.parts, 'b.test').color, byDomain(trailing.parts, 'b.test').color);
+  assert.equal(byDomain(leading.parts, 'a.test').color, swatches.ranks[0]);
+  assert.equal(byDomain(leading.parts, 'b.test').color, swatches.ranks[1]);
+  assert.equal(byDomain(trailing.parts, 'b.test').color, swatches.ranks[0]);
+  assert.equal(byDomain(trailing.parts, 'a.test').color, swatches.ranks[1]);
+  assert.equal(shareColor('a.test', swatches, [row('a.test', 90), row('b.test', 10)]), swatches.ranks[0]);
   const other = siteShareParts(['a', 'b', 'c', 'd', 'e', 'f'].map(name => ({ domain: `${name}.test`, ms: 1, visits: 1 })), 6, { swatches });
   assert.equal(other.parts.at(-1).kind, 'other');
   assert.equal(other.parts.at(-1).color, swatches.other);
@@ -359,6 +361,32 @@ describe('site share chart', () => {
     await unmount(view);
   });
 
+  test('a zero share does not draw a capsule and a small share keeps its true width', async () => {
+    const quiet = await render(props([
+      row('a.test', 40), row('quiet.test', 0, 2),
+    ], { filterSite: 'quiet.test' }));
+    assert.equal(quiet.host.querySelector('[data-key="quiet.test"]'), null);
+    assert.deepEqual([...quiet.host.querySelectorAll('.share-segment')].map(segment => segment.style.width), ['100%']);
+    assert.equal(line(quiet.host, 'quiet.test').querySelector('.share-percent').textContent, '0%');
+    await unmount(quiet);
+
+    const only = await render(props([row('a.test', 40)], { filterSite: 'a.test' }));
+    assert.equal(only.host.querySelector('[data-key="rest"]'), null);
+    assert.deepEqual([...only.host.querySelectorAll('.share-segment')].map(segment => segment.style.width), ['100%']);
+    await unmount(only);
+
+    const speckMs = 1;
+    const totalMs = 40 * minute + speckMs;
+    const speck = await render(props([
+      row('a.test', 40), { domain: 'speck.test', ms: speckMs, visits: 1 },
+    ]));
+    const segment = speck.host.querySelector('[data-key="speck.test"]');
+    const width = (speckMs * 100) / totalMs;
+    assert.equal(segment.style.width, `${width}%`);
+    assert.equal(Number(segment.style.flexGrow), width);
+    await unmount(speck);
+  });
+
   test('zero total shows no bar, and the latest figures replace the previous ones', async () => {
     const rows = [row('a.test', 40), row('b.test', 60)];
     const view = await render(props(rows));
@@ -390,7 +418,7 @@ describe('site share chart', () => {
     await React.act(async () => {
       view.root.render(React.createElement(Overview, props([row('only.test', 8)], { isDark: true })));
     });
-    assert.equal(view.host.querySelector('.share-segment').style.background, shareColor('only.test', dark));
+    assert.equal(view.host.querySelector('.share-segment').style.background, shareColor('only.test', dark, [row('only.test', 8)]));
     await unmount(view);
   });
 

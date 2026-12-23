@@ -40,7 +40,7 @@ It can query `active`, `idle`, or `locked`. It cannot see which key was pressed.
 
 ## `favicon`
 
-Used by `SiteIcon` on the dashboard (rankings, site details, and the visit list) to read a favicon the browser has already cached. The image address is `runtime.getURL('/_favicon/')` with `pageUrl` set to `https://` plus the hostname that row already shows, and `size` `32`. That address is on the extension's own origin. PageTime does not request the site, `/favicon.ico`, or a third-party icon host, and it does not upload the icon or the hostname.
+Used by `SiteIcon` on the dashboard (site details and the visit list) to read a favicon the browser has already cached. The image address is `runtime.getURL('/_favicon/')` with `pageUrl` set to `https://` plus the hostname that row already shows, and `size` `32`. That address is on the extension's own origin. PageTime does not request the site, `/favicon.ico`, or a third-party icon host, and it does not upload the icon or the hostname.
 
 A hostname that ships in the package as an SVG keeps that file (`github.com`, `wxt.dev`, `developer.mozilla.org`, `youtube.com`, `notion.so`). Any other hostname tries the cache. If the image fails to load, or the bitmap is the browser's generic icon (the same image returned for a page with nothing cached), the row keeps the globe placeholder. The local preview does not call `_favicon`.
 

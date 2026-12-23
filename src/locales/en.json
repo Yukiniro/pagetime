@@ -46,7 +46,7 @@
     "topSites": "Top sites today",
     "openTopSite": "Open {{site}} ({{duration}}) in the dashboard"
   },
-  "kpi": { "label": "{{range}} totals", "sites": "Sites" },
+  "kpi": { "label": "{{range}} totals", "sites": "Sites", "totalTime": "Total active time", "siteTime": "{{domain}} active time" },
   "compare": {"yesterday": "vs yesterday", "previous7": "vs previous 7 days", "previous30": "vs previous 30 days", "previousPeriod": "vs previous period", "asOf": "{{period}}, as of {{time}}", "change": "{{diff}} ({{percent}})", "unchanged": "No change", "underMinute": "{{sign}}under 1 min", "basis": "Previous period: {{range}}", "basisAsOf": "Previous period: {{range}}. Both periods are counted up to {{time}} on their last day.", "unavailable": "Not enough recorded data to compare."},
   "filter": {
     "active": "Filtered to {{domain}}",
@@ -56,7 +56,7 @@
     "emptyRankingTitle": "No rankings in this range",
     "emptyRankingDescription": "{{domain}} has no records in this range."
   },
-  "chart": { "label": "Primary chart" },
+  "chart": { "label": "Primary chart", "shareHint": "Hover a segment to highlight the ledger · click to open details", "trendHint": "Hover to inspect · click a bar to open that day" },
   "share": {
     "title": "Site share",
     "ofAll": "Share of all sites",
@@ -79,6 +79,7 @@
   },
   "heatmap": {
     "title": "Active hours",
+    "filtered": "{{title}} · {{domain}}",
     "note": "Each cell is the average active time for that weekday and hour in the selected range, across the days of that weekday that fall in the range.",
     "dayNote": "Each cell is this day's active time for that hour.",
     "dayLegend": "Light {{min}}, dark {{max}}",
@@ -100,6 +101,10 @@
   },
   "ranking": {
     "title": "Top sites",
+    "ledgerTitle": "Site ledger",
+    "share": "Share",
+    "details": "Details",
+    "ignored": "Not recorded",
     "timeTitle": "By active time",
     "visitsTitle": "By visits",
     "metricLabel": "Sort sites by",

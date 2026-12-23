@@ -21,7 +21,7 @@ Language is English. Start at viewport 1280×800, then repeat the today row at 3
 1. If `[data-status="empty"]`, stop. The steps below need a ready ledger. Do not write `pagetime-preview` or IndexedDB.
 2. Click `getByRole('button', { name: 'Active hours' })`. If today has active time, assert `#heatmap-day` has the sentence above, the graphic's label starts `Active hours on`, and the legend starts `Light` without `average`. `#heatmap-average` is absent. If today has no active time, assert the panel shows `No active browsing in this range` and `.heatmap-chart` is absent.
 3. Click `Previous period`. The range is one past day. Assert the same one-row rule: either `#heatmap-day` or the empty line, and not seven weekday rows. `Next period` returns to today.
-4. Open the date menu and choose `Last 7 days`. Assert `#heatmap-average` and a graphic whose label starts `Active hours by weekday and hour`. Choose `Last 30 days` and assert the same average chart. Choose `Today` again.
+4. Choose `Last 7 days` in `getByRole('radiogroup', { name: /^Date range/ })`. Assert `#heatmap-average` and a graphic whose label starts `Active hours by weekday and hour`. Choose `Last 30 days` and assert the same average chart. Choose `Today` again.
 5. Set the viewport to 375×800, open Active hours if it closed, and assert the one-row chart or the empty line is inside the panel without a horizontal page overflow. The week chart's minimum width does not apply to `.heatmap-day`.
 
 ## Gotchas

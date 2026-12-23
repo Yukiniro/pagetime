@@ -6,10 +6,10 @@ The pointer click on the canvas, the keyboard button, and the on-page busiest-ho
 
 ## Sub-features
 
-- Busiest hour: on Last 30 days, activate a `Busiest hours` button whose name includes `Average`. `#heatmap-days` is visible and names `Days in this average`. It lists days and durations. The date trigger still starts with `Date range: Last 30 days`. The selected tab is `Site share`. `.ledger-figures` does not name that hour.
-- Keyboard: focus a `button.timeline-segment` inside `.heatmap-chart-frame` whose name includes `Show the days in this average` and press Enter. The same `#heatmap-days` list opens. The date trigger is unchanged.
-- Choose a day: activate a `#heatmap-days button`. The date trigger changes to that day. The selected tab is `Site share`. The chart is not a timeline.
-- Empty cell: a cell with no duration does not change the trigger. The canvas hit is covered by `tests/heatmap-day-composition.test.mjs`, because the cells are not DOM nodes.
+- Busiest hour: on Last 30 days, activate a `Busiest hours` button whose name includes `Average`. `#heatmap-days` is visible and names `Days in this average`. It lists days and durations. The date radiogroup still starts with `Date range: Last 30 days`. The selected tab is `Site share`. `.ledger-figures` does not name that hour.
+- Keyboard: focus a `button.timeline-segment` inside `.heatmap-chart-frame` whose name includes `Show the days in this average` and press Enter. The same `#heatmap-days` list opens. The date radiogroup is unchanged.
+- Choose a day: activate a `#heatmap-days button`. The date radiogroup changes to that day. The selected tab is `Site share`. The chart is not a timeline.
+- Empty cell: a cell with no duration does not change the date radiogroup. The canvas hit is covered by `tests/heatmap-day-composition.test.mjs`, because the cells are not DOM nodes.
 - Filter: with `Filtered to <domain>` showing, choosing a day leaves that status in place. The heatmap becomes that day's one row (`#heatmap-day`), not seven weekday rows.
 - Single day: on Today, `#heatmap-days` is absent. Activating an hour does not change `Date range: Today`; that hour's visits are a separate journey.
 - Narrow width: at 375px the open day list stays inside the panel and the page does not gain a horizontal scrollbar.
@@ -23,13 +23,13 @@ Overview, after the ledger is ready. Open `Last 30 days`, then `Active hours` un
 Language is English. Start at viewport 1280×800, then repeat the open list at 375×800.
 
 1. If `[data-status="empty"]`, stop. The steps below need a ready ledger with hour rows on a multi-day range. Do not write `pagetime-preview` or IndexedDB.
-2. Open `getByRole('button', { name: /^Date range/ })` and choose `Last 30 days`. Click `getByRole('button', { name: 'Active hours' })`. If the panel shows `No active browsing in this range`, stop. That is a failed precondition.
-3. Click a `button.heatmap-peak` whose accessible name includes `Show the days in this average`. Assert `#heatmap-days` is visible, its heading includes `Days in this average`, and it contains at least one `button.heatmap-day-choice`. `button.range` still starts with `Date range: Last 30 days`. The selected tab is `Site share`. `.ledger-figures` text does not include the hour span from that peak (for example `22:00`).
-4. Focus `button.timeline-segment` inside `.heatmap-chart-frame` for the same hour and press Enter. `#heatmap-days` stays, and `button.range` is unchanged. Do not mouse-click that segment: it is drawn for the keyboard, and pointer events pass through to the chart.
-5. Click one `button.heatmap-day-choice`. `button.range` changes to that day. The selected tab is `Site share`. `.primary-hours` is absent.
+2. Choose `Last 30 days` in `getByRole('radiogroup', { name: /^Date range/ })`. Click `getByRole('button', { name: 'Active hours' })`. If the panel shows `No active browsing in this range`, stop. That is a failed precondition.
+3. Click a `button.heatmap-peak` whose accessible name includes `Show the days in this average`. Assert `#heatmap-days` is visible, its heading includes `Days in this average`, and it contains at least one `button.heatmap-day-choice`. `.range-control .range` still starts with `Date range: Last 30 days`. The selected tab is `Site share`. `.ledger-figures` text does not include the hour span from that peak (for example `22:00`).
+4. Focus `button.timeline-segment` inside `.heatmap-chart-frame` for the same hour and press Enter. `#heatmap-days` stays, and `.range-control .range` is unchanged. Do not mouse-click that segment: it is drawn for the keyboard, and pointer events pass through to the chart.
+5. Click one `button.heatmap-day-choice`. `.range-control .range` changes to that day. The selected tab is `Site share`. `.primary-hours` is absent.
 6. If `Filtered to <domain>` was showing before the choice, it is still showing, and `#heatmap-day` is present.
 7. Set the viewport to 375×800, return to `Last 30 days` if the previous step left a single day, open Active hours and a peak again, and assert `#heatmap-days` is inside the panel and `document.documentElement.scrollWidth` is not greater than the viewport width.
-8. Choose `Today`. `#heatmap-days` is absent. The trigger starts with `Date range: Today`.
+8. Choose `Today`. `#heatmap-days` is absent. The date radiogroup starts with `Date range: Today`.
 
 ## Gotchas
 

@@ -23,12 +23,12 @@ Language is English. Viewport 1280×800 so the drawer is the right-hand sheet.
 
 1. Assert `[data-status="ready"]`. If the status is `empty`, stop. Do not insert a host.
 2. Click `getByRole('button', { name: 'Details for <domain>' })`. Assert `getByRole('dialog')` contains heading `Site details`, heading `Time of day`, and heading `Today's active sessions` when the range is today. The dialog has no `Clear filter` yet.
-3. Click an hour column whose session overlaps that hour (the same spot that shows that hour's tooltip, cursor `pointer`, including the space above a short bar). The dialog stays open. The session list's times are only pieces that overlap the hour. A status shows that hour's `from–to` label and `Clear filter`. `button.range` is unchanged.
+3. Click an hour column whose session overlaps that hour (the same spot that shows that hour's tooltip, cursor `pointer`, including the space above a short bar). The dialog stays open. The session list's times are only pieces that overlap the hour. A status shows that hour's `from–to` label and `Clear filter`. `.range-control .range` is unchanged.
 4. Click the same hour column again. The status is gone and the session list is the full day.
 5. Click the hour again, then click the status's `Clear filter`. The status is gone and the list is the full day.
 6. Click an hour no session overlaps, in the upper part of that column. The status stays. The dialog text includes `No active sessions` and does not include that day's other session times.
 7. Focus `.hour-chart-frame button.timeline-segment` for an hour with no bar and press Enter. The status shows that hour. Press Enter again. The status is gone and the list is the full day. The focused label is drawn over the hour chart, inside the drawer scroll area.
-8. Open `getByRole('button', { name: /^Date range/ })` and choose `Last 7 days`, with the dialog still open if it is. The dialog does not include `Today's active sessions` or `No active sessions`. `.hour-chart-frame` is absent. Clicking the hour chart does not add `Clear filter` and does not change `button.range`.
+8. Open `getByRole('radiogroup', { name: /^Date range/ })` and choose `Last 7 days`, with the dialog still open if it is. The dialog does not include `Today's active sessions` or `No active sessions`. `.hour-chart-frame` is absent. Clicking the hour chart does not add `Clear filter` and does not change `.range-control .range`.
 
 ## Gotchas
 

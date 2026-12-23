@@ -46,7 +46,7 @@
     "topSites": "Sitios principales de hoy",
     "openTopSite": "Abrir {{site}} ({{duration}}) en el panel"
   },
-  "kpi": { "label": "Totales de {{range}}", "sites": "Sitios" },
+  "kpi": { "label": "Totales de {{range}}", "sites": "Sitios", "totalTime": "Tiempo activo total", "siteTime": "Tiempo activo de {{domain}}" },
   "compare": {"yesterday": "frente a ayer", "previous7": "frente a los 7 días anteriores", "previous30": "frente a los 30 días anteriores", "previousPeriod": "frente al periodo anterior", "asOf": "{{period}}, hasta las {{time}}", "change": "{{diff}} ({{percent}})", "unchanged": "Sin cambios", "underMinute": "{{sign}}menos de 1 min", "basis": "Periodo anterior: {{range}}", "basisAsOf": "Periodo anterior: {{range}}. Ambos periodos se cuentan solo hasta las {{time}} de su último día.", "unavailable": "No hay suficientes datos registrados para comparar."},
   "filter": {
     "active": "Filtrado: {{domain}}",
@@ -56,7 +56,7 @@
     "emptyRankingTitle": "No hay ranking en este periodo",
     "emptyRankingDescription": "{{domain}} no tiene registros en este periodo."
   },
-  "chart": { "label": "Gráfico principal" },
+  "chart": { "label": "Gráfico principal", "shareHint": "Pasa el cursor por un segmento para resaltar la lista · haz clic para abrir los detalles", "trendHint": "Pasa el cursor para ver · haz clic en una barra para abrir ese día" },
   "share": {
     "title": "Proporción",
     "ofAll": "Parte del tiempo de todos los sitios",
@@ -81,6 +81,7 @@
   },
   "heatmap": {
     "title": "Horas activas",
+    "filtered": "{{title}} · {{domain}}",
     "note": "Cada celda es el tiempo activo medio de ese día de la semana y esa hora en el periodo seleccionado, entre los días de ese día de la semana que caen en el periodo.",
     "dayNote": "Cada celda es el tiempo activo de esa hora en este día.",
     "dayLegend": "Claro {{min}}, oscuro {{max}}",
@@ -103,6 +104,10 @@
   },
   "ranking": {
     "title": "Sitios principales",
+    "ledgerTitle": "Libro de sitios",
+    "share": "Proporción",
+    "details": "Detalles",
+    "ignored": "Sin registro",
     "timeTitle": "Por tiempo activo",
     "visitsTitle": "Por visitas",
     "metricLabel": "Ordenar por",

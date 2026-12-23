@@ -6,7 +6,7 @@ When the current site has active time today, its name in the toolbar popup is a 
 
 - Button: inside the site heading, keyboard-focusable, accessible name `View <site> in the dashboard`. A small caret sits beside the visible site name. The heading text is still the site.
 - No button: a page without an http(s) hostname shows `Today's total`. A site with no active time today keeps the name as heading text. Neither shows an alert.
-- Dashboard: one tab whose URL contains `dashboard.html`. The range trigger reads `Date range: Today`. The dialog is `Site details` and contains the same site. `.detail-range` is `Today`. `[data-share="all"]` includes `Share of all sites` for today’s full ledger, and there is no `Filtered to` status. The hash is empty after the drawer opens. The page did not reload.
+- Dashboard: one tab whose URL contains `dashboard.html`. The date radiogroup reads `Date range: Today`. The dialog is `Site details` and contains the same site. `.detail-range` is `Today`. `[data-share="all"]` includes `Share of all sites` for today’s full ledger, and there is no `Filtered to` status. The hash is empty after the drawer opens. The page did not reload.
 - Already elsewhere: if the dashboard was on Settings with the clear-data dialog open, it returns to `Browsing overview` and that dialog is gone. An overview filter that was already on (`Filtered to <site>`) is cleared. `Open dashboard` still only focuses the tab and does not open the drawer.
 - Close: `Close details` removes the dialog. Focus lands on the page heading when the drawer was not opened from a ranking button. No status reads `Filtered to`.
 

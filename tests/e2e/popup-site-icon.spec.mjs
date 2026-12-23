@@ -195,14 +195,18 @@ function iconStateExpression() {
       nameScroll: name?.scrollWidth || 0,
       scroll: document.documentElement.scrollWidth,
       client: document.documentElement.clientWidth,
-      favicons: performance.getEntriesByType('resource').filter(entry => entry.name.includes('/_favicon/')).length,
-      remote: performance.getEntriesByType('resource').map(entry => entry.name).filter(name => name.startsWith('http:') || name.startsWith('https:')),
     };
   })()`;
 }
 
 async function iconState(popup) {
-  return popup.evaluate(iconStateExpression());
+  const state = await popup.evaluate(iconStateExpression());
+  const requests = popup.requests ?? [];
+  return {
+    ...state,
+    favicons: requests.filter(url => url.includes('/_favicon/')).length,
+    remote: requests.filter(url => url.startsWith('http:') || url.startsWith('https:')),
+  };
 }
 
 test('the popup shows a site icon beside the current site and none for today only', async () => {

@@ -46,7 +46,7 @@
     "topSites": "오늘의 상위 사이트",
     "openTopSite": "대시보드에서 {{site}}({{duration}}) 열기"
   },
-  "kpi": { "label": "{{range}} 합계", "sites": "사이트 수" },
+  "kpi": { "label": "{{range}} 합계", "sites": "사이트 수", "totalTime": "총 활성 시간", "siteTime": "{{domain}} 활성 시간" },
   "compare": {"yesterday": "어제 대비", "previous7": "이전 7일 대비", "previous30": "이전 30일 대비", "previousPeriod": "이전 기간 대비", "asOf": "{{period}} ({{time}} 기준)", "change": "{{diff}} ({{percent}})", "unchanged": "변화 없음", "underMinute": "{{sign}}1분 미만", "basis": "이전 기간: {{range}}", "basisAsOf": "이전 기간: {{range}}. 두 기간 모두 마지막 날 {{time}}까지만 집계합니다.", "unavailable": "기록된 데이터가 부족해 비교할 수 없습니다."},
   "filter": {
     "active": "{{domain}} 필터 적용 중",
@@ -56,7 +56,7 @@
     "emptyRankingTitle": "이 범위에는 순위가 없습니다",
     "emptyRankingDescription": "{{domain}}의 기록이 이 범위에 없습니다."
   },
-  "chart": { "label": "기본 차트" },
+  "chart": { "label": "기본 차트", "shareHint": "구간에 마우스를 올리면 아래 목록이 강조됩니다 · 클릭하면 상세가 열립니다", "trendHint": "올려서 확인 · 막대를 클릭하면 그날로 이동합니다" },
   "share": {
     "title": "사이트 비율",
     "ofAll": "전체 사이트 대비",
@@ -77,6 +77,7 @@
   },
   "heatmap": {
     "title": "활성 시간대",
+    "filtered": "{{title}} · {{domain}}",
     "note": "각 칸은 선택한 범위에서 그 요일이 실제로 있는 날의, 해당 요일과 해당 시간의 평균 활성 시간입니다.",
     "dayNote": "각 칸은 이 날 해당 시간의 활성 시간입니다.",
     "dayLegend": "옅은색 {{min}}, 진한색 {{max}}",
@@ -97,6 +98,10 @@
   },
   "ranking": {
     "title": "사이트 순위",
+    "ledgerTitle": "사이트 장부",
+    "share": "비중",
+    "details": "상세",
+    "ignored": "기록 안 함",
     "timeTitle": "활성 시간순",
     "visitsTitle": "방문 횟수순",
     "metricLabel": "정렬 기준",

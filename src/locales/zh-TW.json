@@ -46,7 +46,7 @@
     "topSites": "今日站點排行",
     "openTopSite": "在儀表板開啟 {{site}}（{{duration}}）"
   },
-  "kpi": { "label": "{{range}}彙總", "sites": "網站數" },
+  "kpi": { "label": "{{range}}彙總", "sites": "網站數", "totalTime": "總活躍時長", "siteTime": "{{domain}} 活躍時長" },
   "compare": {"yesterday": "較昨天", "previous7": "較前 7 天", "previous30": "較前 30 天", "previousPeriod": "較上一週期", "asOf": "{{period}}（截至 {{time}}）", "change": "{{diff}}（{{percent}}）", "unchanged": "無變化", "underMinute": "{{sign}}不足 1 分鐘", "basis": "上一週期：{{range}}", "basisAsOf": "上一週期：{{range}}。兩個週期都只統計到最後一天的 {{time}}。", "unavailable": "已記錄的資料不足，無法比較。"},
   "filter": {
     "active": "已篩選：{{domain}}",
@@ -56,7 +56,7 @@
     "emptyRankingTitle": "這個範圍沒有排行",
     "emptyRankingDescription": "{{domain}} 在目前範圍內沒有紀錄。"
   },
-  "chart": { "label": "主圖" },
+  "chart": { "label": "主圖", "shareHint": "懸停分段與下方帳本連動 · 點擊開啟詳情", "trendHint": "懸停查看 · 點擊柱狀圖查看那一天" },
   "share": {
     "title": "網站占比",
     "ofAll": "占全部網站時長",
@@ -77,6 +77,7 @@
   },
   "heatmap": {
     "title": "活躍時段",
+    "filtered": "{{title}} · {{domain}}",
     "note": "每格是所選範圍內該星期幾、該小時的平均活躍時長，按範圍內實際出現的那些天計算。",
     "dayNote": "每格是這一天該小時的活躍時長。",
     "dayLegend": "淺色 {{min}}，深色 {{max}}",
@@ -97,6 +98,10 @@
   },
   "ranking": {
     "title": "網站排行",
+    "ledgerTitle": "網站帳本",
+    "share": "占比",
+    "details": "詳情",
+    "ignored": "不記錄",
     "timeTitle": "按時長",
     "visitsTitle": "按造訪次數",
     "metricLabel": "排序方式",
