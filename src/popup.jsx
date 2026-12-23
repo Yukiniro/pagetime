@@ -215,7 +215,7 @@ export function Popup() {
       </div>
       <div className="popup-site-figures">
         <div className="popup-site-lead">
-          <p className="popup-kicker">{figures.site ? t('popup.siteTodayLabel') : t('popup.totalOnly')}</p>
+          {figures.site ? <p className="popup-kicker">{t('popup.siteTodayLabel')}</p> : null}
           <p className="popup-figure" data-figure={figures.site ? 'site' : 'total'} data-site-ms={figures.site ? figures.siteMs : undefined} aria-label={t('popup.siteToday', { duration: primary })}>{primary}</p>
         </div>
         {figures.site ? <HourSpark hours={hours} dark={isDark} label={t('popup.hours')} /> : null}
