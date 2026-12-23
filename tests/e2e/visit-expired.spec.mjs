@@ -133,7 +133,7 @@ test('the visit list says detail expired for old days and keeps the no-match cop
 
     await pickRange(dashboard, -35, 0);
     await expect(empty).toHaveCount(0);
-    await expect(dashboard.getByRole('cell', { name: 'old.test' })).toBeVisible();
+    await expect(dashboard.locator('.records-row', { hasText: 'old.test' })).toBeVisible();
   } finally {
     await context.close().catch(() => {});
     fs.rmSync(userDataDir, { recursive: true, force: true });
