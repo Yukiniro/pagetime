@@ -255,7 +255,8 @@ test('clicking the popup site name opens that site’s detail on today', async (
 
     await dashboard.bringToFront();
     await dashboard.getByRole('button', { name: 'Pause recording' }).click();
-    await expect(dashboard.getByText('Recording paused')).toBeVisible();
+    await expect(dashboard.getByRole('button', { name: 'Resume recording' })).toBeVisible();
+    await expect(dashboard.getByText('Paused', { exact: true })).toBeVisible();
     await page.goto(`http://b.test:${port}/`);
     await page.bringToFront();
     const quiet = await openPopup(context, debugPort);

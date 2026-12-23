@@ -38,14 +38,14 @@ test('theme resolves system from the media query and keeps an explicit choice', 
 
 test('chart colors stay on the light ledger palette unless dark is requested', () => {
   assert.deepEqual(getChartTheme(false), {
-    label: '#64748b', labelMid: '#40577b', labelStrong: '#122040',
-    axis: '#dfe6f2', split: '#e8edf6', bar: '#2875ff',
-    heatmapLow: '#e4ecf8', heatmapHigh: '#2875ff', cell: '#ffffff', emphasis: '#2875ff',
-    timeline: '#f2f5fa', tooltipBg: '#ffffff', tooltipBorder: '#e9eef6', tooltipText: '#122040',
+    label: '#676D76', labelMid: '#5E6773', labelStrong: '#15181D',
+    axis: '#EBEEF2', split: '#EBEEF2', bar: '#0C93CF',
+    heatmapLow: '#F1F4F7', heatmapHigh: '#0C93CF', cell: '#FFFFFF', emphasis: '#0C93CF',
+    timeline: '#F6F8FA', tooltipBg: '#16181D', tooltipBorder: '#16181D', tooltipText: '#FFFFFF',
   });
   const dark = getChartTheme(true);
-  assert.equal(dark.cell, '#162033');
-  assert.notEqual(dark.tooltipBg, '#ffffff');
+  assert.equal(dark.cell, '#16191E');
+  assert.notEqual(dark.tooltipBg, '#FFFFFF');
   assert.ok(contrast(dark.tooltipText, dark.tooltipBg) >= 4.5);
   assert.ok(contrast(dark.label, dark.timeline) >= 4.5);
   assert.ok(contrast(dark.labelStrong, dark.cell) >= 4.5);

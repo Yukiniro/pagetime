@@ -7,7 +7,7 @@ Clicking the toolbar icon opens the popup. The popup shows today's active time f
 - Site row: heading is the grouped site (prefix mode strips a leading `www.`). The large figure is that site's time today. The line under it matches `Today <duration> total`. A current site also shows `SiteIcon` beside the name; that journey is [popup-site-icon.md](popup-site-icon.md).
 - No site: heading `Today's total`, the large figure is today's total, and `Don't record this site` is absent. No alert.
 - Blacklist button `Don't record this site`, then `Record this site again`. Whitelist button `Record this site`, then `Stop recording this site`. The second click removes that exact host. A parent rule that already covers this host is [popup-parent-rule.md](popup-parent-rule.md).
-- Pause button `Pause recording` / `Resume recording`. The status line uses `Recording browsing activity` or `Recording paused`, the same phrases as the dashboard header. While paused, `main` has `data-paused="true"`.
+- Pause button `Pause recording` / `Resume recording`. The status line uses `Recording browsing activity` or `Recording paused`. While paused, `main` has `data-paused="true"`. The dashboard header capsule shows the short status and uses the same pause and resume names.
 - Switch name `Toolbar badge`. It writes `settings.badge`.
 - Button `Open dashboard`.
 
@@ -26,7 +26,7 @@ Playwright's `context.pages()` does not include the toolbar popup: Chrome lists 
 3. Click `Record this site again`. The button returns to `Don't record this site`, and `ignored` is `[]`.
 4. On Settings, choose the `Whitelist` radio. Reopen the popup. The button is `Record this site`. Click it. The button becomes `Stop recording this site`, and `allowed` is `['127.0.0.1']`. Click it again. `allowed` is `[]`. Choose `Blacklist` again before leaving Settings.
 5. Activate `about:blank` and reopen the popup. The heading is `Today's total`. `Don't record this site` is absent. There is no alert `Couldn't load or save data`.
-6. Click `Pause recording`. The button is `Resume recording`, the status is `Recording paused`, and `main` has `data-paused="true"`. The dashboard header shows `Recording paused` without a reload. Click `Resume recording`. The status returns to `Recording browsing activity`.
+6. Click `Pause recording`. The button is `Resume recording`, the status is `Recording paused`, and `main` has `data-paused="true"`. The dashboard header capsule shows `Paused` and is named `Resume recording` without a reload. Click `Resume recording`. The popup status returns to `Recording browsing activity`.
 7. Turn the `Toolbar badge` switch off. Settings shows the same switch unchecked without a reload. Turn it back on.
 8. Click `Open dashboard` while the dashboard tab is already open. The tab count whose URL ends with `dashboard.html` stays one, and that tab becomes active without leaving the page it was already on. Close that tab, reopen the popup, and click `Open dashboard`. The new tab's heading is `Browsing overview`. Click `Open dashboard` again. The count stays one.
 9. Set Appearance to `Light` and to `Dark` from Settings, reopening the popup each time. `main[data-theme]` is `light`, then `dark`.

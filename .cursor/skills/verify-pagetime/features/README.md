@@ -12,6 +12,7 @@ Drive one file per journey. Selectors assume English (`pagetime-language` = `en`
 | 当前范围的站点占比 | [site-share.md](site-share.md) | Preview or extension. The share bar needs day totals. An empty preview has no bar. |
 | 站点占比账本 | [site-ledger.md](site-ledger.md) | Preview or extension. Search, sort, share, and expand need a non-empty ledger. An empty preview has no rows. |
 | 概览顶栏、阅读顺序与可中断过渡 | [overview-shell.md](overview-shell.md) | Preview or extension. An empty ledger still shows the top bar and the date control. |
+| 浅色 / 深色双主题与顶栏记录状态 | [theme-topbar.md](theme-topbar.md) | Preview or extension. Empty ledger is sufficient. Checks the capsule top bar, light and dark appearance, the recording dot, and 320px / 375px in all ten languages. |
 | 自定义日期不能早于记录开始日 | [custom-range-since.md](custom-range-since.md) | Preview or extension. An empty ledger's `since` is today. |
 | 日期范围前后翻页与单日占比 | [range-shift.md](range-shift.md) | Preview or extension. Chart steps need a non-empty ledger. |
 | 每个范围都先看站点占比 | [timeline-day-copy.md](timeline-day-copy.md) | Preview or extension. A past day still needs its day totals. |
