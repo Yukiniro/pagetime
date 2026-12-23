@@ -1,4 +1,3 @@
-import { Pause, Play, ShieldCheck } from '@phosphor-icons/react';
 import { Button } from '@app/components/ui/button';
 import { useTranslation } from 'react-i18next';
 import { formatDate } from './i18n.js';
@@ -9,6 +8,9 @@ const PAGES = ['overview', 'records', 'settings'];
 export function DashboardChrome({ page, onPage, headingRef, enabled, recordingSince, busy, shown, onToggle, children }) {
   const { t } = useTranslation();
   const recordState = enabled ? 'live' : 'paused';
+  const status = enabled ? t('status.recordingShort') : t('status.pausedShort');
+  const action = enabled ? t('actions.pause') : t('actions.resume');
+  const since = t('status.since', { date: formatDate(recordingSince) });
   return <div className="app-shell">
     <header className="masthead">
       <div className="masthead-lead">
@@ -18,13 +20,12 @@ export function DashboardChrome({ page, onPage, headingRef, enabled, recordingSi
         </nav>
         <h1 ref={headingRef} tabIndex={-1} className="masthead-title">{t(`pages.${page}.title`)}</h1>
       </div>
-      <p className="local-note"><ShieldCheck size={16} aria-hidden="true" /><span>{t('localNote')}</span></p>
+      <p className="local-note">{t('localNote')}</p>
       <div className="masthead-actions">
-        <div className="record-status" data-record-state={recordState}>
+        <button type="button" className="record-status" data-record-state={recordState} disabled={busy || !shown} title={`${status} · ${since}`} aria-label={action} onClick={onToggle}>
           <RecordDot state={recordState} />
-          <div><strong>{enabled ? t('status.recording') : t('status.paused')}</strong><small>{t('status.since', { date: formatDate(recordingSince) })}</small></div>
-        </div>
-        <Button type="button" variant="outline" className="action-button" disabled={busy || !shown} onClick={onToggle}>{enabled ? <Pause weight="fill" /> : <Play weight="fill" />}{enabled ? t('actions.pause') : t('actions.resume')}</Button>
+          <span>{status}</span>
+        </button>
       </div>
     </header>
     <div className="workspace">{children}</div>

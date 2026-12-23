@@ -91,8 +91,10 @@ test('light and dark ledger tokens follow the dual-theme canvas', () => {
 test('rank colors keep the sky, mint, teal, violet, and amber families apart on each canvas', () => {
   const light = timelineSwatchesFor(false);
   const dark = timelineSwatchesFor(true);
-  assert.deepEqual(light.ranks, ['#0C93CF', '#1F8A5B', '#0B6B62', '#6D76E0', '#A67C12']);
-  assert.deepEqual(dark.ranks, ['#38BDF8', '#34D399', '#67E8F9', '#A5B4FC', '#FBBF24']);
+  assert.deepEqual(light.ranks, ['#0D99D8', '#1AA371', '#0E8F86', '#7B86F1', '#B98500']);
+  assert.deepEqual(dark.ranks, ['#38BDF8', '#34D399', '#41D8CB', '#818CF8', '#FBBF24']);
+  assert.equal(light.other, '#7E8996');
+  assert.equal(dark.other, '#646C74');
   for (const [swatches, background] of [[light, getChartTheme(false).timeline], [dark, getChartTheme(true).timeline]]) {
     const colors = [...swatches.ranks, swatches.other];
     assert.equal(new Set(colors).size, colors.length);
@@ -127,6 +129,13 @@ test('the top bar is a wrapping capsule row and reduced motion stops the recordi
   assert.match(chrome, /t\('actions\.pause'\)/);
   assert.match(chrome, /t\('actions\.resume'\)/);
   assert.match(chrome, /t\('status\.since'/);
+  assert.match(chrome, /t\('status\.recordingShort'\)/);
+  assert.match(chrome, /t\('status\.pausedShort'\)/);
+  assert.match(chrome, /aria-label=\{action\}/);
+  assert.doesNotMatch(chrome, /action-button/);
+  assert.doesNotMatch(chrome, /ShieldCheck/);
+  assert.match(styles, /\.app-shell\{[^}]*border-radius:var\(--card-radius\)/);
+  assert.match(styles, /html:has\(\.app-shell\) body\{padding:20px\}/);
   assert.equal(chrome.includes('src/overview.jsx'), false);
 });
 

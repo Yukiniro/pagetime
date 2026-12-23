@@ -48,16 +48,18 @@ export function getChartTheme(isDark) {
 }
 
 // Five rank colors plus one neutral gray for every site outside the legend.
-// Light and dark keep the prototype hues, then shift within each hue so the
-// five ranks and the gray stay distinct on that theme's canvas.
+// Light keeps the prototype sky, mint, teal, violet, and amber order, then
+// shifts within each hue just far enough for 3:1 contrast and deltaE 25.
+// Dark keeps the prototype mint, violet, and amber, with a small teal shift
+// so mint and teal stay apart.
 const timelineLight = {
-  ranks: ['#0C93CF', '#1F8A5B', '#0B6B62', '#6D76E0', '#A67C12'],
-  other: '#5E6773',
+  ranks: ['#0D99D8', '#1AA371', '#0E8F86', '#7B86F1', '#B98500'],
+  other: '#7E8996',
 };
 
 const timelineDark = {
-  ranks: ['#38BDF8', '#34D399', '#67E8F9', '#A5B4FC', '#FBBF24'],
-  other: '#94A3B8',
+  ranks: ['#38BDF8', '#34D399', '#41D8CB', '#818CF8', '#FBBF24'],
+  other: '#646C74',
 };
 
 export function timelineSwatchesFor(isDark) {

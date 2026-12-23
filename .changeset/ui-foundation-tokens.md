@@ -2,4 +2,4 @@
 "pagetime": minor
 ---
 
-Refresh the shared light and dark theme, the dashboard top bar, and the recording-status capsule.
+Refresh the shared light and dark theme, the rounded dashboard canvas, the compact recording capsule, and the brighter site-rank colors.

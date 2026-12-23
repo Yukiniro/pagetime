@@ -192,7 +192,8 @@ test('the toolbar popup edits the list, pause, and badge, and reuses the dashboa
     await expectNamed(blank, 'button', 'Resume recording', { exact: true });
     await expect.poll(async () => (await blank.snap()).body).toContain('Recording paused');
     await expect.poll(async () => (await blank.snap()).paused).toBe('true');
-    await expect(dashboard.getByText('Recording paused')).toBeVisible();
+    await expect(dashboard.getByRole('button', { name: 'Resume recording' })).toBeVisible();
+    await expect(dashboard.getByText('Paused', { exact: true })).toBeVisible();
     notes.push('paused; dashboard header updated');
     await blank.click('button', 'Resume recording', { exact: true });
     await expect.poll(async () => (await blank.snap()).body).toContain('Recording browsing activity');
