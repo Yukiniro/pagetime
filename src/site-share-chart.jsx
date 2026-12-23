@@ -28,7 +28,7 @@ export function SiteShareChart({ rows, total, focusSite = '', rangeLabel = '', i
     <p className="chart-caption">{rangeLabel}{filtered && <><span>·</span>{t('share.ofAll')}</>}</p>
     {model.parts.length ? <>
       <div className="share-bar" aria-hidden="true">
-        {model.parts.map(part => {
+        {model.parts.filter(part => part.width > 0).map(part => {
           const hot = activeKey && (part.domain === activeKey || part.key === activeKey);
           const dim = Boolean(activeKey) && !hot;
           return <button
@@ -37,7 +37,7 @@ export function SiteShareChart({ rows, total, focusSite = '', rangeLabel = '', i
             tabIndex={-1}
             className={`share-segment${hot ? ' is-hot' : ''}${dim ? ' is-dim' : ''}`}
             data-key={part.key}
-            style={{ width: `${part.width}%`, flexGrow: Math.max(part.width, 0.8), background: part.color }}
+            style={{ width: `${part.width}%`, flexGrow: part.width, background: part.color }}
             onMouseEnter={() => { setTip(part.key); onHoverSite?.(part.kind === 'site' ? part.domain : part.key); }}
             onMouseLeave={() => { setTip(''); onHoverSite?.(''); }}
             onClick={event => activate(part, event)}

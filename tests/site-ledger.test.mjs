@@ -332,4 +332,21 @@ describe('site ledger', () => {
     assert.equal(view.host.querySelector('.rank-section').textContent.includes('NaN'), false);
     await unmount(view);
   });
+
+  test('the not-recorded badge follows the active recording policy', async () => {
+    const rows = [site('mail.example.com', 20, 1), site('other.test', 10, 1)];
+    const blacklist = await render(props(rows, { settings: { recordMode: 'blacklist', ignored: ['example.com'], allowed: [] } }));
+    const mail = [...blacklist.host.querySelectorAll('.rank-line')].find(line => line.textContent.includes('mail.example.com'));
+    const other = [...blacklist.host.querySelectorAll('.rank-line')].find(line => line.textContent.includes('other.test'));
+    assert.equal(mail.querySelector('.rank-ignored')?.textContent, 'Not recorded');
+    assert.equal(other.querySelector('.rank-ignored'), null);
+    await unmount(blacklist);
+
+    const whitelist = await render(props(rows, { settings: { recordMode: 'whitelist', ignored: ['mail.example.com'], allowed: ['mail.example.com'] } }));
+    const allowed = [...whitelist.host.querySelectorAll('.rank-line')].find(line => line.textContent.includes('mail.example.com'));
+    const blocked = [...whitelist.host.querySelectorAll('.rank-line')].find(line => line.textContent.includes('other.test'));
+    assert.equal(allowed.querySelector('.rank-ignored'), null);
+    assert.equal(blocked.querySelector('.rank-ignored')?.textContent, 'Not recorded');
+    await unmount(whitelist);
+  });
 });

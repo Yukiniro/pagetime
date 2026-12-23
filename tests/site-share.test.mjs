@@ -361,6 +361,32 @@ describe('site share chart', () => {
     await unmount(view);
   });
 
+  test('a zero share does not draw a capsule and a small share keeps its true width', async () => {
+    const quiet = await render(props([
+      row('a.test', 40), row('quiet.test', 0, 2),
+    ], { filterSite: 'quiet.test' }));
+    assert.equal(quiet.host.querySelector('[data-key="quiet.test"]'), null);
+    assert.deepEqual([...quiet.host.querySelectorAll('.share-segment')].map(segment => segment.style.width), ['100%']);
+    assert.equal(line(quiet.host, 'quiet.test').querySelector('.share-percent').textContent, '0%');
+    await unmount(quiet);
+
+    const only = await render(props([row('a.test', 40)], { filterSite: 'a.test' }));
+    assert.equal(only.host.querySelector('[data-key="rest"]'), null);
+    assert.deepEqual([...only.host.querySelectorAll('.share-segment')].map(segment => segment.style.width), ['100%']);
+    await unmount(only);
+
+    const speckMs = 1;
+    const totalMs = 40 * minute + speckMs;
+    const speck = await render(props([
+      row('a.test', 40), { domain: 'speck.test', ms: speckMs, visits: 1 },
+    ]));
+    const segment = speck.host.querySelector('[data-key="speck.test"]');
+    const width = (speckMs * 100) / totalMs;
+    assert.equal(segment.style.width, `${width}%`);
+    assert.equal(Number(segment.style.flexGrow), width);
+    await unmount(speck);
+  });
+
   test('zero total shows no bar, and the latest figures replace the previous ones', async () => {
     const rows = [row('a.test', 40), row('b.test', 60)];
     const view = await render(props(rows));

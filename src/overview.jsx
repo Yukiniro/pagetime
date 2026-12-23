@@ -13,11 +13,12 @@ import { duration } from './i18n.js';
 import { focusSummary, trendHasActivity } from './site-filter.mjs';
 import { formatSiteShare, SITE_LEDGER_LIMIT, siteShareWidth, visibleSites } from './site-ledger.mjs';
 import { SiteShareChart } from './site-share-chart.jsx';
+import { shouldRecord } from './settings.mjs';
 import { colorsFor } from './timeline-colors.mjs';
 import { timelineSwatchesFor } from './theme.mjs';
 import './overview.css';
 
-function RankRows({ rows, total, filterSite, hoverSite, onHover, onFilter, onOpen, colors, ignored }) {
+function RankRows({ rows, total, filterSite, hoverSite, onHover, onFilter, onOpen, colors, settings }) {
   const { t } = useTranslation();
   return <ol className="rank-list">
     {rows.map((row, index) => {
@@ -28,7 +29,7 @@ function RankRows({ rows, total, filterSite, hoverSite, onHover, onFilter, onOpe
       const color = colors.get(row.domain) || 'var(--ink-soft)';
       return <li key={row.domain} className={`rank-line ui-row${active ? ' is-filtered' : ''}${hot ? ' is-hot' : ''}${dim ? ' is-dim' : ''}`} onMouseEnter={() => onHover(row.domain)} onMouseLeave={() => onHover('')}>
         <Button variant="ghost" className={active ? 'rank-row is-filtered' : 'rank-row'} aria-pressed={active} aria-describedby={metricsId} aria-label={t('ranking.filterSite', { domain: row.domain })} onClick={() => onFilter(row.domain)}>
-          <span className="rank-main"><span className="rank-dot" style={{ background: color }} aria-hidden="true" /><span className="rank-name">{row.domain}</span>{ignored?.has(row.domain) ? <span className="rank-ignored">{t('ranking.ignored')}</span> : null}</span>
+          <span className="rank-main"><span className="rank-dot" style={{ background: color }} aria-hidden="true" /><span className="rank-name">{row.domain}</span>{shouldRecord(row.domain, settings) ? null : <span className="rank-ignored">{t('ranking.ignored')}</span>}</span>
           <span className="rank-metrics" id={metricsId}>
             <span className="rank-value">{duration(row.ms)}</span>
             <span className="rank-share-cell"><span className="rank-share-track" aria-hidden="true"><span className="rank-bar" style={{ width: `${siteShareWidth(row.ms, total)}%`, background: color }} /></span><span className="rank-share">{formatSiteShare(row.ms, total)}</span></span>
@@ -53,7 +54,7 @@ function capsuleFrame(tab) {
   };
 }
 
-export function Overview({ compare, preset, stats, trendDays = [], hourRows, since, start, end, today, rangeLabel, chartMode = 'share', trendLabel, filterSite = '', onFilter, openSite, onSelectDay, onOpenHour, isDark = false, ignoredSites = [], showFilter = true }) {
+export function Overview({ compare, preset, stats, trendDays = [], hourRows, since, start, end, today, rangeLabel, chartMode = 'share', trendLabel, filterSite = '', onFilter, openSite, onSelectDay, onOpenHour, isDark = false, settings = {}, showFilter = true }) {
   const { t } = useTranslation();
   const [chart, setChart] = useState(() => chartKey(chartMode));
   const [metric, setMetric] = useState('time');
@@ -80,7 +81,6 @@ export function Overview({ compare, preset, stats, trendDays = [], hourRows, sin
   const tabs = [['share', shareTitle], ['trend', trendTitle]];
   const tabSignature = `${chart}:${shareTitle}:${trendTitle}`;
   const colors = colorsFor(rows, timelineSwatchesFor(isDark));
-  const ignored = new Set(ignoredSites);
   const hint = chart === 'share' ? t('chart.shareHint') : t('chart.trendHint');
   useLayoutEffect(() => {
     const list = tabsRef.current;
@@ -162,7 +162,7 @@ export function Overview({ compare, preset, stats, trendDays = [], hourRows, sin
           <InputGroupInput aria-label={t('ranking.search')} placeholder={t('ranking.searchPlaceholder')} value={query} onChange={event => setQuery(event.target.value)} />
           {query && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-xs" aria-label={t('ranking.clearSearch')} onClick={() => setQuery('')}><X /></InputGroupButton></InputGroupAddon>}
         </InputGroup>
-        {ledger.rows.length ? <RankRows rows={ledger.rows} total={total} filterSite={filterSite} hoverSite={hoverSite} onHover={setHoverSite} onFilter={onFilter} onOpen={openSite} colors={colors} ignored={ignored} /> : <div className="rank-empty" role="status"><p>{t('ranking.noMatch')}</p><Button variant="link" className="px-0" onClick={() => setQuery('')}>{t('ranking.clearSearch')}</Button></div>}
+        {ledger.rows.length ? <RankRows rows={ledger.rows} total={total} filterSite={filterSite} hoverSite={hoverSite} onHover={setHoverSite} onFilter={onFilter} onOpen={openSite} colors={colors} settings={settings} /> : <div className="rank-empty" role="status"><p>{t('ranking.noMatch')}</p><Button variant="link" className="px-0" onClick={() => setQuery('')}>{t('ranking.clearSearch')}</Button></div>}
         {canToggle && <div className="table-footer"><Button variant="link" className="px-0" onClick={() => setExpanded(open => !open)}>{expanded ? t('ranking.collapse') : t('ranking.showAll', { count: rows.length })}<ArrowRight /></Button></div>}
       </div>}
     </section>

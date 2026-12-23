@@ -13,6 +13,10 @@ test('the overview date control is a segmented range with circular period button
   assert.match(source, /IconButton/);
   assert.match(source, /className="range-caption ui-slide"/);
   assert.match(source, /if \(value === 'custom'\) openCustom\(\)/);
+  const kit = read('src/ui-kit.css');
+  assert.match(kit, /\.ui-seg \{[^}]*grid-auto-columns: minmax\(min-content, 1fr\)/);
+  assert.match(kit, /\.ui-seg button \{[^}]*justify-content: center/);
+  assert.match(kit, /\.ui-seg button \{[^}]*text-align: center/);
 });
 
 test('overview share segments keep duration, percent, and a gapped capsule bar', () => {
@@ -32,6 +36,10 @@ test('the site ledger uses rank color dots, a share track, and a details control
   assert.match(overview, /className="rank-share-track"/);
   assert.match(overview, /t\('ranking.details'\)/);
   assert.match(overview, /colorsFor\(rows, timelineSwatchesFor\(isDark\)\)/);
+  assert.match(overview, /shouldRecord\(row\.domain, settings\)/);
+  assert.match(read('src/site-share-chart.jsx'), /flexGrow: part\.width/);
+  assert.match(read('src/site-share-chart.jsx'), /part\.width > 0/);
+  assert.match(read('src/overview.css'), /\.share-segment[\s\S]*min-width: 0/);
   assert.match(overview, /t\('kpi.totalTime'\)/);
   assert.match(overview, /t\('kpi.siteTime'/);
   assert.match(overview, /<Trend days=\{trendDays\} className="primary-trend" isDark=\{isDark\} onSelectDay=\{onSelectDay\} \/>/);

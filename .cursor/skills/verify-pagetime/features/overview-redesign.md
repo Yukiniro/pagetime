@@ -10,7 +10,7 @@ Open the preview or the extension dashboard. The first screen is Overview.
 
 Preview origin is the URL `launch` printed, or the extension `dashboard.html`. Language is already English. Do not write sample rows.
 
-1. Wait until `[data-status="empty"]` or `[data-status="ready"]` exists. The date control is `getByRole('radiogroup', { name: /^Date range/ })` with radios `Today`, `Last 7 days`, `Last 30 days`, and `Custom`. `Previous period` and `Next period` are circular buttons beside it. A date caption is visible.
+1. Wait until `[data-status="empty"]` or `[data-status="ready"]` exists. The date control is `getByRole('radiogroup', { name: /^Date range/ })` with radios `Today`, `Last 7 days`, `Last 30 days`, and `Custom`. Each radio has the same width, and the selected pill is centered on the checked radio. `Previous period` and `Next period` are circular buttons beside it. A date caption is visible.
 2. On `empty`, stop the ready-ledger steps. Do not seed the preview.
 3. When status is `ready`: the primary figure is `Total active time` or `<domain> active time`. Chart tabs are `Site share` and the trend label. The share bar segments are rounded and separated. Each share label still shows duration and percent.
 4. Hover a named share segment. The matching ledger row and legend entry highlight, and the other segments dim. Click the named segment. `Site details` opens and the filter chip does not appear. Close the dialog.

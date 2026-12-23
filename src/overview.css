@@ -28,6 +28,10 @@
   gap: 0;
 }
 
+.range-control .ui-seg.range button {
+  min-width: min-content;
+}
+
 .range-steps {
   display: flex;
   align-items: center;
@@ -220,7 +224,7 @@
 .overview-ledger .share-segment {
   position: relative;
   flex: 1 1 0;
-  min-width: 4px;
+  min-width: 0;
   height: 22px;
   padding: 0;
   border: 0;
@@ -549,8 +553,10 @@ html.dark .overview-ledger .heatmap-scale {
 
 @media (max-width: 480px) {
   .range-control .ui-seg.range {
+    display: grid;
     width: 100%;
     max-width: 100%;
+    grid-auto-columns: minmax(0, 1fr);
     padding: 3px;
     gap: 0;
   }
