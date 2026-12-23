@@ -1,6 +1,6 @@
 # popup 今日前几名
 
-Below today's total, the toolbar popup lists today's top active sites: up to five rows, each with the site icon, the grouped site name, and its active time. The order and the grouping are the dashboard's today ranking. A row opens or focuses the dashboard on today and opens that site's detail drawer, the same path as the current-site button in [popup-site-detail.md](popup-site-detail.md). With no active time today the list is not rendered at all: no heading, no placeholder.
+Below today's total, the toolbar popup lists today's top active sites: up to five rows, each with a color dot, the grouped site name, a thin bar relative to the first row, and its active time. The order and the grouping are the dashboard's today ranking. A row opens or focuses the dashboard on today and opens that site's detail drawer, the same path as the current-site button in [popup-site-detail.md](popup-site-detail.md). With no active time today the list is not rendered at all: no heading, no placeholder.
 
 ## Sub-features
 
@@ -8,7 +8,7 @@ Below today's total, the toolbar popup lists today's top active sites: up to fiv
 - Order: the same sites in the same order as the Top sites ledger sorted by active time on the dashboard overview while the range is today. `www.`, `m.`, and `mobile.` hosts are merged into one row.
 - Empty: a fresh profile, or only past days recorded, shows the status, `Today's total`, and no list element, heading, or empty text.
 - Click: the dashboard tab count stays one; a dashboard on Settings returns to `Browsing overview`; the `Site details` dialog contains that site; the hash is empty afterwards. With no dashboard open, a new tab opens on the same drawer.
-- Height: five rows add about 150px. The popup stays at 320px wide with no horizontal scroll.
+- Height: five rows stay inside the popup. The popup stays at 320px wide with no horizontal scroll.
 
 ## How to get to it (user POV)
 

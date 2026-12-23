@@ -257,7 +257,7 @@ test('the popup shows a site icon beside the current site and none for today onl
     const localButtons = localSnap.nodes.filter(node => node.role === 'button').map(node => node.name);
     expect(localButtons).toContain("Don't record this site");
     expect(localButtons).toContain('Pause recording');
-    expect(localButtons).toContain('Open dashboard');
+    expect(localButtons).toContain('Open overview →');
     expect(localSnap.nodes.find(node => node.role === 'switch' && node.name === 'Toolbar badge')?.checked).toBe('true');
     await saveShot(local, 'popup-after-local.png');
     notes.push(`127.0.0.1 icon ${localIcon.src || 'globe'} ${localIcon.slotWidth}px scroll ${localIcon.scroll}`);

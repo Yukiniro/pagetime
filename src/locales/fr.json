@@ -31,7 +31,6 @@
   },
   "popup": {
     "totalOnly": "Total du jour",
-    "total": "Aujourd’hui {{duration}} au total",
     "siteToday": "Aujourd’hui {{duration}}",
     "ignore": "Ne pas enregistrer ce site",
     "unignore": "Enregistrer à nouveau ce site",
@@ -41,10 +40,12 @@
     "allowCovered": "Autorisé par {{host}}. Révoquer cette règle",
     "pause": "Suspendre l’enregistrement",
     "resume": "Reprendre l’enregistrement",
-    "open": "Ouvrir le tableau de bord",
+    "open": "Ouvrir l’aperçu →",
     "viewSite": "Voir {{site}} dans le tableau de bord",
     "topSites": "Sites principaux aujourd'hui",
-    "openTopSite": "Ouvrir {{site}} ({{duration}}) dans le tableau de bord"
+    "openTopSite": "Ouvrir {{site}} ({{duration}}) dans le tableau de bord",
+    "siteTodayLabel": "Ce site aujourd’hui",
+    "hours": "Heures du jour pour ce site"
   },
   "kpi": { "label": "Totaux pour {{range}}", "sites": "Sites", "totalTime": "Temps actif total", "siteTime": "Temps actif de {{domain}}" },
   "compare": {"yesterday": "par rapport à hier", "previous7": "par rapport aux 7 jours précédents", "previous30": "par rapport aux 30 jours précédents", "previousPeriod": "par rapport à la période précédente", "asOf": "{{period}}, jusqu’à {{time}}", "change": "{{diff}} ({{percent}})", "unchanged": "Aucun changement", "underMinute": "{{sign}}moins de 1 min", "basis": "Période précédente : {{range}}", "basisAsOf": "Période précédente : {{range}}. Les deux périodes sont comptées jusqu’à {{time}} le dernier jour.", "unavailable": "Pas assez de données enregistrées pour comparer."},

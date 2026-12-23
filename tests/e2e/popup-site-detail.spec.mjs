@@ -239,7 +239,7 @@ test('clicking the popup site name opens that site’s detail on today', async (
 
     await page.bringToFront();
     const again = await openPopup(context, debugPort);
-    await again.click('button', 'Open dashboard', { exact: true });
+    await again.click('button', 'Open overview →', { exact: true });
     await expect.poll(() => dashboardTabs().length).toBe(1);
     await expect(dashboard.getByRole('dialog')).toHaveCount(0);
     await expect(dashboard.getByRole('heading', { level: 1, name: 'Browsing overview' })).toBeVisible();
