@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { duration, timeLabel } from './i18n.js';
 import { formatSiteShare } from './site-ledger.mjs';
 import { formatSharePoints } from './site-period-share.mjs';
+import './pages.css';
 
 function PeriodColumns({ share }) {
   const { t } = useTranslation();

@@ -44,3 +44,4 @@ Drive one file per journey. Selectors assume English (`pagetime-language` = `en`
 | 站点图标 | [site-favicon.md](site-favicon.md) | Preview shows packaged SVG or the globe and never calls `_favicon`. Extension site details and visits use the browser favicon cache after a real https visit. |
 | 访问记录空状态：无匹配与明细已过期 | [visit-expired-empty.md](visit-expired-empty.md) | Extension with day totals older than 31 days. `tests/e2e/visit-expired.spec.mjs` seeds them. |
 | 访问记录按天分段并可按小时收窄 | [visit-days.md](visit-days.md) | Preview for the empty list and the hour control. The crowded-range reading is in `tests/visit-days.test.mjs`. |
+| 新版访问记录、设置与详情抽屉外观 | [records-settings-detail.md](records-settings-detail.md) | Preview or extension. Empty ledger is enough for Visits and Settings. The drawer needs a rank row. Light and dark both apply. |

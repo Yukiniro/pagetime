@@ -225,17 +225,15 @@ test('the toolbar popup edits the list, pause, and badge, and reuses the dashboa
 
     await page.goto(`http://127.0.0.1:${port}/`);
     await opened.getByRole('button', { name: 'Settings', exact: true }).click();
-    await opened.getByRole('button', { name: /^Appearance/ }).click();
-    await opened.getByRole('menuitemradio', { name: 'Dark' }).click();
-    await expect(opened.getByRole('button', { name: 'Appearance: Dark' })).toBeVisible();
+    await opened.getByRole('radio', { name: 'Dark' }).click();
+    await expect(opened.getByRole('radio', { name: 'Dark' })).toHaveAttribute('aria-checked', 'true');
     await page.bringToFront();
     const dark = await openPopup(context, debugPort);
     await expect.poll(async () => (await dark.snap()).theme).toBe('dark');
     await saveShot(dark, 'popup-dark.png');
     await opened.bringToFront();
-    await opened.getByRole('button', { name: /^Appearance/ }).click();
-    await opened.getByRole('menuitemradio', { name: 'Light' }).click();
-    await expect(opened.getByRole('button', { name: 'Appearance: Light' })).toBeVisible();
+    await opened.getByRole('radio', { name: 'Light' }).click();
+    await expect(opened.getByRole('radio', { name: 'Light' })).toHaveAttribute('aria-checked', 'true');
     await page.bringToFront();
     const light = await openPopup(context, debugPort);
     await expect.poll(async () => (await light.snap()).theme).toBe('light');

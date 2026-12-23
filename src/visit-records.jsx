@@ -1,12 +1,15 @@
-import React, { Fragment } from 'react';
-import { ArrowRight, CaretDown } from '@phosphor-icons/react';
+import React from 'react';
+import { CaretDown } from '@phosphor-icons/react';
 import { Button } from '@app/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@app/components/ui/dropdown-menu';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@app/components/ui/table';
 import { useTranslation } from 'react-i18next';
-import { formatDate, timeLabel } from './i18n.js';
+import { duration, formatDate, timeLabel } from './i18n.js';
+import { dateKey } from './model.mjs';
 import { SiteIcon } from './site-icon.jsx';
+import { shareColor } from './site-share.mjs';
+import { timelineSwatchesFor } from './theme.mjs';
 import { groupVisitsByDay } from './visit-days.mjs';
+import './pages.css';
 
 export function visitHourLabel(hour, t) {
   const from = new Date(2000, 0, 1, hour, 0, 0, 0);
@@ -37,17 +40,70 @@ export function VisitHourMenu({ hour, onHour }) {
   </DropdownMenu>;
 }
 
-export function VisitDayTable({ visits, onOpen }) {
+export function VisitSiteFilter({ sites, selected, onSelect }) {
+  const { t } = useTranslation();
+  const names = [...new Set((sites ?? []).filter(Boolean))];
+  return <div className="records-sites" role="group" aria-label={t('records.sites')}>
+    <button type="button" className="records-site" aria-pressed={!selected} onClick={() => onSelect('')}>{t('records.allSites')}</button>
+    {names.map(name => <button type="button" key={name} className="records-site" aria-pressed={selected === name} onClick={() => onSelect(selected === name ? '' : name)}>{name}</button>)}
+  </div>;
+}
+
+function hourLabel(hour) {
+  return timeLabel(new Date(2000, 0, 1, hour, 0, 0, 0).getTime());
+}
+
+function groupVisitsByHour(visits) {
+  const groups = [];
+  for (const visit of visits ?? []) {
+    const hour = new Date(visit.at).getHours();
+    const last = groups.at(-1);
+    if (last && last.hour === hour) last.visits.push(visit);
+    else groups.push({ hour, visits: [visit] });
+  }
+  return groups;
+}
+
+function hourTotal(hourRows, date, hour, visits) {
+  const sites = new Set((visits ?? []).map(visit => visit.site ?? visit.domain));
+  return (hourRows ?? []).reduce((sum, row) => {
+    if (row?.date !== date || row?.hour !== hour) return sum;
+    if (sites.size && row.site && !sites.has(row.site)) return sum;
+    return sum + (row.ms || 0);
+  }, 0);
+}
+
+export function VisitDayTable({ visits, onOpen, hourRows = [], isDark = false }) {
   const { t } = useTranslation();
   const groups = groupVisitsByDay(visits);
   if (!groups.length) return null;
-  return <Table>
-    <TableHeader><TableRow><TableHead>{t('ranking.site')}</TableHead><TableHead>{t('records.visitedAt')}</TableHead><TableHead>{t('records.details')}</TableHead></TableRow></TableHeader>
-    <TableBody>
-      {groups.map(group => <Fragment key={group.date}>
-        <TableRow className="records-day" data-day={group.date}><TableCell colSpan={3}><h2 className="records-day-title" id={`visit-day-${group.date}`}>{formatDate(group.at)}</h2></TableCell></TableRow>
-        {group.visits.map((visit, index) => <TableRow key={`${group.date}-${visit.at}-${visit.domain}-${index}`}><TableCell><div className="site-link"><SiteIcon domain={visit.domain} site={visit.site} /><span>{visit.domain}</span></div></TableCell><TableCell>{formatDate(visit.at)} {timeLabel(visit.at)}</TableCell><TableCell><Button variant="link" className="px-0" onClick={event => onOpen(visit.site ?? visit.domain, event)}>{t('records.view')}<ArrowRight /></Button></TableCell></TableRow>)}
-      </Fragment>)}
-    </TableBody>
-  </Table>;
+  const swatches = timelineSwatchesFor(isDark);
+  return <div className="records-list">
+    <p className="sr-only">{t('ranking.site')} · {t('records.visitedAt')} · {t('records.details')}</p>
+    {groups.map(group => <section key={group.date} className="records-day" data-day={group.date}>
+      <h2 className="records-day-title" id={`visit-day-${group.date}`}>{formatDate(group.at)}</h2>
+      {groupVisitsByHour(group.visits).map(block => {
+        const total = hourTotal(hourRows, group.date, block.hour, block.visits);
+        return <div key={`${group.date}-${block.hour}`} className="records-hour-block" data-hour={block.hour}>
+          <div className="records-hour-head">
+            <span className="records-hour-label">{hourLabel(block.hour)}</span>
+            <span className="records-hour-rule" aria-hidden="true" />
+            <span className="records-hour-total">{duration(total)}</span>
+          </div>
+          {block.visits.map((visit, index) => {
+            const key = visit.site ?? visit.domain;
+            return <button type="button" key={`${group.date}-${visit.at}-${visit.domain}-${index}`} className="records-row ui-row" onClick={event => onOpen(key, event)}>
+              <span className="records-row-time">{timeLabel(visit.at)}</span>
+              <span className="site-link">
+                <i className="records-dot" style={{ background: shareColor(key, swatches) }} aria-hidden="true" />
+                <SiteIcon domain={visit.domain} site={visit.site} />
+                <span>{visit.domain}</span>
+              </span>
+              <span className="records-row-duration">{t('records.view')}</span>
+            </button>;
+          })}
+        </div>;
+      })}
+    </section>)}
+  </div>;
 }

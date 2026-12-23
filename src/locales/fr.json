@@ -144,11 +144,16 @@
     "empty": "Aucune visite correspondante",
     "expired_one": "Les détails des visites ne sont conservés que sur une période de {{count}} jour. Les totaux quotidiens restent dans l’aperçu.",
     "expired_many": "Les détails des visites ne sont conservés que pour les {{count}} derniers jours. Les totaux quotidiens restent dans l’aperçu.",
-    "expired_other": "Les détails des visites ne sont conservés que pour les {{count}} derniers jours. Les totaux quotidiens restent dans l’aperçu."
+    "expired_other": "Les détails des visites ne sont conservés que pour les {{count}} derniers jours. Les totaux quotidiens restent dans l’aperçu.",
+    "note": "{{date}} · Groupé par jour et heure locaux. Seuls les sites sont conservés, pas l’adresse complète ni le titre.",
+    "sites": "Sites",
+    "allSites": "Tous"
   },
   "settings": {
+    "lead": "Tous les réglages restent dans ce navigateur.",
+    "group": { "recording": "Enregistrement", "appearance": "Apparence", "lists": "Listes", "data": "Données" },
     "language": { "title": "Langue", "label": "Langue d’affichage : {{language}}" },
-    "theme": { "title": "Apparence", "label": "Apparence : {{mode}}", "system": "Système", "light": "Clair", "dark": "Sombre" },
+    "theme": { "title": "Apparence", "label": "Apparence : {{mode}}", "system": "Système", "light": "Clair", "dark": "Sombre", "description": "Le clair est un fond blanc net. Le sombre est un fond anthracite lumineux." },
     "recording": { "title": "Enregistrement" },
     "audible": { "title": "Continuer à compter pendant la lecture audio" },
     "idle": { "title": "Seuil d’inactivité", "description": "Sans clavier ni souris pendant cette durée, le navigateur est inactif.", "label": "Seuil d’inactivité : {{duration}}", "option_one": "{{count}} minute", "option_many": "{{count}} minutes", "option_other": "{{count}} minutes" },

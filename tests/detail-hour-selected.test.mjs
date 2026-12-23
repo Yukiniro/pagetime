@@ -154,27 +154,20 @@ async function unmount(view) {
   view.host.remove();
 }
 
-function hourChart() {
-  return trendCharts().findLast(chart => chart.option?.series?.[0]?.barMaxWidth === 14);
+function bars(view) {
+  return [...view.host.querySelectorAll('.detail-hour-bar')];
 }
 
-async function clickHour(index) {
-  await React.act(async () => {
-    hourChart().fire('click', { componentType: 'series', dataIndex: index });
-  });
+async function clickHour(view, index) {
+  await React.act(async () => { view.host.querySelectorAll('.detail-hour-col')[index].click(); });
 }
 
-function barColors() {
-  const { color } = hourChart().option.series[0].itemStyle;
-  return Array.from({ length: 24 }, (_, dataIndex) => (typeof color === 'function' ? color({ dataIndex }) : color));
+function selectedIndexes(view) {
+  return bars(view).flatMap((bar, index) => (bar.classList.contains('is-selected') ? [index] : []));
 }
 
-function selectedIndexes() {
-  const colors = barColors();
-  const counts = new Map();
-  for (const color of colors) counts.set(color, (counts.get(color) ?? 0) + 1);
-  const dimmed = [...counts].sort((x, y) => y[1] - x[1])[0][0];
-  return colors.flatMap((color, index) => (color === dimmed ? [] : [index]));
+function peakIndexes(view) {
+  return bars(view).flatMap((bar, index) => (bar.classList.contains('is-peak') ? [index] : []));
 }
 
 const panelProps = {
@@ -194,12 +187,12 @@ const panelProps = {
   onDelete() {},
 };
 
-test('the hour chart without a selection keeps one plain bar color', async () => {
+test('the hour chart without a selection paints the peak bar in the site color', async () => {
   const view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    const { color } = hourChart().option.series[0].itemStyle;
-    assert.equal(typeof color, 'string');
-    assert.equal(new Set(barColors()).size, 1);
+    assert.deepEqual(peakIndexes(view), [9]);
+    assert.deepEqual(selectedIndexes(view), []);
+    assert.equal(bars(view).filter(bar => bar.classList.contains('is-dimmed')).length, 0);
   } finally {
     await unmount(view);
   }
@@ -208,27 +201,25 @@ test('the hour chart without a selection keeps one plain bar color', async () =>
 test('selecting an hour marks only that bar, and the same bar or clear removes the mark', async () => {
   const view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    const plain = barColors()[0];
-    const values = hourChart().option.series[0].data.slice();
+    const heights = bars(view).map(bar => bar.style.height);
 
-    await clickHour(14);
-    const colors = barColors();
-    assert.deepEqual(selectedIndexes(), [14]);
-    assert.equal(colors[14], plain);
-    assert.match(colors[0], /^rgba\(/);
-    assert.equal(new Set(colors.filter((_, index) => index !== 14)).size, 1);
-    assert.deepEqual(hourChart().option.series[0].data, values);
+    await clickHour(view, 14);
+    assert.deepEqual(selectedIndexes(view), [14]);
+    assert.equal(bars(view).filter(bar => bar.classList.contains('is-dimmed')).length, 23);
+    assert.deepEqual(bars(view).map(bar => bar.style.height), heights);
 
-    await clickHour(9);
-    assert.deepEqual(selectedIndexes(), [9]);
+    await clickHour(view, 9);
+    assert.deepEqual(selectedIndexes(view), [9]);
 
-    await clickHour(9);
-    assert.deepEqual(barColors(), Array(24).fill(plain));
+    await clickHour(view, 9);
+    assert.deepEqual(selectedIndexes(view), []);
+    assert.deepEqual(peakIndexes(view), [9]);
 
-    await clickHour(14);
-    assert.deepEqual(selectedIndexes(), [14]);
+    await clickHour(view, 14);
+    assert.deepEqual(selectedIndexes(view), [14]);
     await React.act(async () => { view.host.querySelector('.session-filter button').click(); });
-    assert.deepEqual(barColors(), Array(24).fill(plain));
+    assert.deepEqual(selectedIndexes(view), []);
+    assert.deepEqual(peakIndexes(view), [9]);
   } finally {
     await unmount(view);
   }
@@ -239,9 +230,10 @@ test('the hour button path marks the bar too', async () => {
   try {
     const button = view.host.querySelectorAll('.hour-chart-frame button.timeline-segment')[11];
     await React.act(async () => { button.click(); });
-    assert.deepEqual(selectedIndexes(), [11]);
+    assert.deepEqual(selectedIndexes(view), [11]);
     await React.act(async () => { button.click(); });
-    assert.equal(new Set(barColors()).size, 1);
+    assert.deepEqual(selectedIndexes(view), []);
+    assert.deepEqual(peakIndexes(view), [9]);
   } finally {
     await unmount(view);
   }
@@ -250,20 +242,20 @@ test('the hour button path marks the bar too', async () => {
 test('changing the day, the site, or leaving a single day drops the mark', async () => {
   const view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    await clickHour(9);
-    assert.deepEqual(selectedIndexes(), [9]);
+    await clickHour(view, 9);
+    assert.deepEqual(selectedIndexes(view), [9]);
     await rerender(view, { ...panelProps, day: yesterday, dayCount: 1 });
-    assert.equal(new Set(barColors()).size, 1);
+    assert.deepEqual(selectedIndexes(view), []);
 
-    await clickHour(14);
-    assert.deepEqual(selectedIndexes(), [14]);
+    await clickHour(view, 14);
+    assert.deepEqual(selectedIndexes(view), [14]);
     await rerender(view, { ...panelProps, siteKey: 'youtube.com', day: yesterday, dayCount: 1 });
-    assert.equal(new Set(barColors()).size, 1);
+    assert.deepEqual(selectedIndexes(view), []);
 
-    await clickHour(14);
+    await clickHour(view, 14);
     await rerender(view, { ...panelProps, siteKey: 'youtube.com', day: yesterday, dayCount: 7 });
-    assert.equal(hourChart().listenerCount('click'), 0);
-    assert.equal(new Set(barColors()).size, 1);
+    assert.equal([...view.host.querySelectorAll('.detail-hour-col')].every(column => column.tagName !== 'BUTTON'), true);
+    assert.deepEqual(selectedIndexes(view), []);
   } finally {
     await unmount(view);
   }
@@ -272,14 +264,15 @@ test('changing the day, the site, or leaving a single day drops the mark', async
 test('closing the drawer leaves no mark for the next open', async () => {
   let view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    await clickHour(9);
-    assert.deepEqual(selectedIndexes(), [9]);
+    await clickHour(view, 9);
+    assert.deepEqual(selectedIndexes(view), [9]);
   } finally {
     await unmount(view);
   }
   view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    assert.equal(new Set(barColors()).size, 1);
+    assert.deepEqual(selectedIndexes(view), []);
+    assert.deepEqual(peakIndexes(view), [9]);
   } finally {
     await unmount(view);
   }

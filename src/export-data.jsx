@@ -9,6 +9,7 @@ import { exportLedger } from './export-file.js';
 import { ExportSummary } from './export-summary.jsx';
 import { BackupSummary } from './backup-summary.jsx';
 import { readBackupFile, restoreBackup } from './import-file.js';
+import './pages.css';
 
 const KINDS = ['json', 'csv'];
 const RESTORE_ERRORS = {

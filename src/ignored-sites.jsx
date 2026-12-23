@@ -6,6 +6,7 @@ import { Empty, EmptyHeader, EmptyTitle } from '@app/components/ui/empty';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@app/components/ui/input-group';
 import { filterHosts } from './host-filter.mjs';
 import { IGNORED_LIMIT, normalizeHost } from './settings.mjs';
+import './pages.css';
 
 export function IgnoredSites({ settings, busy, onSave, field = 'ignored' }) {
   const { t } = useTranslation();

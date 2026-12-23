@@ -144,11 +144,16 @@
     "empty": "Nenhuma visita encontrada",
     "expired_one": "Os detalhes das visitas são mantidos apenas pelo último {{count}} dia. Os totais diários continuam na visão geral.",
     "expired_many": "Os detalhes das visitas são mantidos apenas pelos últimos {{count}} dias. Os totais diários continuam na visão geral.",
-    "expired_other": "Os detalhes das visitas são mantidos apenas pelos últimos {{count}} dias. Os totais diários continuam na visão geral."
+    "expired_other": "Os detalhes das visitas são mantidos apenas pelos últimos {{count}} dias. Os totais diários continuam na visão geral.",
+    "note": "{{date}} · Agrupado por dia e hora locais. Só os sites são guardados, sem o endereço completo nem o título.",
+    "sites": "Sites",
+    "allSites": "Todos"
   },
   "settings": {
+    "lead": "Todas as configurações ficam neste navegador.",
+    "group": { "recording": "Registro", "appearance": "Aparência", "lists": "Listas", "data": "Dados" },
     "language": { "title": "Idioma", "label": "Idioma de exibição: {{language}}" },
-    "theme": { "title": "Aparência", "label": "Aparência: {{mode}}", "system": "Seguir o sistema", "light": "Claro", "dark": "Escuro" },
+    "theme": { "title": "Aparência", "label": "Aparência: {{mode}}", "system": "Seguir o sistema", "light": "Claro", "dark": "Escuro", "description": "O claro é um fundo branco limpo. O escuro é um fundo carvão luminoso." },
     "recording": { "title": "Registro de navegação" },
     "audible": { "title": "Continuar contando enquanto houver áudio" },
     "idle": { "title": "Limite de ociosidade", "description": "Sem teclado ou mouse por este tempo, o navegador conta como ocioso.", "label": "Limite de ociosidade: {{duration}}", "option_one": "{{count}} minuto", "option_many": "{{count}} minutos", "option_other": "{{count}} minutos" },
