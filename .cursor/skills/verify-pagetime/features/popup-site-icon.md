@@ -8,7 +8,7 @@ When the toolbar popup has a current site, the site name sits beside the same `S
 - Cache miss: a host with no packaged SVG and no cached favicon keeps the globe. The row does not grow a second line, and `documentElement.scrollWidth` stays at most 320.
 - Long name: the name element's `scrollWidth` is greater than its `clientWidth`, the icon stays 24px, and the heading's right edge stays within 320.
 - No site: `about:blank` heading is `Today's total`. `.popup-host-icon` is absent. There is no alert.
-- Unchanged controls: `Don't record this site`, `Pause recording`, `Toolbar badge`, and, when today's time is above zero, `View <site> in the dashboard`.
+- Unchanged controls: `Don't record this site`, `Pause recording`, `Toolbar badge`, `Open overview →`, and, when today's time is above zero, `View <site> in the dashboard`.
 
 ## How to get to it (user POV)
 

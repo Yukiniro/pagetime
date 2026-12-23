@@ -141,12 +141,12 @@ test('the toolbar popup edits the list, pause, and badge, and reuses the dashboa
     expect(named(first, 'heading', '127.0.0.1', true)?.tag).toBe('H1');
     expect(first.figure).toBe('site');
     expect(first.figureName.startsWith('Today')).toBe(true);
-    expect(first.body).toMatch(/Today .+ total/);
+    expect(first.body).toContain("Today's total");
     expect(first.body).toContain('Recording browsing activity');
     expect(named(first, 'switch', 'Toolbar badge', true)?.checked).toBe('true');
     await expectNamed(popup, 'button', "Don't record this site", { exact: true });
     await expectNamed(popup, 'button', 'Pause recording', { exact: true });
-    await expectNamed(popup, 'button', 'Open dashboard', { exact: true });
+    await expectNamed(popup, 'button', 'Open overview →', { exact: true });
     const total = first.total;
     notes.push(`site row: ${first.figureName}; ${first.body.split('\n').find(line => line.startsWith('Today'))}`);
     await saveShot(popup, 'popup-site.png');
@@ -206,20 +206,20 @@ test('the toolbar popup edits the list, pause, and badge, and reuses the dashboa
     notes.push('badge switch off then on');
 
     const dashboardTabs = () => context.pages().filter(item => item.url().includes('dashboard.html'));
-    await blank.click('button', 'Open dashboard', { exact: true });
+    await blank.click('button', 'Open overview →', { exact: true });
     await expect.poll(() => dashboardTabs().length).toBe(1);
     await expect(dashboard.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
     notes.push('open dashboard focused the existing settings tab');
     await dashboard.close();
     await page.bringToFront();
     const created = await openPopup(context, debugPort);
-    await created.click('button', 'Open dashboard', { exact: true });
+    await created.click('button', 'Open overview →', { exact: true });
     await expect.poll(() => dashboardTabs().length).toBe(1);
     const opened = dashboardTabs()[0];
     await expect(opened.getByRole('heading', { level: 1, name: 'Browsing overview' })).toBeVisible();
     await page.bringToFront();
     const again = await openPopup(context, debugPort);
-    await again.click('button', 'Open dashboard', { exact: true });
+    await again.click('button', 'Open overview →', { exact: true });
     await expect.poll(() => dashboardTabs().length).toBe(1);
     notes.push('second open reused the new dashboard tab');
 

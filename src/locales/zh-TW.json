@@ -31,7 +31,6 @@
   },
   "popup": {
     "totalOnly": "今日總時長",
-    "total": "今日共 {{duration}}",
     "siteToday": "今日 {{duration}}",
     "ignore": "不記錄此站",
     "unignore": "恢復記錄此站",
@@ -41,10 +40,12 @@
     "allowCovered": "已由 {{host}} 允許，撤銷該規則",
     "pause": "暫停記錄",
     "resume": "恢復記錄",
-    "open": "打開儀表板",
+    "open": "打開概覽 →",
     "viewSite": "在儀表板查看 {{site}}",
     "topSites": "今日站點排行",
-    "openTopSite": "在儀表板開啟 {{site}}（{{duration}}）"
+    "openTopSite": "在儀表板開啟 {{site}}（{{duration}}）",
+    "siteTodayLabel": "今日此站",
+    "hours": "今日此站小時走勢"
   },
   "kpi": { "label": "{{range}}彙總", "sites": "網站數", "totalTime": "總活躍時長", "siteTime": "{{domain}} 活躍時長" },
   "compare": {"yesterday": "較昨天", "previous7": "較前 7 天", "previous30": "較前 30 天", "previousPeriod": "較上一週期", "asOf": "{{period}}（截至 {{time}}）", "change": "{{diff}}（{{percent}}）", "unchanged": "無變化", "underMinute": "{{sign}}不足 1 分鐘", "basis": "上一週期：{{range}}", "basisAsOf": "上一週期：{{range}}。兩個週期都只統計到最後一天的 {{time}}。", "unavailable": "已記錄的資料不足，無法比較。"},

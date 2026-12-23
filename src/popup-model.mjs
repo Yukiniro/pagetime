@@ -1,4 +1,4 @@
-import { addDays, dateKey, domainOf, groupSites, midnight, openCredit, overlapMs } from './model.mjs';
+import { addDays, dateKey, domainOf, groupSites, midnight, openCredit, overlapMs, splitByHour } from './model.mjs';
 import { IGNORED_LIMIT, coveringHost, normalizeHost, shouldRecord } from './settings.mjs';
 import { siteOf } from './site.mjs';
 
@@ -39,6 +39,40 @@ export function popupToday({ host = null, ...input }) {
   const site = typeof host === 'string' && host ? siteOf(host) : null;
   const row = site ? grouped.rows.find(item => item.domain === site) : undefined;
   return { total: grouped.ms, site, siteMs: row?.ms ?? 0 };
+}
+
+/**
+ * Today's 24 local-hour buckets for the grouped current site.
+ * Hour rows stay raw hostnames; the open cursor is credited the same way as the dashboard hour chart.
+ * A missing site returns 24 zeros. Storage is not written.
+ * @param {{ host?: string | null, domains?: { id: number, host: string }[], hours?: { date: string, hour: number, domainId: number, ms: number }[], cursor?: { domain: string, since: number } | null, lastEnd?: number, now: number, enabled?: boolean }} input
+ * @returns {number[]}
+ */
+export function popupSiteHours({ host = null, domains = [], hours = [], cursor = null, lastEnd, now, enabled = true }) {
+  const byHour = Array.from({ length: 24 }, () => 0);
+  const site = typeof host === 'string' && host ? siteOf(host) : null;
+  if (!site || !Number.isFinite(now)) return byHour;
+  const key = dateKey(now);
+  const hostOf = new Map(domains.map(row => [row.id, row.host]));
+  for (const row of hours) {
+    if (!row || row.date !== key || !Number.isInteger(row.hour) || row.hour < 0 || row.hour > 23) continue;
+    const domain = hostOf.get(row.domainId);
+    if (!domain || siteOf(domain) !== site) continue;
+    const ms = Number(row.ms);
+    if (ms > 0) byHour[row.hour] += ms;
+  }
+  const segment = enabled ? openCredit(cursor, lastEnd, now) : null;
+  if (segment && siteOf(segment.domain) === site) {
+    const start = midnight(now);
+    const from = Math.max(segment.start, start);
+    const to = Math.min(segment.end, addDays(start, 1));
+    if (to > from) {
+      for (const piece of splitByHour(from, to)) {
+        if (piece.date === key) byHour[piece.hour] += piece.end - piece.start;
+      }
+    }
+  }
+  return byHour;
 }
 
 export const TOP_SITES_LIMIT = 5;

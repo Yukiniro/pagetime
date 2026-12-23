@@ -31,7 +31,6 @@
   },
   "popup": {
     "totalOnly": "Heute insgesamt",
-    "total": "Heute insgesamt {{duration}}",
     "siteToday": "Heute {{duration}}",
     "ignore": "Diese Website nicht aufzeichnen",
     "unignore": "Diese Website wieder aufzeichnen",
@@ -41,10 +40,12 @@
     "allowCovered": "Durch {{host}} erlaubt. Regel aufheben",
     "pause": "Aufzeichnung pausieren",
     "resume": "Aufzeichnung fortsetzen",
-    "open": "Dashboard öffnen",
+    "open": "Übersicht öffnen →",
     "viewSite": "{{site}} im Dashboard ansehen",
     "topSites": "Top-Seiten heute",
-    "openTopSite": "{{site}} ({{duration}}) im Dashboard öffnen"
+    "openTopSite": "{{site}} ({{duration}}) im Dashboard öffnen",
+    "siteTodayLabel": "Diese Website heute",
+    "hours": "Heutige Stunden dieser Website"
   },
   "kpi": { "label": "Summen für {{range}}", "sites": "Websites", "totalTime": "Gesamte aktive Zeit", "siteTime": "Aktive Zeit von {{domain}}" },
   "compare": {"yesterday": "ggü. gestern", "previous7": "ggü. den 7 Tagen davor", "previous30": "ggü. den 30 Tagen davor", "previousPeriod": "ggü. dem Zeitraum davor", "asOf": "{{period}}, Stand {{time}}", "change": "{{diff}} ({{percent}})", "unchanged": "Keine Änderung", "underMinute": "{{sign}}unter 1 Min.", "basis": "Vorheriger Zeitraum: {{range}}", "basisAsOf": "Vorheriger Zeitraum: {{range}}. Beide Zeiträume werden am letzten Tag nur bis {{time}} gezählt.", "unavailable": "Für einen Vergleich sind nicht genug Daten aufgezeichnet."},

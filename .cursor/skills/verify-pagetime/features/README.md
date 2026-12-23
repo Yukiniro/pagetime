@@ -40,6 +40,7 @@ Drive one file per journey. Selectors assume English (`pagetime-language` = `en`
 | popup 站点名单状态 | [popup-list-status.md](popup-list-status.md) | Extension. The popup status line names a blacklist or whitelist exclusion for the current site. |
 | popup 当前站点图标 | [popup-site-icon.md](popup-site-icon.md) | Extension. A current site shows `SiteIcon` beside the name. No site shows no icon. |
 | popup 今日前几名 | [popup-top-sites.md](popup-top-sites.md) | Extension. Up to five of today's top sites under the total, in dashboard order; a row opens that site's detail. No data renders no list. |
+| 新版 320px 小窗外观 | [popup-redesign.md](popup-redesign.md) | Extension. Compact 320px card: brand row, site panel, hour sparkline, top sites, and the three actions. Light and dark. |
 | 站点图标 | [site-favicon.md](site-favicon.md) | Preview shows packaged SVG or the globe and never calls `_favicon`. Extension site details and visits use the browser favicon cache after a real https visit. |
 | 访问记录空状态：无匹配与明细已过期 | [visit-expired-empty.md](visit-expired-empty.md) | Extension with day totals older than 31 days. `tests/e2e/visit-expired.spec.mjs` seeds them. |
 | 访问记录按天分段并可按小时收窄 | [visit-days.md](visit-days.md) | Preview for the empty list and the hour control. The crowded-range reading is in `tests/visit-days.test.mjs`. |

@@ -220,7 +220,7 @@ test('the popup lists today’s top sites in dashboard order and opens a site’
       expect(row.label).toBe(`Open ${row.site} (${row.time}) in the dashboard`);
     }
     const height = await popup.evaluate('document.documentElement.scrollHeight');
-    expect(height).toBeLessThan(330 + rows.length * 30);
+    expect(height).toBeLessThan(600);
     expect(await popup.evaluate('document.documentElement.scrollWidth')).toBeLessThanOrEqual(320);
     await saveShot(popup, 'popup-top-sites-after.png');
     notes.push(`popup rows ${rows.map(row => `${row.site} ${row.time}`).join(', ')} match dashboard order ${ranking.join(', ')}; height ${height}`);
