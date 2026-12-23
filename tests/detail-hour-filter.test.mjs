@@ -154,14 +154,12 @@ async function unmount(view) {
   view.host.remove();
 }
 
-function hourChart() {
-  return trendCharts().findLast(chart => chart.option?.series?.[0]?.barMaxWidth === 14);
+function hourColumns(view) {
+  return [...view.host.querySelectorAll('.detail-hour-col')];
 }
 
-async function clickHour(index) {
-  await React.act(async () => {
-    hourChart().fire('click', { componentType: 'series', dataIndex: index });
-  });
+async function clickHour(view, index) {
+  await React.act(async () => { hourColumns(view)[index].click(); });
 }
 
 const panelProps = {
@@ -188,12 +186,10 @@ function listText(view) {
 test('clicking an hour keeps only the pieces that overlap it, and the same bar or clear restores the day', async () => {
   const view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    const chart = hourChart();
-    const fullHours = chart.option.series[0].data.map(value => value);
-    assert.equal(chart.listenerCount('click'), 1);
-    assert.equal(chart.option.series[0].cursor, 'pointer');
-    assert.equal(chart.option.series[0].barMinHeight, undefined);
-    assert.equal(chart.option.series[1].type, 'custom');
+    const columns = hourColumns(view);
+    const fullHeights = columns.map(column => column.querySelector('.detail-hour-bar').style.height);
+    assert.equal(columns.length, 24);
+    assert.equal(columns.every(column => column.tagName === 'BUTTON'), true);
     assert.equal(view.host.querySelectorAll('.hour-chart-frame button.timeline-segment').length, 24);
     assert.equal(view.host.querySelector('.hour-chart').getAttribute('tabindex'), '-1');
     assert.match(listText(view), /08:00/);
@@ -201,7 +197,7 @@ test('clicking an hour keeps only the pieces that overlap it, and the same bar o
     assert.match(listText(view), /14:50/);
     assert.equal(view.host.querySelector('.session-filter'), null);
 
-    await clickHour(15);
+    await clickHour(view, 15);
     assert.match(listText(view), /14:50/);
     assert.match(listText(view), /15:10/);
     assert.doesNotMatch(listText(view), /08:00/);
@@ -209,27 +205,27 @@ test('clicking an hour keeps only the pieces that overlap it, and the same bar o
     assert.match(view.host.querySelector('.session-filter').textContent, /15:00/);
     assert.match(view.host.querySelector('.session-filter').textContent, /16:00/);
     assert.match(view.host.querySelector('.session-filter').textContent, /Clear filter/);
-    assert.deepEqual(hourChart().option.series[0].data, fullHours);
+    assert.deepEqual(hourColumns(view).map(column => column.querySelector('.detail-hour-bar').style.height), fullHeights);
 
-    await clickHour(14);
+    await clickHour(view, 14);
     assert.match(listText(view), /14:50/);
     assert.match(listText(view), /15:10/);
     assert.doesNotMatch(listText(view), /08:00/);
     assert.match(view.host.querySelector('.session-filter').textContent, /14:00/);
     assert.match(view.host.querySelector('.session-filter').textContent, /15:00/);
 
-    await clickHour(9);
+    await clickHour(view, 9);
     assert.match(listText(view), /09:00/);
     assert.match(listText(view), /10:20/);
     assert.doesNotMatch(listText(view), /08:00/);
     assert.doesNotMatch(listText(view), /14:50/);
 
-    await clickHour(9);
+    await clickHour(view, 9);
     assert.equal(view.host.querySelector('.session-filter'), null);
     assert.match(listText(view), /08:00/);
     assert.match(listText(view), /14:50/);
 
-    await clickHour(15);
+    await clickHour(view, 15);
     await React.act(async () => { view.host.querySelector('.session-filter button').click(); });
     assert.equal(view.host.querySelector('.session-filter'), null);
     assert.match(listText(view), /08:00/);
@@ -243,21 +239,9 @@ test('clicking an hour keeps only the pieces that overlap it, and the same bar o
 test('an empty hour is a full-column target and a keyboard button', async () => {
   const view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    const chart = hourChart();
-    assert.equal(chart.option.series[0].data[11], 0);
-    assert.equal(chart.option.series[0].barMinHeight, undefined);
-    const hit = chart.option.series[1];
-    const seen = [];
-    const graphic = hit.renderItem({ dataIndex: 11 }, {
-      coord(pair) { seen.push(pair); return [pair[0] * 20 + 10, 80 - pair[1] * 50]; },
-      size() { return [20, 0]; },
-    });
-    assert.equal(graphic.cursor, 'pointer');
-    assert.equal(graphic.shape.width, 20);
-    assert.ok(graphic.shape.height > 1);
-    assert.deepEqual(seen[0], [11, 0]);
-    assert.equal(seen[1][0], 11);
-    assert.ok(seen[1][1] > 0);
+    const empty = hourColumns(view)[11];
+    assert.equal(empty.tagName, 'BUTTON');
+    assert.equal(empty.querySelector('.detail-hour-bar').style.height, '3px');
     const button = view.host.querySelectorAll('.hour-chart-frame button.timeline-segment')[11];
     assert.equal(button.type, 'button');
     assert.match(button.className, /pointer-events-none/);
@@ -270,9 +254,7 @@ test('an empty hour is a full-column target and a keyboard button', async () => 
     await React.act(async () => { button.click(); });
     assert.equal(view.host.querySelector('.session-filter'), null);
     assert.match(listText(view), /08:00/);
-    await React.act(async () => {
-      hourChart().fire('click', { componentType: 'series', seriesType: 'custom', dataIndex: 11 });
-    });
+    await clickHour(view, 11);
     assert.match(view.host.querySelector('.session-filter').textContent, /11:00/);
     assert.equal(view.host.querySelector('.session-list'), null);
   } finally {
@@ -283,18 +265,14 @@ test('an empty hour is a full-column target and a keyboard button', async () => 
 test('an hour with no overlapping piece shows the empty line and keeps the chip', async () => {
   const view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    await clickHour(11);
+    await clickHour(view, 11);
     assert.equal(view.host.querySelector('.session-list'), null);
     assert.match(view.host.textContent, /No active sessions/);
     assert.doesNotMatch(view.host.textContent, /No active sessions today/);
     assert.match(view.host.textContent, /Today's active sessions/);
     assert.match(view.host.querySelector('.session-filter').textContent, /11:00/);
     assert.match(view.host.querySelector('.session-filter').textContent, /Clear filter/);
-    await React.act(async () => {
-      hourChart().fire('click', { componentType: 'xAxis', dataIndex: 9 });
-      hourChart().fire('click', { componentType: 'series', dataIndex: 1.5 });
-      hourChart().fire('click', { componentType: 'series', dataIndex: 24 });
-    });
+    assert.equal(hourColumns(view)[24], undefined);
     assert.match(view.host.querySelector('.session-filter').textContent, /11:00/);
     assert.equal(view.host.querySelector('.session-list'), null);
   } finally {
@@ -305,22 +283,22 @@ test('an hour with no overlapping piece shows the empty line and keeps the chip'
 test('changing the day or the open site clears the hour filter', async () => {
   const view = await render({ ...panelProps, day: today, dayCount: 1 });
   try {
-    await clickHour(9);
+    await clickHour(view, 9);
     assert.ok(view.host.querySelector('.session-filter'));
     await rerender(view, { ...panelProps, day: yesterday, dayCount: 1 });
     assert.equal(view.host.querySelector('.session-filter'), null);
     assert.match(listText(view), /14:00/);
     assert.match(listText(view), /15:00/);
-    await clickHour(14);
+    await clickHour(view, 14);
     assert.ok(view.host.querySelector('.session-filter'));
     await rerender(view, { ...panelProps, siteKey: 'youtube.com', day: yesterday, dayCount: 1 });
     assert.equal(view.host.querySelector('.session-filter'), null);
     assert.match(listText(view), /14:00/);
-    await clickHour(14);
+    await clickHour(view, 14);
     await rerender(view, { ...panelProps, siteKey: 'youtube.com', day: yesterday, dayCount: 7 });
     assert.equal(view.host.querySelector('.session-list'), null);
     assert.equal(view.host.querySelector('.session-filter'), null);
-    assert.equal(hourChart().listenerCount('click'), 0);
+    assert.equal(hourColumns(view).every(column => column.tagName !== 'BUTTON'), true);
     await rerender(view, { ...panelProps, siteKey: 'youtube.com', day: yesterday, dayCount: 1 });
     assert.equal(view.host.querySelector('.session-filter'), null);
     assert.match(listText(view), /14:00/);
@@ -332,16 +310,13 @@ test('changing the day or the open site clears the hour filter', async () => {
 test('a multi-day detail does not make the hour bars clickable', async () => {
   const view = await render({ ...panelProps, day: today, dayCount: 7 });
   try {
-    const chart = hourChart();
-    assert.equal(chart.listenerCount('click'), 0);
-    assert.equal(chart.option.series.length, 1);
-    assert.equal(chart.option.series[0].cursor, undefined);
-    assert.equal(chart.option.series[0].barMinHeight, undefined);
+    assert.equal(hourColumns(view).length, 24);
+    assert.equal(hourColumns(view).every(column => column.tagName !== 'BUTTON'), true);
     assert.equal(view.host.querySelector('.hour-chart-frame'), null);
     assert.equal(view.host.querySelector('.hour-chart').getAttribute('tabindex'), null);
     assert.equal(view.host.querySelector('.session-list'), null);
     assert.equal(view.host.querySelector('.session-filter'), null);
-    chart.fire('click', { componentType: 'series', dataIndex: 9 });
+    await React.act(async () => { hourColumns(view)[9].click(); });
     assert.equal(view.host.querySelector('.session-filter'), null);
     assert.equal(view.host.textContent.includes("Today's active sessions"), false);
     assert.equal(view.host.textContent.includes('No active sessions'), false);
@@ -356,15 +331,12 @@ test('a single day past detail retention does not make the hour bars clickable',
   const stale = addDays(today, -40);
   const view = await render({ ...panelProps, day: stale, dayCount: 1, sessions: [] });
   try {
-    const chart = hourChart();
-    assert.equal(chart.listenerCount('click'), 0);
-    assert.equal(chart.option.series.length, 1);
-    assert.equal(chart.option.series[0].cursor, undefined);
+    assert.equal(hourColumns(view).every(column => column.tagName !== 'BUTTON'), true);
     assert.equal(view.host.querySelector('.hour-chart-frame'), null);
     assert.equal(view.host.querySelector('.session-list'), null);
     assert.equal(view.host.querySelector('.session-filter'), null);
     assert.equal(view.host.textContent.includes('Active sessions'), false);
-    chart.fire('click', { componentType: 'series', dataIndex: 9 });
+    await React.act(async () => { hourColumns(view)[9].click(); });
     assert.equal(view.host.querySelector('.session-filter'), null);
   } finally {
     await unmount(view);
@@ -376,11 +348,12 @@ test('the hour chart frame is the containing block for the focused hour button',
   const frame = css.match(/\.hour-chart-frame\{[^}]*\}/)?.[0] ?? '';
   assert.match(frame, /position:relative/);
   assert.match(frame, /overflow:visible/);
-  const charts = readFileSync(new URL('../src/charts.jsx', import.meta.url), 'utf8');
-  const hour = charts.slice(charts.indexOf('export function HourChart'), charts.indexOf('export function DayHourChart'));
-  assert.match(hour, /<div className="hour-chart-frame">/);
-  assert.match(hour, /hourColumnHits/);
-  assert.doesNotMatch(hour, /barMinHeight/);
+  const panel = readFileSync(new URL('../src/site-detail-panel.jsx', import.meta.url), 'utf8');
+  assert.match(panel, /<div className="hour-chart-frame">/);
+  assert.match(panel, /timeline-segment pointer-events-none/);
+  const pages = readFileSync(new URL('../src/pages.css', import.meta.url), 'utf8');
+  assert.match(pages, /\.hour-chart-frame \{[^}]*position:\s*relative/);
+  assert.match(pages, /\.hour-chart-frame \{[^}]*overflow:\s*visible/);
 });
 
 test('overview hour bars and the heatmap stay outside the session-hour click', () => {

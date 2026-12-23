@@ -132,11 +132,16 @@
     "details": "詳細",
     "view": "表示",
     "empty": "条件に一致する訪問履歴はありません",
-    "expired_other": "訪問の詳細は直近 {{count}} 日分のみ保存されます。日ごとの合計は概要で確認できます。"
+    "expired_other": "訪問の詳細は直近 {{count}} 日分のみ保存されます。日ごとの合計は概要で確認できます。",
+    "note": "{{date}} · 現地の日付と時間で区切り、サイトだけを記録し、完全なアドレスやタイトルは保存しません。",
+    "sites": "サイト",
+    "allSites": "すべて"
   },
   "settings": {
+    "lead": "設定はすべてこのブラウザにだけ保存されます。",
+    "group": { "recording": "記録", "appearance": "外観", "lists": "リスト", "data": "データ" },
     "language": { "title": "言語", "label": "表示言語：{{language}}" },
-    "theme": { "title": "外観", "label": "外観：{{mode}}", "system": "システムに合わせる", "light": "ライト", "dark": "ダーク" },
+    "theme": { "title": "外観", "label": "外観：{{mode}}", "system": "システムに合わせる", "light": "ライト", "dark": "ダーク", "description": "ライトは明るい白地、ダークは明るいチャコール地です。" },
     "recording": { "title": "閲覧の記録" },
     "audible": { "title": "音声の再生中は計測を続ける" },
     "idle": { "title": "アイドル判定時間", "description": "無操作がこの時間続くとアイドルとみなします。", "label": "アイドル判定時間：{{duration}}", "option_other": "{{count}} 分" },

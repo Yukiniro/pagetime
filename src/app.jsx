@@ -21,7 +21,9 @@ import { ExportData } from './export-data.jsx';
 import { command, isExtension } from './data.js';
 import { useLedger } from './use-ledger.js';
 import { docLinks } from './docs-links.mjs';
-import { VisitDayTable, VisitHourMenu, visitHourLabel } from './visit-records.jsx';
+import { VisitDayTable, VisitHourMenu, VisitSiteFilter, visitHourLabel } from './visit-records.jsx';
+import { Seg } from './ui-kit.jsx';
+import './pages.css';
 import { SiteDetailSheet } from './site-detail-panel.jsx';
 import { DashboardChrome } from './dashboard-chrome.jsx';
 import { detailFocusTarget } from './detail-focus.mjs';
@@ -123,6 +125,8 @@ export function App() {
   const idleLabel = t('settings.idle.option', { count: settings.idleSeconds / 60 });
   const themeLabel = t(`settings.theme.${settings.theme}`);
   const isDark = useDocumentTheme(settings.theme, ready);
+  const visitSites = [...new Set((stats?.rows ?? []).map(row => row.domain).filter(Boolean))];
+  if (site && !visitSites.includes(site)) visitSites.unshift(site);
   const saveSettings = next => act('settings', { settings: next });
   const selectedRow = stats?.rows.find(row => row.domain === selected);
   const sessions = view?.spans.filter(span => (span.site ?? span.domain) === selected) ?? [];
@@ -153,34 +157,47 @@ export function App() {
         <main className={page === 'overview' ? 'overview-page' : undefined}>
           {page !== 'settings' && <div className="ledger-range"><RangeControl range={active} today={today} since={rangeSince} onChange={setRange} />{page === 'overview' && filterSite ? <div className="filter-bar" role="status"><div className="filter-chip"><span>{t('filter.active', { domain: filterSite })}</span><Button variant="ghost" size="sm" onClick={() => onFilter('')}>{t('filter.clear')}</Button></div></div> : null}</div>}
           {problem && <Alert variant="destructive" className="my-4"><AlertTitle>{t('error.title')}</AlertTitle><AlertDescription>{errorText}<Button variant="link" size="sm" onClick={() => { ledger.retry(); act(); }}>{t('error.retry')}</Button></AlertDescription></Alert>}
-          {page === 'overview' ? (overviewStatus === 'loading' ? <DashboardSkeleton /> : overviewStatus === 'empty' ? <LedgerEmpty /> : overviewStatus === 'ready' ? <Overview compare={ledger.compare} preset={active.preset} stats={stats} trendDays={ledger.trendDays ?? []} hourRows={view.hourRows ?? []} since={view.since} start={start} end={end} today={today} rangeLabel={chip} chartMode={defaultChart(active)} trendLabel={trendTitle(t, active, today)} filterSite={filterSite} onFilter={onFilter} openSite={openSite} onSelectDay={onSelectDay} onOpenHour={openHourVisits} isDark={isDark} settings={settings} showFilter={false} /> : null) : !shown ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : page === 'records' ? (ledger.pending ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : <section className="records">
+          {page === 'overview' ? (overviewStatus === 'loading' ? <DashboardSkeleton /> : overviewStatus === 'empty' ? <LedgerEmpty /> : overviewStatus === 'ready' ? <Overview compare={ledger.compare} preset={active.preset} stats={stats} trendDays={ledger.trendDays ?? []} hourRows={view.hourRows ?? []} since={view.since} start={start} end={end} today={today} rangeLabel={chip} chartMode={defaultChart(active)} trendLabel={trendTitle(t, active, today)} filterSite={filterSite} onFilter={onFilter} openSite={openSite} onSelectDay={onSelectDay} onOpenHour={openHourVisits} isDark={isDark} settings={settings} showFilter={false} /> : null) : !shown ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : page === 'records' ? (ledger.pending ? (!problem && <p className="py-8 text-center text-muted-foreground">{t('loading')}</p>) : <section className="records records-page">
+            <div className="page-lead">
+              <div>
+                <h2>{t('pages.records.title')}</h2>
+                <p>{t('records.note', { date: chip })}</p>
+              </div>
+              <VisitSiteFilter sites={visitSites} selected={site} onSelect={name => { setSite(name); setSearch(name); }} />
+            </div>
             <div className="records-toolbar">
               <InputGroup className="records-search h-9 max-w-[420px]"><InputGroupInput aria-label={t('records.search')} placeholder={t('records.placeholder')} value={search} onChange={e => { setSearch(e.target.value); setSite(''); }} /><InputGroupAddon><MagnifyingGlass /></InputGroupAddon>{search && <InputGroupAddon align="inline-end"><InputGroupButton size="icon-sm" aria-label={t('records.clearSearch')} onClick={() => { setSearch(''); setSite(''); }}><X /></InputGroupButton></InputGroupAddon>}</InputGroup>
               {visitHour !== null && <div className="records-hour session-filter" role="status"><div className="filter-chip"><span>{visitHourLabel(visitHour, t)}</span><Button variant="ghost" size="sm" onClick={() => setVisitHour(null)}>{t('filter.clear')}</Button></div></div>}
               <VisitHourMenu hour={visitHour} onHour={setVisitHour} />
             </div>
             <p className="muted">{t('records.count', { count: view.visitCount })}</p>
-            <VisitDayTable visits={view.visits} onOpen={openSite} />
+            <VisitDayTable visits={view.visits} onOpen={openSite} hourRows={view.hourRows ?? []} isDark={isDark} />
             {!view.visits.length && <VisitEmpty end={end} days={view.days} filtered={Boolean(search.trim() || site.trim() || visitHour !== null)} now={now} />}
-          </section>) : <section className="settings">
+          </section>) : <section className="settings settings-page">
+            <div className="page-lead">
+              <div>
+                <h2>{t('pages.settings.title')}</h2>
+                <p>{t('settings.lead')}</p>
+              </div>
+            </div>
+            <p className="settings-kicker">{t('settings.group.recording')}</p>
+            <div className="setting-row setting-group"><div className="setting-group-head"><div><h2>{t('settings.recording.title')}</h2><p>{enabled ? t('status.recordingShort') : t('status.pausedShort')}</p></div><Button variant="outline" className="action-button" disabled={busy} onClick={() => act('toggle')}>{enabled ? t('actions.pause') : t('actions.enable')}</Button></div>
+              <div className="setting-fields">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"><div className="min-w-0 flex-1"><h3 id="count-audible">{t('settings.audible.title')}</h3></div><Switch checked={settings.countAudible} onCheckedChange={checked => saveSettings({ ...settings, countAudible: checked })} disabled={busy} aria-labelledby="count-audible" /></div>
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"><div className="min-w-0 flex-1"><h3 id="idle-threshold">{t('settings.idle.title')}</h3><p>{t('settings.idle.description')}</p></div><DropdownMenu><DropdownMenuTrigger render={<Button variant="outline" className="action-button shrink-0" />} aria-label={t('settings.idle.label', { duration: idleLabel })} disabled={busy}>{idleLabel}<CaretDown /></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-auto min-w-(--anchor-width)"><DropdownMenuRadioGroup value={String(settings.idleSeconds)} onValueChange={value => saveSettings({ ...settings, idleSeconds: Number(value) })}>{IDLE_OPTIONS.map(seconds => <DropdownMenuRadioItem closeOnClick key={seconds} value={String(seconds)}>{t('settings.idle.option', { count: seconds / 60 })}</DropdownMenuRadioItem>)}</DropdownMenuRadioGroup></DropdownMenuContent></DropdownMenu></div>
+              </div></div>
+            <div className="setting-row"><h2 id="toolbar-badge">{t('settings.badge.title')}</h2><Switch className="shrink-0" checked={settings.badge} onCheckedChange={checked => saveSettings({ ...settings, badge: checked })} disabled={busy} aria-labelledby="toolbar-badge" /></div>
+            <p className="settings-kicker">{t('settings.group.appearance')}</p>
             <div className="setting-row"><h2>{t('settings.language.title')}</h2><DropdownMenu>
               <DropdownMenuTrigger render={<Button variant="outline" className="action-button" />} aria-label={t('settings.language.label', { language: languageName })}><Translate />{languageName}<CaretDown /></DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-auto min-w-(--anchor-width)"><DropdownMenuRadioGroup value={i18n.resolvedLanguage} onValueChange={value => i18n.changeLanguage(value)}>
                 {languages.map(([code, name]) => <DropdownMenuRadioItem closeOnClick key={code} value={code} lang={code}>{name}</DropdownMenuRadioItem>)}
               </DropdownMenuRadioGroup></DropdownMenuContent>
             </DropdownMenu></div>
-            <div className="setting-row"><h2>{t('settings.theme.title')}</h2><DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="outline" className="action-button" />} aria-label={t('settings.theme.label', { mode: themeLabel })} disabled={busy}>{themeLabel}<CaretDown /></DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-auto min-w-(--anchor-width)"><DropdownMenuRadioGroup value={settings.theme} onValueChange={value => saveSettings({ ...settings, theme: value })}>
-                {THEME_MODES.map(mode => <DropdownMenuRadioItem closeOnClick key={mode} value={mode}>{t(`settings.theme.${mode}`)}</DropdownMenuRadioItem>)}
-              </DropdownMenuRadioGroup></DropdownMenuContent>
-            </DropdownMenu></div>
-            <div className="setting-row"><h2 id="toolbar-badge">{t('settings.badge.title')}</h2><Switch className="shrink-0" checked={settings.badge} onCheckedChange={checked => saveSettings({ ...settings, badge: checked })} disabled={busy} aria-labelledby="toolbar-badge" /></div>
-            <div className="setting-row setting-group"><div className="setting-group-head"><h2>{t('settings.recording.title')}</h2><Button variant="outline" className="action-button" disabled={busy} onClick={() => act('toggle')}>{enabled ? t('actions.pause') : t('actions.enable')}</Button></div>
-              <div className="setting-fields">
-                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"><div className="min-w-0 flex-1"><h3 id="count-audible">{t('settings.audible.title')}</h3></div><Switch checked={settings.countAudible} onCheckedChange={checked => saveSettings({ ...settings, countAudible: checked })} disabled={busy} aria-labelledby="count-audible" /></div>
-                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2"><div className="min-w-0 flex-1"><h3 id="idle-threshold">{t('settings.idle.title')}</h3><p>{t('settings.idle.description')}</p></div><DropdownMenu><DropdownMenuTrigger render={<Button variant="outline" className="action-button shrink-0" />} aria-label={t('settings.idle.label', { duration: idleLabel })} disabled={busy}>{idleLabel}<CaretDown /></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-auto min-w-(--anchor-width)"><DropdownMenuRadioGroup value={String(settings.idleSeconds)} onValueChange={value => saveSettings({ ...settings, idleSeconds: Number(value) })}>{IDLE_OPTIONS.map(seconds => <DropdownMenuRadioItem closeOnClick key={seconds} value={String(seconds)}>{t('settings.idle.option', { count: seconds / 60 })}</DropdownMenuRadioItem>)}</DropdownMenuRadioGroup></DropdownMenuContent></DropdownMenu></div>
-              </div></div>
+            <div className="setting-row"><div className="min-w-0 flex-1"><h2>{t('settings.theme.title')}</h2><p>{t('settings.theme.description')}</p></div>
+              <Seg small label={t('settings.theme.label', { mode: themeLabel })} value={settings.theme} onChange={value => { if (!busy) saveSettings({ ...settings, theme: value }); }} options={THEME_MODES.map(mode => ({ value: mode, label: t(`settings.theme.${mode}`) }))} />
+            </div>
+            <p className="settings-kicker">{t('settings.group.lists')}</p>
             <div className="setting-row setting-group"><div className="min-w-0 flex-1"><h2 id="record-mode">{t('settings.recordMode.title')}</h2>
               <RadioGroup className="mt-4 gap-3" aria-labelledby="record-mode" value={settings.recordMode} disabled={busy} onValueChange={value => { if (value !== settings.recordMode) saveSettings({ ...settings, recordMode: value }); }}>
                 {RECORD_MODES.map(mode => <label key={mode} className="flex items-start gap-3"><RadioGroupItem value={mode} className="mt-1" /><span className="min-w-0"><strong>{t(`settings.recordMode.${mode}`)}</strong><p>{t(`settings.recordMode.${mode}Hint`)}</p></span></label>)}
@@ -188,6 +205,7 @@ export function App() {
               {listField === 'allowed' && !(settings.allowed?.length) && <Alert variant="destructive" className="mt-4"><WarningCircle /><AlertTitle>{t('settings.allowed.emptyWarning')}</AlertTitle></Alert>}
               <h3 className="mt-4">{t(`settings.${listField}.title`)}</h3><IgnoredSites key={listField} field={listField} settings={settings} busy={busy} onSave={saveSettings} />
             </div></div>
+            <p className="settings-kicker">{t('settings.group.data')}</p>
             <ExportData />
             <div className="setting-row"><h2>{t('settings.clear.title')}</h2><AlertDialogTrigger render={<Button variant="destructive" className="action-button" disabled={busy} />}><Trash />{t('settings.clear.button')}</AlertDialogTrigger></div>
             <p className="settings-links"><a href={links.timing} target="_blank" rel="noreferrer noopener">{t('settings.docs.timing')}</a><span aria-hidden="true">·</span><a href={links.privacy} target="_blank" rel="noreferrer noopener">{t('settings.docs.privacy')}</a></p>

@@ -138,11 +138,16 @@
     "view": "Anzeigen",
     "empty": "Keine passenden Besuche",
     "expired_one": "Besuchsdetails werden nur für den letzten {{count}} Tag aufbewahrt. Die Tagessummen bleiben in der Übersicht.",
-    "expired_other": "Besuchsdetails werden nur für die letzten {{count}} Tage aufbewahrt. Die Tagessummen bleiben in der Übersicht."
+    "expired_other": "Besuchsdetails werden nur für die letzten {{count}} Tage aufbewahrt. Die Tagessummen bleiben in der Übersicht.",
+    "note": "{{date}} · Nach lokalem Tag und Stunde gruppiert. Es werden nur Websites gespeichert, keine vollständigen Adressen oder Titel.",
+    "sites": "Websites",
+    "allSites": "Alle"
   },
   "settings": {
+    "lead": "Alle Einstellungen bleiben in diesem Browser.",
+    "group": { "recording": "Aufzeichnung", "appearance": "Darstellung", "lists": "Listen", "data": "Daten" },
     "language": { "title": "Sprache", "label": "Anzeigesprache: {{language}}" },
-    "theme": { "title": "Darstellung", "label": "Darstellung: {{mode}}", "system": "System", "light": "Hell", "dark": "Dunkel" },
+    "theme": { "title": "Darstellung", "label": "Darstellung: {{mode}}", "system": "System", "light": "Hell", "dark": "Dunkel", "description": "Hell ist eine klare weiße Fläche. Dunkel ist eine helle anthrazitfarbene Fläche." },
     "recording": { "title": "Aufzeichnung" },
     "audible": { "title": "Bei Audiowiedergabe weiterzählen" },
     "idle": { "title": "Leerlaufschwelle", "description": "Keine Eingabe länger als diese Zeit gilt als Leerlauf.", "label": "Leerlaufschwelle: {{duration}}", "option_one": "{{count}} Minute", "option_other": "{{count}} Minuten" },

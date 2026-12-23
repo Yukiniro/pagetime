@@ -132,11 +132,16 @@
     "details": "세부정보",
     "view": "보기",
     "empty": "조건에 맞는 방문 기록이 없습니다",
-    "expired_other": "방문 상세 기록은 최근 {{count}}일치만 보관됩니다. 일별 합계는 개요에서 볼 수 있습니다."
+    "expired_other": "방문 상세 기록은 최근 {{count}}일치만 보관됩니다. 일별 합계는 개요에서 볼 수 있습니다.",
+    "note": "{{date}} · 현지 날짜와 시간으로 나누며, 사이트만 기록하고 전체 주소나 제목은 저장하지 않습니다.",
+    "sites": "사이트",
+    "allSites": "전체"
   },
   "settings": {
+    "lead": "모든 설정은 이 브라우저에만 저장됩니다.",
+    "group": { "recording": "기록", "appearance": "모양", "lists": "목록", "data": "데이터" },
     "language": { "title": "언어", "label": "표시 언어: {{language}}" },
-    "theme": { "title": "모양", "label": "모양: {{mode}}", "system": "시스템 설정", "light": "밝게", "dark": "어둡게" },
+    "theme": { "title": "모양", "label": "모양: {{mode}}", "system": "시스템 설정", "light": "밝게", "dark": "어둡게", "description": "밝은 테마는 깨끗한 흰 바탕, 어두운 테마는 밝은 차콜 바탕입니다." },
     "recording": { "title": "브라우징 기록" },
     "audible": { "title": "오디오 재생 중에는 계속 집계" },
     "idle": { "title": "유휴 판정 시간", "description": "입력이 없는 상태가 이만큼 지속되면 유휴로 봅니다.", "label": "유휴 판정 시간: {{duration}}", "option_other": "{{count}}분" },

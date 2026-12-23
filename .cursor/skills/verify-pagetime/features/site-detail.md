@@ -1,6 +1,6 @@
 # 站点详情抽屉与点选过滤
 
-The detail sheet follows the overview's restrained type and dividers: 16px sheet title, 14px section headings, 24px content spacing and a 440px desktop sheet; the existing bottom-sheet breakpoint and interactions stay the same.
+The detail sheet is a right-hand drawer about `min(360px, 92%)` wide, with a circular close control, the site color dot and name, the range, a large duration figure, the share of all sites, and 24 hour bars. The existing bottom-sheet breakpoint and interactions stay the same.
 
 A ranking row filters the overview to that site. The caret opens a drawer with that site's time, its share of all sites in the current range, and its visits. A merged site lists the distribution within that site underneath. A single local day also lists that day's active sessions after the share. A multi-day range leaves that list out. Closing the drawer clears the open site and leaves the filter.
 

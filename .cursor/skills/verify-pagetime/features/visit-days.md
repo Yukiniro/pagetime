@@ -1,6 +1,6 @@
 # 访问记录按本地日分段，并可按小时收窄
 
-Visit history groups visits by local day. The newest day is first. Inside a day, visits stay newest-first. Each row shows the raw hostname, the visit time, and View. The count is every matching visit in the selected range. The list does not stop at the latest 200.
+Visit history groups visits by local day. The newest day is first. Inside a day, visits group by local hour, newest hour first, and stay newest-first inside the hour. Each row shows the visit time, a site color dot, the raw hostname, and View. Site capsules sit with the page title. The selected capsule filters that site. The count is every matching visit in the selected range. The list does not stop at the latest 200.
 
 An hour control on this page narrows the list to one clock hour, such as 22:00–23:00. Site search and that hour apply together. The hour a single-day heatmap cell already applies uses the same control and the same status. Clearing the status removes only the hour. Search does not clear the hour.
 

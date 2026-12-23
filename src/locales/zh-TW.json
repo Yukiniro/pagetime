@@ -132,11 +132,16 @@
     "details": "詳情",
     "view": "查看",
     "empty": "沒有符合條件的造訪紀錄",
-    "expired_other": "造訪明細只保留最近 {{count}} 天，日彙總仍可在概覽查看。"
+    "expired_other": "造訪明細只保留最近 {{count}} 天，日彙總仍可在概覽查看。",
+    "note": "{{date}} · 按本地日和小時分段，只記站點，不存完整地址或標題。",
+    "sites": "站點",
+    "allSites": "全部"
   },
   "settings": {
+    "lead": "所有設定只保存在本機瀏覽器裡。",
+    "group": { "recording": "記錄", "appearance": "外觀", "lists": "名單", "data": "資料" },
     "language": { "title": "語言", "label": "介面語言：{{language}}" },
-    "theme": { "title": "外觀", "label": "外觀：{{mode}}", "system": "跟隨系統", "light": "淺色", "dark": "深色" },
+    "theme": { "title": "外觀", "label": "外觀：{{mode}}", "system": "跟隨系統", "light": "淺色", "dark": "深色", "description": "淺色乾淨白底，深色透亮炭黑底。" },
     "recording": { "title": "瀏覽紀錄" },
     "audible": { "title": "播放音訊時繼續計時" },
     "idle": { "title": "閒置判定時間", "description": "多久沒有鍵盤滑鼠操作後視為閒置。", "label": "閒置判定時間：{{duration}}", "option_other": "{{count}} 分鐘" },

@@ -138,11 +138,16 @@
     "view": "View",
     "empty": "No matching visits",
     "expired_one": "Visit details are kept for the last {{count}} day only. Day totals are still on the overview.",
-    "expired_other": "Visit details are kept for the last {{count}} days only. Day totals are still on the overview."
+    "expired_other": "Visit details are kept for the last {{count}} days only. Day totals are still on the overview.",
+    "note": "{{date}} · Grouped by local day and hour. Only sites are kept, not full addresses or titles.",
+    "sites": "Sites",
+    "allSites": "All"
   },
   "settings": {
+    "lead": "All settings stay in this browser.",
+    "group": { "recording": "Recording", "appearance": "Appearance", "lists": "Lists", "data": "Data" },
     "language": { "title": "Language", "label": "Display language: {{language}}" },
-    "theme": { "title": "Appearance", "label": "Appearance: {{mode}}", "system": "Follow system", "light": "Light", "dark": "Dark" },
+    "theme": { "title": "Appearance", "label": "Appearance: {{mode}}", "system": "Follow system", "light": "Light", "dark": "Dark", "description": "Light is a clean white canvas. Dark is a bright charcoal canvas." },
     "recording": { "title": "Browsing records" },
     "audible": { "title": "Keep counting while audio plays" },
     "idle": { "title": "Idle threshold", "description": "Stop counting after this long without input.", "label": "Idle threshold: {{duration}}", "option_one": "{{count}} minute", "option_other": "{{count}} minutes" },

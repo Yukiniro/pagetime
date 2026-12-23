@@ -133,7 +133,7 @@ test('the toolbar popup edits the list, pause, and badge, and reuses the dashboa
     await expect(dashboard.locator('main')).toBeVisible();
     await expect(dashboard.getByRole('heading', { level: 1 })).toHaveText('Browsing overview');
     await dashboard.getByRole('button', { name: 'Settings', exact: true }).click();
-    await expect(dashboard.getByRole('heading', { name: 'Settings' })).toBeVisible();
+    await expect(dashboard.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
     await page.bringToFront();
 
     const popup = await openPopup(context, debugPort);
@@ -193,7 +193,7 @@ test('the toolbar popup edits the list, pause, and badge, and reuses the dashboa
     await expect.poll(async () => (await blank.snap()).body).toContain('Recording paused');
     await expect.poll(async () => (await blank.snap()).paused).toBe('true');
     await expect(dashboard.getByRole('button', { name: 'Resume recording' })).toBeVisible();
-    await expect(dashboard.getByText('Paused', { exact: true })).toBeVisible();
+    await expect(dashboard.getByRole('button', { name: 'Resume recording' })).toContainText('Paused');
     notes.push('paused; dashboard header updated');
     await blank.click('button', 'Resume recording', { exact: true });
     await expect.poll(async () => (await blank.snap()).body).toContain('Recording browsing activity');
@@ -225,17 +225,15 @@ test('the toolbar popup edits the list, pause, and badge, and reuses the dashboa
 
     await page.goto(`http://127.0.0.1:${port}/`);
     await opened.getByRole('button', { name: 'Settings', exact: true }).click();
-    await opened.getByRole('button', { name: /^Appearance/ }).click();
-    await opened.getByRole('menuitemradio', { name: 'Dark' }).click();
-    await expect(opened.getByRole('button', { name: 'Appearance: Dark' })).toBeVisible();
+    await opened.getByRole('radio', { name: 'Dark' }).click();
+    await expect(opened.getByRole('radio', { name: 'Dark' })).toHaveAttribute('aria-checked', 'true');
     await page.bringToFront();
     const dark = await openPopup(context, debugPort);
     await expect.poll(async () => (await dark.snap()).theme).toBe('dark');
     await saveShot(dark, 'popup-dark.png');
     await opened.bringToFront();
-    await opened.getByRole('button', { name: /^Appearance/ }).click();
-    await opened.getByRole('menuitemradio', { name: 'Light' }).click();
-    await expect(opened.getByRole('button', { name: 'Appearance: Light' })).toBeVisible();
+    await opened.getByRole('radio', { name: 'Light' }).click();
+    await expect(opened.getByRole('radio', { name: 'Light' })).toHaveAttribute('aria-checked', 'true');
     await page.bringToFront();
     const light = await openPopup(context, debugPort);
     await expect.poll(async () => (await light.snap()).theme).toBe('light');

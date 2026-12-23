@@ -267,8 +267,7 @@ test('clicking the popup site name opens that site’s detail on today', async (
 
     await dashboard.bringToFront();
     await dashboard.getByRole('button', { name: 'Settings', exact: true }).click();
-    await dashboard.getByRole('button', { name: /^Appearance/ }).click();
-    await dashboard.getByRole('menuitemradio', { name: 'Dark' }).click();
+    await dashboard.getByRole('radio', { name: 'Dark' }).click();
     await page.goto(`http://${host}:${port}/`);
     await page.bringToFront();
     focusChrome();
