@@ -14,6 +14,34 @@ Two surfaces. Pick the one the feature file names.
 
 Do not start a second copy of the surface you are driving. The preview helper refuses when `127.0.0.1:4173` is already open. The extension helper in the e2e file finds every Chromium window by class `Chromium-browser`, and `playwright.config.mjs` sets `workers: 1`. One extension context at a time.
 
+## Iteration
+
+During iterative development, run only the Playwright specs that cover this change. Target one file, or the related files, under `tests/e2e/`:
+
+```bash
+npm run build
+xvfb-run -a npx playwright test tests/e2e/<related>.spec.mjs
+```
+
+Drop `xvfb-run -a` when `DISPLAY` is already set. A change that spans several journeys runs those related spec files in one command. After each edit, rerun that targeted set. Do not rerun the full `test:e2e` suite after every edit.
+
+Save the full suite for one run immediately before commit or opening the PR. That run is the final acceptance check:
+
+```bash
+npm run build
+xvfb-run -a npm run test:e2e
+```
+
+Pure documentation or engineering changes skip e2e; follow `AGENTS.md`.
+
+Before installing Chromium, check whether Playwright already has it:
+
+```bash
+node --input-type=module -e "import { chromium } from '@playwright/test'; import { existsSync } from 'node:fs'; const executable = chromium.executablePath(); if (!existsSync(executable)) { console.error('Playwright Chromium missing:', executable); process.exit(1); } console.log(executable)"
+```
+
+Run `npx playwright install chromium` only when that check fails. When the executable is already present, skip the install.
+
 ## Launch
 
 ### Preview
@@ -66,7 +94,7 @@ A journey that must accrue time also needs the e2e window focus path (`xdotool`,
 
 The toolbar popup is `popup.html` on that same origin. Open it from the service worker with `chrome.action.openPopup()`, then use the page whose URL ends in `popup.html`. That leaves the browser tab underneath active, which is the tab the popup reads. Do not `goto` `popup.html` in the active tab: that tab would become the current page, and the site row would stay hidden.
 
-Playwright's Chromium is the browser `npx playwright install chromium` installs (the `e2e` CI job). For the preview only, if that executable is missing and `google-chrome` is on `PATH`, set `PAGETIME_CHROME_CHANNEL=chrome` for Doctor and for the drive. Extension loading stays on Playwright's Chromium.
+Playwright's Chromium is the browser the `e2e` CI job installs. Check that the executable from Iteration is already present before running `npx playwright install chromium`; skip the install when that file exists. For the preview only, if that executable is missing and `google-chrome` is on `PATH`, set `PAGETIME_CHROME_CHANNEL=chrome` for Doctor and for the drive. Extension loading stays on Playwright's Chromium.
 
 ## Doctor
 
