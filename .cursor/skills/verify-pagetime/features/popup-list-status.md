@@ -19,7 +19,7 @@ Install the extension, leave an http page active, click the toolbar icon, then p
 Extension only. Fresh profile. Language is English. `tests/e2e/popup-list-status.spec.mjs` is this journey. Map `status.example.test` to the local server with `--host-resolver-rules`. Open the popup with `chrome.action.openPopup()` and drive it through `tests/e2e/popup-cdp.mjs`.
 
 1. Focus the site tab until its credited time is above zero. The popup status is `Recording browsing activity`.
-2. Click `Don't record this site`. The status becomes `Not recording this site: ignored`, `data-paused` is `false`, and the figure `[data-figure="site"]` still reads `Today …`.
+2. Click `Don't record this site`. The status becomes `Not recording this site: ignored`, `data-paused` is `false`, and the figure `[data-figure="site"]` has an accessible name starting with `Today` and still shows that site's duration.
 3. Click `Pause recording`: `Recording paused`. Click `Resume recording`: back to the ignored copy.
 4. Click `Record this site again`. The status returns to `Recording browsing activity`, and credited time increases again.
 5. On Settings choose `Whitelist`, reopen the popup: `Not recording this site: not allowed`. `Record this site` returns to recording, `Stop recording this site` returns to not allowed.

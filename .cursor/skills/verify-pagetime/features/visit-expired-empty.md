@@ -13,11 +13,11 @@ The count line, the retention days, and the stored rows do not change. Arriving 
 - Before retention: custom range entirely older than 31 days, list empty, expired line. A search leaves it unchanged.
 - Straddling: custom range from 35 days ago to 29 days ago with day totals on the old days and no visit rows. Expired line. Add a search and it reads `No matching visits`.
 - Inside retention: a custom range inside the last 31 days, or `Today` plus a search that matches nothing. `No matching visits`.
-- Rows present: a range that has visit rows shows the table and no empty line.
+- Rows present: a range that has visit rows shows the visit list and no empty line.
 
 ## How to get to it (user POV)
 
-Open `Visits`, then the date menu, `Custom`, enter `Start date` and `End date`, `Apply`. The start cannot be before the day recording began, so the ledger needs old day totals.
+Open `Visits`, then `Custom` in the `Date range` radiogroup, enter `Start date` and `End date`, `Apply`. The start cannot be before the day recording began, so the ledger needs old day totals.
 
 ## Driving it with Playwright
 
@@ -25,7 +25,7 @@ Extension only; the preview cannot hold 31-day-old totals without seeding. `test
 
 ## Gotchas
 
-- The count line above the table counts day-row visits, so an expired range can read `4 visits` with an empty table.
+- The count line above the visit list counts day-row visits, so an expired range can read `4 visits` with an empty list.
 - Do not seed `pagetime-preview` to try this in the preview.
 
 Day sections list stored visit rows only. A day that still has a day total and no visit row does not gain a section. The empty line stays the expired line or the no-match line by the rules above.

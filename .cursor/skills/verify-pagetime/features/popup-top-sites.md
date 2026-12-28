@@ -12,7 +12,7 @@ Below today's total, the toolbar popup lists today's top active sites: up to fiv
 
 ## How to get to it (user POV)
 
-Install the extension, browse two or more http sites long enough for today's time to be above zero, and click the PageTime toolbar icon. The list sits under the large figure.
+Install the extension, browse two or more http sites long enough for today's time to be above zero, and click the PageTime toolbar icon. The list sits under today's total.
 
 ## Driving it with Playwright
 

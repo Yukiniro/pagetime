@@ -12,7 +12,7 @@ When the current site has active time today, its name in the toolbar popup is a 
 
 ## How to get to it (user POV)
 
-Install the extension, leave an http page active long enough for today's time to be above zero, and click the PageTime toolbar icon. The site name under the status line is the control.
+Install the extension, leave an http page active long enough for today's time to be above zero, and click the PageTime toolbar icon. The site name in `.popup-site-card` is the control.
 
 ## Driving it with Playwright
 
