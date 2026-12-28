@@ -34,5 +34,5 @@ Language is English. Viewport 1280×800.
 
 - An empty preview has no visits to group. Do not write `pagetime-preview` or IndexedDB to manufacture the older day. Report those steps as covered by `tests/visit-days.test.mjs`.
 - The heatmap hour entry stays in [heatmap-hour-visits.md](heatmap-hour-visits.md). This page's hour control is the same hour. Clearing it does not clear a site filter that was already on.
-- The count can still be the day-total count when the range reaches past detail retention and the table is empty. That is the existing expired empty state.
+- The count can still be the day-total count when the range reaches past detail retention and the visit list is empty. That is the existing expired empty state.
 - Do not click `Clear data` or a delete confirm.

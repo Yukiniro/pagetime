@@ -11,7 +11,7 @@ Custom start and end date inputs use the local day of the first recorded day (`s
 
 ## How to get to it (user POV)
 
-Open Overview. The range button is on the right of `Browsing overview`. Choose Custom in that menu.
+Open Overview. The date control is the `Date range` radiogroup under the top bar. Choose `Custom`.
 
 ## Driving it with Playwright
 

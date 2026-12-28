@@ -20,4 +20,4 @@ Preview origin is the URL `launch` printed. Language is already English. Do not 
 
 - An empty preview still shows the top bar. Do not seed `pagetime-preview`.
 - The hollow dot is for a site that is not recorded. The empty dashboard has no current site, so this journey checks live and paused only.
-- Popup layout is a later change. This journey stays on the dashboard and the homepage is [website-homepage.md](website-homepage.md).
+- This journey stays on the dashboard. Popup layout is [popup-redesign.md](popup-redesign.md). The homepage is [website-homepage.md](website-homepage.md).

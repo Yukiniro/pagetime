@@ -12,7 +12,7 @@ When the toolbar popup has a current site, the site name sits beside the same `S
 
 ## How to get to it (user POV)
 
-Install the extension, leave an http page active, and click the PageTime toolbar icon. The icon is to the left of the site name under the status line.
+Install the extension, leave an http page active, and click the PageTime toolbar icon. The icon is to the left of the site name in `.popup-site-card`.
 
 ## Driving it with Playwright
 
