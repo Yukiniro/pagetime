@@ -6,6 +6,50 @@
 
 - 概览默认合并常见前缀：去掉开头的 `www.`、`m.`、`mobile.`（例如 `www.youtube.com` 与 `m.youtube.com` 显示为 `youtube.com`）。这是默认行为变化。已经保存的记录仍按原始主机名存放，可在设置里改回不合并，或改为按可注册域名合并（例如 `a.b.example.co.uk` 显示为 `example.co.uk`）。
 
+## 1.6.0
+
+### Minor Changes
+
+- [#163](https://github.com/Yukiniro/pagetime/pull/163) [`147370a`](https://github.com/Yukiniro/pagetime/commit/147370afe1a2b0692199b20ae8ef173e6dd031d8) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Replace the homepage and README product images with the current ledger: a light top bar, site share, one searchable site list, and active hours folded until opened. The day section shows one day’s active hours instead of the old timeline band.
+
+- [#153](https://github.com/Yukiniro/pagetime/pull/153) [`c1fe239`](https://github.com/Yukiniro/pagetime/commit/c1fe23950564d29800b726e51babaffa94e2d4c6) Thanks [@Yukiniro](https://github.com/Yukiniro)! - State that each expanded activity-hour cell is an average, and list the busiest hours without hovering.
+
+- [#155](https://github.com/Yukiniro/pagetime/pull/155) [`ea3c614`](https://github.com/Yukiniro/pagetime/commit/ea3c61467e53ef58020e127c10d45032e270320d) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Opening a multi-day active-hours cell lists the days in that average. Choosing a day opens that day's site share, the same way a trend bar does.
+
+- [#165](https://github.com/Yukiniro/pagetime/pull/165) [`c1f204d`](https://github.com/Yukiniro/pagetime/commit/c1f204d3ba46c62d34507c2848dac5fca8f079ef) Thanks [@Yukiniro](https://github.com/Yukiniro)! - On a single day, an active-hours cell opens that hour's visits. The date range and site filter stay, and a day past detail retention keeps the expired empty state.
+
+- [#154](https://github.com/Yukiniro/pagetime/pull/154) [`41de08c`](https://github.com/Yukiniro/pagetime/commit/41de08c9f2ee3e8d39eb76664b7de7fa293a4411) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Show one local day's active hours as a single 24-hour row. Ranges of more than one day keep the weekday-by-hour average chart.
+
+- [#164](https://github.com/Yukiniro/pagetime/pull/164) [`2ce59b0`](https://github.com/Yukiniro/pagetime/commit/2ce59b01fa02aa606e10de89432ee490474f576b) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Describe a day's rhythm on the website with the current ledger: site share, then one day from the daily trend or active hours, then visit history. The section no longer tells readers to look back along a timeline, and the feature list describes one site list instead of two rankings.
+
+- [#161](https://github.com/Yukiniro/pagetime/pull/161) [`1466993`](https://github.com/Yukiniro/pagetime/commit/14669930a011ff6b8f964db355fc5df5e479cc8b) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Describe the current ledger in the README: active time and site share for today, the last 7 or 30 days, or a custom range, with the daily trend, active hours, and visit history. Recommend the GitHub ZIP for desktop Chrome and Edge until the store listing catches up, and use that same note on the website install screen.
+
+- [#172](https://github.com/Yukiniro/pagetime/pull/172) [`eb2410d`](https://github.com/Yukiniro/pagetime/commit/eb2410de4b62ddb2f2a1a9880b4dabd884b9da61) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Restyle the overview to the capsule date range, large KPI figures, gapped share bar, site ledger, and collapsed hour heatmap. Date options share equal segments so the selected pill stays centered.
+
+- [#139](https://github.com/Yukiniro/pagetime/pull/139) [`e000620`](https://github.com/Yukiniro/pagetime/commit/e000620f101f125046911969d629c15f41faec72) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Rearrange the overview into a light top bar and one reading order, with short interruptible transitions for the date, the primary chart, and site detail.
+
+- [#174](https://github.com/Yukiniro/pagetime/pull/174) [`a5b707d`](https://github.com/Yukiniro/pagetime/commit/a5b707d46d701a225c24205c88bd608fdebea8f5) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Restyle the 320px toolbar popup as a compact ledger card with today's site hours, top sites, and the same recording controls.
+
+- [#175](https://github.com/Yukiniro/pagetime/pull/175) [`4e2c48b`](https://github.com/Yukiniro/pagetime/commit/4e2c48b49fcb4f8f407bc5ad54224fb424867183) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Refresh Visit history, Settings, and the site detail drawer for the light and dark prototype, keeping the existing recording, list, export, restore, share, and hour-filter behavior.
+
+- [#142](https://github.com/Yukiniro/pagetime/pull/142) [`0c088b6`](https://github.com/Yukiniro/pagetime/commit/0c088b64512a3fa0c84d91d003b3f3675ef4e099) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Show each site's share of the selected range on its detail, and label merged host bars as the distribution within that site.
+
+- [#144](https://github.com/Yukiniro/pagetime/pull/144) [`393d05c`](https://github.com/Yukiniro/pagetime/commit/393d05c2542766e0f79d035872506d8365d261ab) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Show a site's change in share of all active time against the previous period, inside site details, collapsed until opened.
+
+- [#141](https://github.com/Yukiniro/pagetime/pull/141) [`6bc7f79`](https://github.com/Yukiniro/pagetime/commit/6bc7f795c85e4f89c24c9996536076205ea9dd2b) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Replace the main timeline with the selected range's site share: a 100% bar of the top five sites and the rest, beside each site's time and percentage.
+
+- [#140](https://github.com/Yukiniro/pagetime/pull/140) [`be3109d`](https://github.com/Yukiniro/pagetime/commit/be3109d3109acdd49731a431d145cee954ebe0bd) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Replace the two ranking columns with one site ledger that shows each site's share of the selected range, and can be searched, sorted, and expanded without changing the rest of the page.
+
+- [#171](https://github.com/Yukiniro/pagetime/pull/171) [`534d87c`](https://github.com/Yukiniro/pagetime/commit/534d87c5059236419b260072b99dea6a19080c08) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Refresh the shared light and dark theme, the rounded dashboard canvas, the compact recording capsule, and the brighter site-rank colors.
+
+- [#166](https://github.com/Yukiniro/pagetime/pull/166) [`66db4e6`](https://github.com/Yukiniro/pagetime/commit/66db4e64e156f762f8768f24e82de03488e77fce) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Visit history is grouped by local day and lists every matching visit in the selected range. An hour can narrow that list together with site search.
+
+- [#162](https://github.com/Yukiniro/pagetime/pull/162) [`2425c75`](https://github.com/Yukiniro/pagetime/commit/2425c7587812375b3d92c57319e76881551203fe) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Explain on the website how active time treats idle and audible tabs, and that visit details stay for 31 days while older day totals remain.
+
+### Patch Changes
+
+- [#133](https://github.com/Yukiniro/pagetime/pull/133) [`9eb941a`](https://github.com/Yukiniro/pagetime/commit/9eb941ae44bdbce7a6c660b1a67eb32d83394815) Thanks [@Yukiniro](https://github.com/Yukiniro)! - Polish the homepage and dashboard typography, spacing, controls and color hierarchy, including narrow layouts and dark-mode homepage actions and non-overlapping trend dates on narrow screens.
+
 ## 1.5.0
 
 ### Minor Changes
